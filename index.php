@@ -166,7 +166,7 @@ $c=clinic();if(!$c&&!in_array($page,['diagnostico','treinamento'],true))redirect
 if($page==='treinamento')od_training_page();
 if($page==='minha-senha')od_access_password_page();
 if($page==='suporte')od_support_page();
-if($page==='minisite'){header('Location: /solicitar-minisite',true,302);exit;}
+if($page==='minisite'){header('Location: /login?next=%2Fmeu-site',true,302);exit;}
 if($page==='dados-compartilhados')od_profile_page();
 if($page==='perfil-operacional')od_profile_operational_page();
 if($page==='logo-clinica')od_brand_logo();
