@@ -120,17 +120,6 @@ function od_guided_dashboard_page(): never {
     .'<span aria-hidden="true"></span></a>'
     .'</section>';
   echo od_guided_steps($c);
-  echo '<section class="od-training-feature" aria-label="Bônus: mini site da clínica" style="background:#f3f8f5">'
-    .'<div class="od-training-feature-copy">'
-    .'<span class="od-training-feature-label">BÔNUS DO KIT RDC</span>'
-    .'<h2>Crie o mini site profissional da sua clínica.</h2>'
-    .'<p>Apresente sua clínica, suas especialidades e seus contatos em um site adaptado ao celular. Acesse o editor do Odonto Negócios ou crie sua conta.</p>'
-    .'<a class="btn" href="/login?next=%2Fmeu-site" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px">Criar meu mini site '.od_ui_icon('arrow').'</a>'
-    .'<a class="od-training-feature-action" href="/minisite-demo/" target="_blank" rel="noopener">Ver modelo funcionando '.od_ui_icon('arrow').'</a>'
-    .'</div>'
-    .'<a class="od-training-feature-thumb" style="aspect-ratio:auto;background:transparent" href="/minisite-demo/" target="_blank" rel="noopener" aria-label="Ver exemplo do mini site odontológico">'
-    .'<img src="/assets/minisite-preview.webp" alt="Modelo de mini site profissional odontológico" loading="lazy" decoding="async" style="height:auto;object-fit:contain;filter:none"></a>'
-    .'</section>';
   echo '<section class="od-ui-section"><div class="od-ui-section-head"><div><span class="od-ui-kicker">ACESSO RÁPIDO</span><h2>O que você precisa fazer?</h2></div></div><div class="od-ui-shortcuts">';
   foreach([
     ['documentos','file','Preparar documentos','Comece por sugestões prioritárias e depois consulte os 30 materiais.'],
@@ -143,6 +132,17 @@ function od_guided_dashboard_page(): never {
     foreach($last as $row){$d=template_by_id((int)$row['template_id']);if(!$d)continue;echo '<a href="?page=editar&id='.(int)$row['template_id'].'"><span class="od-ui-resume-icon">'.od_ui_icon('file').'</span><span><strong>'.esc($d['title']).'</strong><small>Versão '.(int)$row['version'].' · '.($row['stage']==='revisao_rt'?'Aguardando revisão do RT':'Em elaboração').'</small></span>'.od_ui_icon('arrow').'</a>';}
     echo '</div></section>';
   }
+  echo '<section class="od-training-feature" aria-label="Bônus: mini site da clínica" style="background:#f3f8f5">'
+    .'<div class="od-training-feature-copy">'
+    .'<span class="od-training-feature-label">BÔNUS DO KIT RDC</span>'
+    .'<h2>Crie o mini site profissional da sua clínica.</h2>'
+    .'<p>Apresente sua clínica, suas especialidades e seus contatos em um site adaptado ao celular. Acesse o editor do Odonto Negócios ou crie sua conta.</p>'
+    .'<a class="btn" href="/login?next=%2Fmeu-site" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px">Criar meu mini site '.od_ui_icon('arrow').'</a>'
+    .'<a class="od-training-feature-action" href="/minisite-demo/" target="_blank" rel="noopener">Ver modelo funcionando '.od_ui_icon('arrow').'</a>'
+    .'</div>'
+    .'<a class="od-training-feature-thumb" style="aspect-ratio:auto;background:transparent" href="/minisite-demo/" target="_blank" rel="noopener" aria-label="Ver exemplo do mini site odontológico">'
+    .'<img src="/assets/minisite-preview.webp" alt="Modelo de mini site profissional odontológico" loading="lazy" decoding="async" style="height:auto;object-fit:contain;filter:none"></a>'
+    .'</section>';
   echo '<p class="od-ui-disclaimer">'.od_ui_icon('info').' As etapas ajudam a usar a plataforma. A avaliação dos requisitos e a aprovação de documentos dependem do responsável técnico e das autoridades competentes.</p></div>';
   foot();exit;
 }
