@@ -120,6 +120,17 @@ function od_guided_dashboard_page(): never {
     .'<span aria-hidden="true"></span></a>'
     .'</section>';
   echo od_guided_steps($c);
+  echo '<section class="od-training-feature" aria-label="Bônus: mini site da clínica" style="background:#f3f8f5">'
+    .'<div class="od-training-feature-copy">'
+    .'<span class="od-training-feature-label">BÔNUS DO KIT RDC</span>'
+    .'<h2>Seu mini site profissional está disponível para solicitação.</h2>'
+    .'<p>Apresente sua clínica, suas especialidades e seus contatos em um site adaptado ao celular. Solicite pelo Odonto Negócios.</p>'
+    .'<a class="btn" href="/solicitar-minisite" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px">Solicitar meu mini site '.od_ui_icon('arrow').'</a>'
+    .'<a class="od-training-feature-action" href="/minisite-demo/" target="_blank" rel="noopener">Ver modelo funcionando '.od_ui_icon('arrow').'</a>'
+    .'</div>'
+    .'<a class="od-training-feature-thumb" style="aspect-ratio:auto;background:transparent" href="/minisite-demo/" target="_blank" rel="noopener" aria-label="Ver exemplo do mini site odontológico">'
+    .'<img src="/assets/minisite-preview.webp" alt="Modelo de mini site profissional odontológico" loading="lazy" decoding="async" style="height:auto;object-fit:contain;filter:none"></a>'
+    .'</section>';
   echo '<section class="od-ui-section"><div class="od-ui-section-head"><div><span class="od-ui-kicker">ACESSO RÁPIDO</span><h2>O que você precisa fazer?</h2></div></div><div class="od-ui-shortcuts">';
   foreach([
     ['documentos','file','Preparar documentos','Comece por sugestões prioritárias e depois consulte os 30 materiais.'],
@@ -151,7 +162,8 @@ function od_guided_clinic_page(): never {
     ['dados-compartilhados','building','Dados para todos os documentos','Razão social, CNPJ, endereço, licença e responsáveis. Preencha uma vez e reaproveite.'],
     ['perfil-operacional','building','Atividades da unidade','Consultórios, radiologia, sedação e processamento dos materiais.'],
     ['identidade','palette','Identidade visual','Envie o logo e escolha a cor usada nas minutas.'],
-    ['boas-vindas','list','Mapa da unidade','Pontos de atenção com base nos serviços informados.']
+    ['boas-vindas','list','Mapa da unidade','Pontos de atenção com base nos serviços informados.'],
+    ['minisite','building','Mini site da clínica','Bônus do Kit RDC: solicite seu site profissional no Odonto Negócios.']
   ] as [$route,$ico,$title,$desc])echo '<a href="?page='.$route.'" class="od-ui-shortcut"><span class="od-ui-shortcut-icon">'.od_ui_icon($ico).'</span><strong>'.esc($title).'</strong><small>'.esc($desc).'</small><span class="od-ui-shortcut-go">'.od_ui_icon('arrow').'</span></a>';
   echo '</div><a class="od-ui-textlink" href="?page=trilha">Voltar à trilha de uso '.od_ui_icon('arrow').'</a></div>';foot();exit;
 }
