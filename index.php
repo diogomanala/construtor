@@ -32,7 +32,7 @@ function h(string $page,bool $showHeading=true):void {
   'DOCUMENTOS'=>['documentos'=>'Biblioteca completa','meus-documentos'=>'Minhas versões','pasta-documental'=>'Pasta para impressão','acervo-visual'=>'Materiais ilustrados'],
   'ROTINAS'=>['registros-limpeza'=>'Limpeza','registros-esterilizacao'=>'Esterilização','registros-manutencao'=>'Manutenção','registros-epi'=>'EPIs'],
   'ACOMPANHAMENTO'=>['acompanhamento'=>'Temas e pendências','inspecao'=>'Autoavaliação','auto360'=>'Autoinspeção 360'],
-  'MINHA CLÍNICA'=>['clinica'=>'Visão geral','dados-compartilhados'=>'Cadastro da clínica','perfil-operacional'=>'Atividades da clínica','identidade'=>'Identidade visual','boas-vindas'=>'Mapa da unidade'],
+  'MINHA CLÍNICA'=>['clinica'=>'Visão geral','dados-compartilhados'=>'Cadastro da clínica','perfil-operacional'=>'Atividades da clínica','identidade'=>'Identidade visual','boas-vindas'=>'Mapa da unidade','minisite'=>'Meu mini site (bônus)'],
   'CONTA'=>['minha-senha'=>'Minha senha','suporte'=>'Suporte','sair'=>'Sair']
  ];
  if((int)(user()??0)===1 && od_is_pilot((int)user()))$menu['GESTÃO']=['auditoria-comercial'=>'Auditoria comercial'];
@@ -166,6 +166,7 @@ $c=clinic();if(!$c&&!in_array($page,['diagnostico','treinamento'],true))redirect
 if($page==='treinamento')od_training_page();
 if($page==='minha-senha')od_access_password_page();
 if($page==='suporte')od_support_page();
+if($page==='minisite'){header('Location: /solicitar-minisite',true,302);exit;}
 if($page==='dados-compartilhados')od_profile_page();
 if($page==='perfil-operacional')od_profile_operational_page();
 if($page==='logo-clinica')od_brand_logo();
