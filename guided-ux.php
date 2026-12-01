@@ -123,9 +123,9 @@ function od_guided_dashboard_page(): never {
   echo '<section class="od-training-feature" aria-label="Bônus: mini site da clínica" style="background:#f3f8f5">'
     .'<div class="od-training-feature-copy">'
     .'<span class="od-training-feature-label">BÔNUS DO KIT RDC</span>'
-    .'<h2>Seu mini site profissional está disponível para solicitação.</h2>'
-    .'<p>Apresente sua clínica, suas especialidades e seus contatos em um site adaptado ao celular. Solicite pelo Odonto Negócios.</p>'
-    .'<a class="btn" href="/solicitar-minisite" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px">Solicitar meu mini site '.od_ui_icon('arrow').'</a>'
+    .'<h2>Crie o mini site profissional da sua clínica.</h2>'
+    .'<p>Apresente sua clínica, suas especialidades e seus contatos em um site adaptado ao celular. Acesse o editor do Odonto Negócios ou crie sua conta.</p>'
+    .'<a class="btn" href="/login?next=%2Fmeu-site" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px">Criar meu mini site '.od_ui_icon('arrow').'</a>'
     .'<a class="od-training-feature-action" href="/minisite-demo/" target="_blank" rel="noopener">Ver modelo funcionando '.od_ui_icon('arrow').'</a>'
     .'</div>'
     .'<a class="od-training-feature-thumb" style="aspect-ratio:auto;background:transparent" href="/minisite-demo/" target="_blank" rel="noopener" aria-label="Ver exemplo do mini site odontológico">'
@@ -163,7 +163,7 @@ function od_guided_clinic_page(): never {
     ['perfil-operacional','building','Atividades da unidade','Consultórios, radiologia, sedação e processamento dos materiais.'],
     ['identidade','palette','Identidade visual','Envie o logo e escolha a cor usada nas minutas.'],
     ['boas-vindas','list','Mapa da unidade','Pontos de atenção com base nos serviços informados.'],
-    ['minisite','building','Mini site da clínica','Bônus do Kit RDC: solicite seu site profissional no Odonto Negócios.']
+    ['minisite','building','Mini site da clínica','Bônus do Kit RDC: acesse a criação do seu site profissional no Odonto Negócios.']
   ] as [$route,$ico,$title,$desc])echo '<a href="?page='.$route.'" class="od-ui-shortcut"><span class="od-ui-shortcut-icon">'.od_ui_icon($ico).'</span><strong>'.esc($title).'</strong><small>'.esc($desc).'</small><span class="od-ui-shortcut-go">'.od_ui_icon('arrow').'</span></a>';
   echo '</div><a class="od-ui-textlink" href="?page=trilha">Voltar à trilha de uso '.od_ui_icon('arrow').'</a></div>';foot();exit;
 }
