@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/hero-motion-v1.css?v=20261109-ray1">
 <link rel="stylesheet" href="assets/hero-mobile-v2.css?v=20261108b">
 <style>
 .hero .od-rdc-benefits{display:grid;grid-template-columns:1fr;gap:9px;margin-top:20px;justify-content:start}
@@ -43,6 +42,37 @@
 @keyframes od-compare-pop{0%{opacity:.35;transform:translateY(4px) scale(.82)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:640px){.hero .od-rdc-benefits{gap:7px;margin-top:16px;justify-content:start}.hero .od-rdc-benefits span{font-size:12px}.od-compare-table{font-size:12px}.od-compare-table th,.od-compare-table td{padding:12px 6px;overflow-wrap:anywhere}.od-compare-table th:first-child{width:47%}.od-compare-check{width:24px;height:24px}.od-compare-check .icon{width:15px;height:15px}.od-compare-ray{gap:11px}.od-ray-symbol{width:34px;height:34px}.od-ray-symbol .icon{width:20px;height:20px}.od-compare-cta .btn{width:100%;white-space:normal}}
 @media(prefers-reduced-motion:reduce){.od-compare-v1.od-compare-active .od-compare-check{animation:none}}
+
+/* Hero estático: benefícios antes do CTA, sem mídia em reprodução automática. */
+.hero.od-hero-static .hero-layout{gap:clamp(24px,4vw,55px)}
+.hero.od-hero-static .hero-copy>p:not(.tiny){margin-bottom:0}
+.hero.od-hero-static .od-rdc-benefits{margin:18px 0 22px;gap:9px}
+.hero.od-hero-static .od-rdc-benefits span{font-size:14px;color:#254c43;font-weight:650}
+.hero.od-hero-static .hero-buttons{margin:0}
+.hero.od-hero-static .od-hero-primary{min-height:54px;text-align:center}
+.od-hero-price{font-size:13px;color:#536c6b;margin-top:10px;line-height:1.5}
+.od-hero-price strong{color:#0c705f}
+.od-hero-preview{margin:0;background:#fff;border:1px solid #d8e8df;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px -35px #16443499}
+.od-hero-preview img{display:block;width:100%;height:auto}
+.od-hero-watch{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 12px;color:#0c705f;text-decoration:none;font-size:14px;font-weight:750;border-top:1px solid #e0ebe6}
+.od-hero-watch .icon{width:16px;height:16px}
+.od-hero-play{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e4f3e9;font-size:12px}
+.od-hero-preview figcaption{font-size:11px;color:#647b75;text-align:center;padding:0 12px 12px}
+.od-demo-video{width:100%;max-width:860px;margin:auto;border-radius:18px;overflow:hidden;background:#eef3ef;border:1px solid #d8e8df;aspect-ratio:16/9}
+.od-demo-video video{display:block;width:100%;height:100%;object-fit:contain}
+#demonstracao{scroll-margin-top:85px}
+@media(max-width:820px){
+ .hero.od-hero-static{padding:26px 0 34px}
+ .hero.od-hero-static .hero-layout{gap:0}
+ .hero.od-hero-static .hero-copy h1{font-size:clamp(30px,7.5vw,39px);margin-bottom:12px;line-height:1.1}
+ .hero.od-hero-static .hero-copy>p:not(.tiny){font-size:14px;line-height:1.5;margin:0}
+ .hero.od-hero-static .od-rdc-benefits{order:4;margin:15px 0 18px;gap:7px}
+ .hero.od-hero-static .od-rdc-benefits span{font-size:12px}
+ .hero.od-hero-static .hero-buttons>.od-hero-primary{order:5;width:100%;min-height:54px;padding:13px 12px;font-size:14px}
+ .hero.od-hero-static .od-hero-price{order:6;text-align:center;margin:9px 0 0}
+ .hero.od-hero-static .hero-media{order:7;margin:18px auto 0}
+ .hero.od-hero-static .hero-copy>p.tiny{order:8;margin:12px 0 0}
+}
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -70,177 +100,30 @@
 <div class="reg-bar"><div class="wrap"><span class="reg-status"></span><strong>RDC ANVISA 1.002/2025 em vigor.</strong><span>Prazo de adequação dos serviços existentes previsto para dezembro de 2026.</span> <a href="#base-legal">Confira a base normativa <?=si('arrow')?></a></div></div>
 <header class="site-nav"><div class="wrap nav-inner"><a href="?page=inicio" class="logo" aria-label="Odonto em Dia, início"><img class="brand-mark" src="assets/favicon.svg?v=9" width="30" height="30" alt=""><span>odonto<span class="logo-accent">emdia</span><small>GESTÃO DOCUMENTAL</small></span></a><nav aria-label="Navegação principal"><a href="#metodo">Como funciona</a><a href="#entrega">O que recebo</a><a href="#duvidas">Perguntas</a></nav><div class="nav-actions"><a href="?page=entrar" class="text-login">Entrar</a><a href="#entrega" class="btn btn-small">Conhecer a plataforma <?=si('arrow')?></a></div></div></header>
 <main>
-<section class="hero"><div class="wrap hero-layout">
+<section class="hero od-hero-static"><div class="wrap hero-layout">
 <div class="hero-copy">
  <div class="pill-label"><?=si('shield')?> ODONTO EM DIA · RDC 1.002/2025</div>
- <h1>Toda a documentação do seu consultório <span>em uma única plataforma.</span></h1>
- <p>Sem depender de links do Canva ou editar dezenas de arquivos separadamente. Personalize seus documentos, identifique pendências com o <strong>Raio-X de análise automática integrado às referências da RDC 1.002</strong> e monte sua pasta sanitária para impressão.</p>
- <div class="hero-buttons"><a class="btn btn-large" href="?page=checkout">QUERO ORGANIZAR MEU CONSULTÓRIO <?=si('arrow')?></a><a class="btn btn-outline btn-large" href="#entrega">Ver tudo que está incluído <?=si('book')?></a></div>
- <div class="hero-footline od-rdc-benefits"><span><?=si('check')?> 30 materiais editáveis: POPs, planos e formulários</span><span><?=si('check')?> Preenchimento guiado com dados da clínica</span><span><?=si('check')?> Raio-X: análise automática com referências normativas integradas</span><span><?=si('check')?> Trilha guiada de implementação</span><span><?=si('check')?> Pasta A4 personalizada para impressão</span><span><?=si('check')?> Videoaula passo a passo</span></div>
+ <h1>Seu consultório está preparado para as exigências da <span>RDC 1.002?</span></h1>
+ <p>Organize sua documentação, identifique pendências e prepare sua pasta sanitária com uma plataforma integrada.</p>
+ <div class="hero-footline od-rdc-benefits"><span><?=si('check')?> Documentos prontos para personalizar</span><span><?=si('check')?> Análise automática de pendências</span><span><?=si('check')?> Pasta sanitária para revisão e impressão</span></div>
+ <div class="hero-buttons"><a class="btn btn-large od-hero-primary" href="?page=checkout">QUERO ADEQUAR MEU CONSULTÓRIO <?=si('arrow')?></a></div>
+ <div class="od-hero-price">Pagamento único de <strong>R$ 67</strong> · Sem mensalidade</div>
  <p class="tiny">Modelos de referência para adaptar e revisar com o responsável técnico. A plataforma não certifica conformidade sanitária.</p>
 </div>
 <div class="hero-media">
-<?php if (is_file(dirname(__DIR__) . '/assets/rdc-hero.mp4')): ?>
-<div class="rdc-hero-video" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#eef3ef">
-<video id="rdcHeroVideo" autoplay muted loop playsinline preload="metadata" width="960" height="540" style="display:block;width:100%;height:100%;object-fit:contain" aria-label="Demonstração do Odonto em Dia" <?php if (is_file(__DIR__ . '/assets/rdc-hero-poster.webp')): ?>poster="assets/rdc-hero-poster.webp"<?php endif; ?>>
-<source src="/assets/rdc-hero.mp4" type="video/mp4">
-</video>
-<button type="button" aria-label="Pausar vídeo" aria-pressed="false" style="position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:#164434;box-shadow:0 2px 8px #0002;cursor:pointer" onclick="var v=document.getElementById('rdcHeroVideo');if(v.paused){v.play().catch(function(){});this.textContent='❚❚';this.setAttribute('aria-label','Pausar vídeo');this.setAttribute('aria-pressed','false')}else{v.pause();this.textContent='▶';this.setAttribute('aria-label','Reproduzir vídeo');this.setAttribute('aria-pressed','true')}">❚❚</button>
-</div>
-<?php else: ?>
-<div class="od-visual od-motion" data-od-motion>
-<div aria-label="Prévia ilustrativa da plataforma Odonto em Dia: biblioteca de documentos, editor personalizado, salvamento, conferência orientativa de preenchimento e referências normativas relacionadas, com revisão técnica pelo responsável técnico." class="od-stage" id="odStage" role="group">
-<div aria-hidden="true" class="od-s">
-<div class="od-glow"></div>
-<div class="od-rings"></div>
-<div class="od-floor"></div>
-<div class="od-scene">
-<!-- Folha PGRSS (fundo) -->
-<div class="od-obj od-sheet od-sheet-b">
-<div class="od-shh"><span class="od-shl"><b>CA</b></span><span class="od-shn">Clínica Aurora</span><span class="od-shc">PGRSS</span></div>
-<p class="od-shk">PLANO</p>
-<p class="od-sht">Resíduos</p>
-<span class="od-l od-w95"></span><span class="od-l od-w88"></span><span class="od-l od-w70"></span>
-<div class="od-shbox"></div>
-</div>
-<!-- Folha POP (frente) -->
-<div class="od-obj od-sheet od-sheet-a">
-<div class="od-shh"><span class="od-shl"><b>CA</b></span><span class="od-shn">Clínica Aurora</span><span class="od-shc">POP</span></div>
-<p class="od-shk">PROCEDIMENTO OPERACIONAL PADRÃO</p>
-<p class="od-sht">Esterilização</p>
-<span class="od-l od-w95"></span><span class="od-l od-w80"></span><span class="od-l od-w88"></span><span class="od-l od-w60"></span>
-<div class="od-shbox"></div>
-</div>
-<!-- Pasta documental -->
-<div class="od-obj od-pasta">
-<div class="od-pasta-tabs"><span>POPs</span><span>Planos</span><span>Formulários</span></div>
-<div class="od-pasta-paper"></div>
-<div class="od-pasta-cover">
-<span class="od-rivet" style="top:22%"></span><span class="od-rivet" style="top:74%"></span>
-<div class="od-pasta-txt">
-<p class="od-pk">PASTA<br/>DOCUMENTAL</p>
-<p class="od-pn">Clínica<br/>Aurora</p>
-<p class="od-ps">Odontologia</p>
-<span class="od-pr"></span>
-<p class="od-pi">POPs · Planos<br/>Formulários · Guia</p>
-</div>
-<p class="od-pf">GESTÃO DOCUMENTAL</p>
-<span class="od-sheen"></span>
-</div>
-</div>
-<!-- Tablet com a plataforma -->
-<div class="od-obj od-tablet">
-<div class="od-screen">
-<aside class="od-side">
-<div class="od-sbrand"><i></i><span>odontoemdia</span></div>
-<div class="od-snav">
-<span class="od-sn"><i></i>Painel</span>
-<span class="od-sn is-on"><i></i>Biblioteca</span>
-<span class="od-sn"><i></i>Pendências</span>
-<span class="od-sn"><i></i>Autoavaliação</span>
-</div>
-<div class="od-sfoot"><b>CA</b><span></span></div>
-</aside>
-<div class="od-main">
-<!-- Tela 1: Biblioteca -->
-<section class="od-scr od-scr-lib">
-<div class="od-head">
-<div><p class="od-kick">Biblioteca</p><p class="od-h3">Materiais de referência</p></div>
-<span class="od-chip">30 materiais</span>
-</div>
-<div class="od-cats">
-<span class="od-cat is-on">Todos</span>
-<span class="od-cat">POPs<b>18</b></span>
-<span class="od-cat">Planos<b>7</b></span>
-<span class="od-cat">SDBPF<b>2</b></span>
-<span class="od-cat">Formulários<b>2</b></span>
-<span class="od-cat">Guia<b>1</b></span>
-</div>
-<div class="od-grid">
-<div class="od-doc od-doc-t"><span class="od-dic"></span><b>POP · Esterilização</b><span class="od-tag">POP</span><span class="od-tap od-tap-1"></span></div>
-<div class="od-doc"><span class="od-dic"></span><b>PGRSS</b><span class="od-tag">PLANO</span></div>
-<div class="od-doc"><span class="od-dic"></span><b>POP · Higienização</b><span class="od-tag">POP</span></div>
-<div class="od-doc"><span class="od-dic"></span><b>Plano de manutenção</b><span class="od-tag">PLANO</span></div>
-<div class="od-doc"><span class="od-dic"></span><b>Manual-mestre</b><span class="od-tag">SDBPF</span></div>
-<div class="od-doc"><span class="od-dic"></span><b>Termo de ciência da equipe</b><span class="od-tag">FORMULÁRIO</span></div>
-</div>
-</section>
-<!-- Tela 2: Editor -->
-<section class="od-scr od-scr-ed">
-<div class="od-edbar">
-<span class="od-back"><svg fill="none" viewbox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></span>
-<div class="od-edt"><p class="od-kick">Editor</p><p class="od-h3">POP · Esterilização</p></div>
-<div class="od-edact">
-<span class="od-chip od-ver"><span class="od-v3">Versão 3</span><span class="od-v4">Versão 4</span></span>
-<span class="od-chip od-chip-o">DOCX</span>
-<span class="od-chip od-chip-o">PDF</span>
-</div>
-</div>
-<div class="od-edbody">
-<div class="od-fields">
-<div class="od-fld od-fld-t">
-<span class="od-fl">Nome da clínica</span>
-<span class="od-in od-in-t"><span class="od-typed">Clínica Aurora</span><span class="od-caret"><i></i></span><span class="od-tap od-tap-2"></span></span>
-</div>
-<div class="od-fld"><span class="od-flb"></span><span class="od-in"><span class="od-ph"></span></span></div>
-<div class="od-fld"><span class="od-flb"></span><span class="od-in"><span class="od-ph" style="width:42%"></span></span></div>
-<div class="od-note"><i></i><div style="flex:1"><span style="width:90%"></span><span style="width:60%;margin-top:.4em"></span></div></div>
-</div>
-<div class="od-page">
-<div class="od-pgh">
-<span class="od-pglogo"><span class="od-a"></span><span class="od-b"><b>CA</b></span></span>
-<span class="od-pgn"><span class="od-pgph"></span><span class="od-pgreal">Clínica Aurora</span></span>
-</div>
-<p class="od-pgk">PROCEDIMENTO OPERACIONAL PADRÃO</p>
-<p class="od-pgt">Esterilização</p>
-<span class="od-l od-w95"></span><span class="od-l od-w88"></span><span class="od-l od-w70"></span>
-<span class="od-l od-w95"></span><span class="od-l od-w45"></span>
-<div class="od-pgtab"></div>
-<!-- Efeito Raio-X ilustrativo aplicado à minuta, sem avaliação jurídica automática -->
-<div class="od-ray-sweep" aria-hidden="true"></div>
-</div>
-</div>
-</section>
-<div class="od-toast"><i></i>Versão salva</div>
-<!-- Etapa: botão real do editor e confirmação ilustrativa de clique -->
-<div class="od-ray-trigger" aria-hidden="true"><span class="od-ray-trigger-icon">⌕</span><span>Conferir minha minuta</span><span class="od-ray-trigger-arrow">›</span><i class="od-ray-touch"></i></div>
-<div class="od-ray-scanning" aria-hidden="true"><span class="od-ray-scanning-dot"></span> Conferindo estrutura e campos...</div>
-<!-- Resultado inspirado no módulo real de conferência local; RT continua responsável -->
-<div class="od-ray-result" aria-hidden="true">
-  <div class="od-ray-top"><span class="od-ray-mark">⌕</span><div><span class="od-ray-kicker">RAIO-X DOCUMENTAL</span><strong>Conferência da minuta</strong></div></div>
-  <div class="od-ray-result-line"><span class="od-ray-symbol">≡</span><div><strong>Campos e estrutura</strong><small>Pontos a conferir na minuta</small></div></div>
-  <div class="od-ray-result-line"><span class="od-ray-symbol">↗</span><div><strong>Referências normativas</strong><small>RDC Anvisa nº 1.002/2025</small></div></div>
-  <div class="od-ray-result-line"><span class="od-ray-symbol od-ray-warn">!</span><div><strong>Revisão pelo RT</strong><small>Necessária antes do uso</small></div></div>
-  <p class="od-ray-disclaimer">Conferência orientativa · sem certificação sanitária</p>
-</div>
-</div>
-</div>
-</div>
-<!-- Card de acompanhamento -->
-<div class="od-obj od-pend">
-<div class="od-pend-in">
-<div class="od-ph-row">
-<span class="od-pend-k">ACOMPANHAMENTO</span>
-<span class="od-pend-c"><span class="od-num"><span class="od-n11">11</span><span class="od-n12">12</span></span> de 17 frentes</span>
-</div>
-<div class="od-bar"><span class="od-fill"></span></div>
-<ul class="od-pl">
-<li class="od-done"><span class="od-ck"></span><span class="od-lb">PGRSS</span><span class="od-who"><b>AL</b></span></li>
-<li class="od-it"><span class="od-ck"></span><span class="od-lb">POP de esterilização</span><span class="od-who"><b>MR</b></span></li>
-<li><span class="od-ck"></span><span class="od-lb">Revisão pelo RT</span><span class="od-due">PENDENTE</span></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</div>
-<button aria-label="Pausar animação" aria-pressed="false" class="od-toggle" id="odToggle" type="button">
-<svg aria-hidden="true" class="od-ic-pause" viewbox="0 0 12 12"><rect fill="currentColor" height="9" rx=".8" width="2.6" x="2" y="1.5"></rect><rect fill="currentColor" height="9" rx=".8" width="2.6" x="7.4" y="1.5"></rect></svg>
-<svg aria-hidden="true" class="od-ic-play" viewbox="0 0 12 12"><path d="M3 1.8v8.4c0 .5.5.8.9.5l6.4-4.2a.6.6 0 0 0 0-1L3.9 1.3c-.4-.3-.9 0-.9.5Z" fill="currentColor"></path></svg>
-</button>
-<p class="od-motion-caption">Prévia ilustrativa do produto</p>
-</div>
-<?php endif; ?>
+ <figure class="od-hero-preview">
+ <?php if (is_file(__DIR__ . '/assets/rdc-hero-poster.webp')): ?>
+  <img src="assets/rdc-hero-poster.webp" width="960" height="540" alt="Prévia da demonstração do Odonto em Dia" fetchpriority="high" decoding="async">
+ <?php else: ?>
+  <img src="assets/materiais-plataforma.webp" width="980" height="980" alt="Prévia ilustrativa da biblioteca de documentos e materiais do Odonto em Dia" fetchpriority="high" decoding="async">
+ <?php endif; ?>
+ <?php if (is_file(dirname(__DIR__) . '/assets/rdc-hero.mp4')): ?>
+  <a class="od-hero-watch" href="#demonstracao"><span class="od-hero-play" aria-hidden="true">▶</span> Veja como funciona na prática <?=si('arrow')?></a>
+ <?php else: ?>
+  <a class="od-hero-watch" href="#entrega">Veja como funciona na prática <?=si('arrow')?></a>
+ <?php endif; ?>
+ <figcaption>Prévia da plataforma e dos materiais digitais.</figcaption>
+ </figure>
 </div>
 </div></section>
 <section class="od-pasta-banner" aria-labelledby="od-pasta-banner-title">
@@ -411,6 +294,12 @@
   </div>
 </section>
 <section class="space" id="bonus-minisite" aria-labelledby="bonus-minisite-title"><div class="wrap"><div class="deliver-grid" style="align-items:center;background:#f4f9f6;border:1px solid #d8e8df;border-radius:24px;padding:clamp(20px,4vw,48px);gap:clamp(22px,4vw,48px)"><div><span class="sec-label">BÔNUS DO KIT RDC</span><h2 id="bonus-minisite-title" style="margin:12px 0 16px">Ganhe também um mini site <em>para sua clínica.</em></h2><p style="color:#54736b;line-height:1.7;max-width:490px">Apresente seus tratamentos, especialidades e informações de atendimento em uma página profissional, com localização e botão de contato pelo WhatsApp.</p><ul style="list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;color:#214d43;font-weight:700"><li>✓ Visual profissional adaptado ao celular</li><li>✓ Identidade visual e galeria personalizáveis</li><li>✓ Contato direto com novos pacientes</li></ul><p style="font-size:13px;color:#54736b;line-height:1.6">Acesse o editor de mini sites do Odonto Negócios pela área de membros do Kit RDC.</p><a href="?page=checkout" class="btn btn-large" style="margin-top:16px">QUERO O KIT COM O BÔNUS <?=si('arrow')?></a></div><figure style="margin:0;min-width:0"><img src="/assets/minisite-preview.webp" alt="Prévia ilustrativa do modelo de mini site odontológico do Odonto Negócios" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:14px"><figcaption style="text-align:center;font-size:11px;color:#54736b;margin-top:10px">Modelo ilustrativo. Personalize com os dados da sua clínica.</figcaption></figure></div></div></section>
+<?php if (is_file(dirname(__DIR__) . '/assets/rdc-hero.mp4')): ?>
+<section class="space" id="demonstracao" aria-labelledby="od-demo-title"><div class="wrap">
+ <div class="section-heading centered"><span class="sec-label">DEMONSTRAÇÃO DA PLATAFORMA</span><h2 id="od-demo-title">Veja como funciona <em>na prática.</em></h2><p>Conheça a biblioteca, a organização dos documentos e os recursos da plataforma. Aperte o play para assistir.</p></div>
+ <div class="od-demo-video"><video id="rdcHeroVideo" controls playsinline preload="none" width="960" height="540" aria-label="Demonstração do Odonto em Dia" <?php if (is_file(__DIR__ . '/assets/rdc-hero-poster.webp')): ?>poster="assets/rdc-hero-poster.webp"<?php else: ?>poster="assets/materiais-plataforma.webp"<?php endif; ?>><source src="/assets/rdc-hero.mp4" type="video/mp4"></video></div>
+</div></section>
+<?php endif; ?>
 <section class="offer-section" id="oferta"><div class="wrap"><div class="offer-layout"><div class="offer-copy"><span class="sec-label light-label">Sua área de trabalho documental</span><h2>Organize os documentos do seu consultório por R$ 67.</h2><p>Tenha seus documentos organizados em uma plataforma própria. Personalize os modelos, acompanhe as pendências e prepare sua pasta documental para impressão.</p>
 <div class="od-preparation-seal" role="note" aria-label="Preparação documental orientada pela RDC Anvisa 1.002 de 2025">
   <img src="assets/selo-preparacao-documental.svg?v=1" width="106" height="125" alt="Distintivo Odonto em Dia: Preparação documental, referência RDC 1.002/2025" loading="lazy" decoding="async">
@@ -425,7 +314,6 @@
 </main>
 <footer class="site-footer"><div class="wrap footer-flex"><div><a href="?page=inicio" class="footer-brand"><img class="footer-mark" src="assets/favicon.svg?v=9" width="26" height="26" alt=""> odonto<span>emdia</span></a><p>Ferramenta auxiliar de organização documental odontológica.<br>Sem vínculo, endosso ou certificação da Anvisa, CRO ou órgãos fiscalizadores.</p><p>Já é cliente? O suporte está disponível na sua área de membros.</p></div><div class="footer-links"><a href="#entrega">Ver materiais</a><a href="?page=entrar">Entrar</a><a href="mailto:contato@odontonegocios.com">Contato: contato@odontonegocios.com</a><a href="#base-legal">Base normativa</a><a href="?page=termos">Termos de uso</a><a href="?page=politica-privacidade">Privacidade</a><span>© 2026 Odonto em Dia</span></div></div></footer>
 <div class="mobile-sticky"><span><small>Pagamento único</small><b>R$ 67</b></span><a href="?page=checkout" class="btn">QUERO ACESSAR A PLATAFORMA <?=si('arrow')?></a></div>
-<script src="assets/hero-motion-v1.js?v=20261109-ray1" defer></script>
 <script>(function(){var s=document.getElementById('comparativo-rdc');if(!s||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){s.classList.add('od-compare-active');o.disconnect()}},{threshold:0.12});o.observe(s)})();</script>
 </body>
 </html>
