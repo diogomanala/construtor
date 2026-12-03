@@ -1,0 +1,32 @@
+name: Odonto Blender laptop preview
+on:
+  push:
+    branches: [feat/odonto-blender-laptop-20261203]
+    paths: ['tools/odonto-blender/**', '.github/workflows/odonto-blender-preview.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+      - name: Render with Cycles
+        run: blender -b -t 4 -P tools/odonto-blender/render_laptop.py
+      - name: Check result
+        run: |
+          test -s render-output/laptop-plate.png
+          test -s render-output/laptop.blend
+          test -s render-output/screen-quad.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: odonto-laptop-cycles
+          path: render-output/
+          retention-days: 7
