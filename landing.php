@@ -268,6 +268,7 @@
 .od-gif-toggle{border:0;background:transparent;color:#547468;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:3px 5px}
 .od-hero-gif-active .od-hero-product{display:none}
 @media(prefers-reduced-motion:reduce){.od-hero-gif-active .od-hero-gif{display:none}.od-hero-gif-active .od-hero-product{display:block}}
+.od-showcase-demo{min-width:0;align-self:start}.od-showcase-demo .od-demo-video{margin:0;width:100%;background:#eef3ef;border-radius:18px}.od-showcase-demo figcaption{margin-top:10px;text-align:center}
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -379,6 +380,12 @@
       
     </div>
     <div class="od-showcase-layout">
+      <?php if (is_file(dirname(__DIR__) . '/assets/rdc-hero.mp4')): ?>
+      <figure class="od-showcase-media od-showcase-demo" id="demonstracao">
+        <div class="od-demo-video"><video id="rdcHeroVideo" controls playsinline preload="none" width="960" height="540" aria-label="Demonstração do Odonto em Dia" <?php if (is_file(__DIR__ . '/assets/rdc-hero-poster.webp')): ?>poster="assets/rdc-hero-poster.webp"<?php else: ?>poster="assets/materiais-plataforma.webp"<?php endif; ?>><source src="/assets/rdc-hero.mp4" type="video/mp4"></video></div>
+        <figcaption>Demonstração da plataforma. Aperte o play para assistir.</figcaption>
+      </figure>
+      <?php else: ?>
       <figure class="od-showcase-media">
         <div class="od-showcase-photo">
           <img src="assets/odonto-clinica-plataforma-pasta-editorial.webp?v=1" width="1672" height="941" loading="lazy" decoding="async" alt="Cena ilustrativa: dentista satisfeito em consultório moderno, tablet com biblioteca documental e pasta A4 impressa em verde institucional.">
@@ -386,6 +393,7 @@
         </div>
         <figcaption>Imagem ilustrativa. Produto digital; a impressão é feita pelo usuário.</figcaption>
       </figure>
+      <?php endif; ?>
       <div class="od-showcase-story">
         <article class="od-showcase-step">
           <span class="od-showcase-step-label"><b>01</b> Prepare no editor</span>
@@ -429,12 +437,6 @@
 <details><summary>O valor de R$ 67 inclui a Autoinspeção 360 completa?</summary><p>O kit inclui a autoavaliação inicial de 15 pontos. A Autoinspeção 360 ampliada é um módulo complementar opcional, com 45 verificações e relatório interno. Não é uma inspeção sanitária oficial.</p></details>
 <details id="base-legal"><summary>Quais são as referências normativas da plataforma?</summary><p>O Odonto em Dia utiliza referências públicas da Anvisa, sem vínculo, endosso ou certificação de órgãos públicos. Consulte as fontes oficiais e a aplicabilidade das normas com o responsável técnico.</p><p><a href="https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&amp;cod_menu=8499&amp;cod_modulo=293&amp;link=S&amp;numeroAto=00001002&amp;orgao=RDC%2FDC%2FANVISA%2FMS&amp;seqAto=000&amp;tipo=RDC&amp;valorAno=2025" target="_blank" rel="noopener noreferrer">Consultar RDC Anvisa 1.002/2025</a></p><p><a href="https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/projeto-de-melhoria-do-processo-de-inspecao-sanitaria-em-servicos-de-saude-e-de-interesse-para-a-saude/harmonizacao-de-roteiros-objetivos-de-inspecao-roi/confira-os-materiais-disponibilizados-roi-planilhas-sintese-e-links-de-limesurvey" target="_blank" rel="noopener noreferrer">Consultar roteiro oficial de inspeção odontológica</a></p></details>
 </div></div></section>
-<?php if (is_file(dirname(__DIR__) . '/assets/rdc-hero.mp4')): ?>
-<section class="space" id="demonstracao" aria-labelledby="od-demo-title"><div class="wrap">
- <div class="section-heading centered"><span class="sec-label">DEMONSTRAÇÃO DA PLATAFORMA</span><h2 id="od-demo-title">Veja como funciona <em>na prática.</em></h2><p>Conheça a biblioteca, a organização dos documentos e os recursos da plataforma. Aperte o play para assistir.</p></div>
- <div class="od-demo-video"><video id="rdcHeroVideo" controls playsinline preload="none" width="960" height="540" aria-label="Demonstração do Odonto em Dia" <?php if (is_file(__DIR__ . '/assets/rdc-hero-poster.webp')): ?>poster="assets/rdc-hero-poster.webp"<?php else: ?>poster="assets/materiais-plataforma.webp"<?php endif; ?>><source src="/assets/rdc-hero.mp4" type="video/mp4"></video></div>
-</div></section>
-<?php endif; ?>
 </main>
 <footer class="site-footer"><div class="wrap footer-flex"><div><a href="?page=inicio" class="footer-brand"><img class="footer-mark" src="assets/favicon.svg?v=9" width="26" height="26" alt=""> odonto<span>emdia</span></a><p>Ferramenta auxiliar de organização documental odontológica.<br>Sem vínculo, endosso ou certificação da Anvisa, CRO ou órgãos fiscalizadores.</p><p>Já é cliente? O suporte está disponível na sua área de membros.</p></div><div class="footer-links"><a href="#entrega">Ver materiais</a><a href="?page=entrar">Entrar</a><a href="mailto:contato@odontonegocios.com">Contato: contato@odontonegocios.com</a><a href="#base-legal">Base normativa</a><a href="?page=termos">Termos de uso</a><a href="?page=politica-privacidade">Privacidade</a><span>© 2026 Odonto em Dia</span></div></div></footer>
 <div class="mobile-sticky"><span><small>Pagamento único</small><b>R$ 67</b></span><a href="?page=checkout" class="btn">QUERO ACESSAR A PLATAFORMA <?=si('arrow')?></a></div>
