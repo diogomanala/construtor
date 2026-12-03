@@ -299,6 +299,15 @@
 .od-inner-pocket{position:absolute;left:7%;right:7%;bottom:6%;height:30%;clip-path:polygon(0 20%,100% 0,100% 100%,0 100%);background:linear-gradient(145deg,#225a44,#153f30);box-shadow:inset 0 0 0 1px #66917b88;display:flex;align-items:flex-end;padding:2.5cqw 2cqw;color:#bdd6c4}
 .od-inner-pocket span{font-size:1.05cqw;letter-spacing:.12cqw;font-weight:600}
 
+
+.od-hero-product{position:relative}
+.od-motion-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.od-hero-product .od-motion-icon-toggle{position:absolute;z-index:12;top:4px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:25px;height:25px;padding:0;border:1px solid #d3e3da;border-radius:50%;background:#ffffffb8;color:#557c6e;cursor:pointer;box-shadow:0 1px 4px #214d4010}
+.od-motion-icon-toggle span{width:8px;height:10px;border-left:2px solid currentColor;border-right:2px solid currentColor;box-sizing:border-box}
+.od-motion-icon-toggle[aria-pressed="true"] span{width:0;height:0;border:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor;margin-left:2px}
+.od-motion-icon-toggle:focus-visible{outline:2px solid #168269;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.od-hero-product .od-motion-icon-toggle{display:none!important}}
+
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -377,7 +386,7 @@
   <div class="od-product-card od-product-card-two"><?=si('search')?><div><strong>Análise automática</strong><small>Referências normativas da Anvisa</small></div></div>
   <div class="od-product-card od-product-card-three"><?=si('clipboard')?><div><strong>Pasta sanitária personalizada</strong><small>Organize, revise e imprima</small></div></div>
  </div>
- <figcaption class="od-motion-caption">Demonstração ilustrativa. Pasta digital para revisão e impressão pelo usuário. <button type="button" class="od-scan-toggle" aria-pressed="false" aria-label="Pausar animação da demonstração">Pausar animação</button></figcaption>
+ <button type="button" class="od-scan-toggle od-motion-icon-toggle" aria-pressed="false" aria-label="Pausar animação da demonstração" title="Pausar animação" aria-describedby="od-motion-desc"><span aria-hidden="true"></span></button><span id="od-motion-desc" class="od-motion-sr">Demonstração ilustrativa. Pasta digital para revisão e impressão pelo usuário.</span>
 </figure>
 </div>
 </div></section>
@@ -465,7 +474,7 @@
 <footer class="site-footer"><div class="wrap footer-flex"><div><a href="?page=inicio" class="footer-brand"><img class="footer-mark" src="assets/favicon.svg?v=9" width="26" height="26" alt=""> odonto<span>emdia</span></a><p>Ferramenta auxiliar de organização documental odontológica.<br>Sem vínculo, endosso ou certificação da Anvisa, CRO ou órgãos fiscalizadores.</p><p>Já é cliente? O suporte está disponível na sua área de membros.</p></div><div class="footer-links"><a href="#entrega">Ver materiais</a><a href="?page=entrar">Entrar</a><a href="mailto:contato@odontonegocios.com">Contato: contato@odontonegocios.com</a><a href="#base-legal">Base normativa</a><a href="?page=termos">Termos de uso</a><a href="?page=politica-privacidade">Privacidade</a><span>© 2026 Odonto em Dia</span></div></div></footer>
 <div class="mobile-sticky"><span><small>Pagamento único</small><b>R$ 67</b></span><a href="?page=checkout" class="btn">QUERO ACESSAR A PLATAFORMA <?=si('arrow')?></a></div>
 <script>(function(){var s=document.getElementById('comparativo-rdc');if(!s||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){s.classList.add('od-compare-active');o.disconnect()}},{threshold:0.12});o.observe(s)})();</script>
-<script>(function(){var figure=document.querySelector('.od-hero-product');if(!figure)return;var button=figure.querySelector('.od-scan-toggle');if(!button)return;var paused=false,visible=true;function sync(){figure.classList.toggle('od-motion-paused',paused||!visible||document.hidden)}button.addEventListener('click',function(){paused=!paused;button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Retomar animação':'Pausar animação';button.setAttribute('aria-label',paused?'Retomar animação da demonstração':'Pausar animação da demonstração');sync()});if('IntersectionObserver' in window){new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:0.05}).observe(figure)}document.addEventListener('visibilitychange',sync);sync()})();</script>
+<script>(function(){var figure=document.querySelector('.od-hero-product');if(!figure)return;var button=figure.querySelector('.od-scan-toggle');if(!button)return;var paused=false,visible=true;function sync(){figure.classList.toggle('od-motion-paused',paused||!visible||document.hidden)}button.addEventListener('click',function(){paused=!paused;button.setAttribute('aria-pressed',String(paused));button.title=paused?'Retomar animação':'Pausar animação';button.setAttribute('aria-label',paused?'Retomar animação da demonstração':'Pausar animação da demonstração');sync()});if('IntersectionObserver' in window){new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:0.05}).observe(figure)}document.addEventListener('visibilitychange',sync);sync()})();</script>
 
 <script>(function(){var d=document.getElementById('base-legal');if(!d)return;function openLegal(){if(location.hash==='#base-legal')d.open=true}document.querySelectorAll('a[href="#base-legal"]').forEach(function(a){a.addEventListener('click',function(){d.open=true})});window.addEventListener('hashchange',openLegal);openLegal()})();</script>
 <script>(function(){
