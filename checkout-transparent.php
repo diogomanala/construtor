@@ -59,6 +59,7 @@ function od_transparent_submit():never {
         $p->commit();
     }catch(Throwable $e){if($p->inTransaction())$p->rollBack();od_transparent_json(['error'=>'Não foi possível registrar o pedido. Tente novamente.'],500);}
     od_meta_capture_checkout($id);
+    if(function_exists('od_attr_attach_order'))od_attr_attach_order($id);
     $_SESSION['od_transparent_attempt']['uncertain']=true;
     $payload=['type'=>'online','processing_mode'=>'automatic','total_amount'=>$value,'external_reference'=>$id,'description'=>'Odonto em Dia','payer'=>$payer,'transactions'=>['payments'=>[$payment]]];
     $r=od_mp_api('POST','/v1/orders',$payload,$attempt);

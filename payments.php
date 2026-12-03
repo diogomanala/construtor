@@ -64,6 +64,7 @@ function od_mp_start():never{
     $id=od_order_code();$code=bin2hex(random_bytes(24));$uuid=sprintf('%s-%s-%s-%s-%s',bin2hex(random_bytes(4)),bin2hex(random_bytes(2)),bin2hex(random_bytes(2)),bin2hex(random_bytes(2)),bin2hex(random_bytes(6)));
     $p=od_orders_db();$p->prepare('INSERT INTO od_orders(id,public_code,buyer_email,addon,amount_cents) VALUES(?,?,?,?,?)')->execute([$id,$code,$email,$addon,$amount]);
     od_meta_capture_checkout($id);
+    if(function_exists('od_attr_attach_order'))od_attr_attach_order($id);
     $return='https://odontonegocios.com/rdc/?page=pedido&code='.$code;
     $items=[['title'=>'Odonto em Dia - kit documental e plataforma','unit_price'=>'67.00','quantity'=>1]];
     if($addon)$items[]=['title'=>'Autoinspecao 360 - modulo complementar','unit_price'=>'37.00','quantity'=>1];

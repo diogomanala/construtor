@@ -1,0 +1,36 @@
+name: Odonto attribution QA
+on:
+  push:
+    branches:
+      - feat/odonto-attribution-20261203
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: PHP checks
+        run: |
+          if ! php -m | grep -qi pdo_sqlite; then sudo apt-get update -qq && sudo apt-get install -y -qq php-cli php-sqlite3; fi
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+          php tests/order-attribution-regression.php
+          php tests/tenant-regression.php
+          php tests/ops-smoke.php
+          php tests/plan-config-regression.php
+      - name: Existing purchase and payment behavior unchanged
+        run: |
+          git diff --exit-code bfe9765a588f45bdcd0aa5f19f92132e87c06d42 HEAD -- meta-pixel.php webhook.php access-delivery.php landing.php
+          python3 - <<'PY'
+          import subprocess,pathlib
+          base='bfe9765a588f45bdcd0aa5f19f92132e87c06d42'
+          for file in ['payments.php','checkout-transparent.php']:
+              original=subprocess.check_output(['git','show',base+':'+file],text=True)
+              updated=pathlib.Path(file).read_text().replace("    if(function_exists('od_attr_attach_order'))od_attr_attach_order($id);\n","")
+              assert original==updated, file
+          print('Payment logic unchanged except optional attribution hook')
+          PY

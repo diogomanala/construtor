@@ -28,11 +28,24 @@ function od_commercial_audit_page(): never {
    ['Segredo do webhook', $secretConfigured?'Configurado':'Não configurado', $secretConfigured, 'O código atual só utiliza consulta por ID de pedido; o segredo está no critério de ativação do checkout.'],
    ['Termos e privacidade', $legal?'Páginas criadas':'Páginas ausentes', $legal, 'Verifique as páginas e preencha dados comerciais reais antes de anunciar.'],
    ['Contato comercial', $hasSupport?'E-mail definido':'E-mail ainda não definido', $hasSupport, 'Configure OD_SUPPORT_EMAIL e confirme que a caixa de atendimento existe.'],
-   ['Pixel de compras Meta', 'Não implementado', false, 'Defina o pixel correto do Odonto em Dia e só depois configure PageView, InitiateCheckout e Purchase.'],
+   ['Pixel de compras Meta', defined('OD_META_PIXEL_ID')?'Implementado no código':'Não detectado', defined('OD_META_PIXEL_ID'), 'A presença do Pixel não confirma recebimento nem atribuição de compras no Meta. Confira os eventos e o registro da API abaixo.'],
    ['Teste de compra + ativação', $count['paid_activated']>0?'Existem acessos pagos ativados':'Sem ativação paga confirmada', $count['paid_activated']>0,'Contagem no banco não substitui testar o e-mail, login e o adicional com uma nova compra.']
   ];
   foreach($entries as [$title,$status,$good,$detail])echo '<article class="od-launch-card '.($good?'is-ready':'is-pending').'"><span>'.($good?'✓':'!').'</span><h2>'.esc($title).'</h2><strong>'.esc($status).'</strong><p>'.esc($detail).'</p></article>';
   echo '</div><div class="od-launch-bottom"><h2>Próximo teste necessário</h2><p>Abra o checkout em uma janela anônima, use um e-mail próprio, conclua uma compra real autorizada e confirme a ativação da conta e a entrega da Autoinspeção 360. Não faça pagamento falso e não use dados de pacientes nos testes.</p><a href="?page=checkout" class="btn">Abrir checkout</a><p>Pedidos pagos: '.(int)$count['paid'].' · com acesso ativado: '.(int)$count['paid_activated'].' · pendentes: '.(int)$count['pending'].' (resumo administrativo)</p></div></div>';
   echo '<style>.od-launch{max-width:1050px;margin:10px auto 60px}.od-launch>a{font-size:13px;color:#167765}.od-launch-kicker{display:block;margin:28px 0 8px;color:#418d68;font-size:10px;letter-spacing:1.6px;font-weight:800}.od-launch h1{font-size:clamp(29px,4vw,43px);margin:0 0 13px}.od-launch>p{color:#688075;font-size:14px;line-height:1.7;max-width:750px}.od-launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}.od-launch-card{background:#fff;padding:22px;border:1px solid #dbe8df;border-radius:15px}.od-launch-card>span{display:inline-grid;width:29px;height:29px;place-items:center;border-radius:50%;background:#eef4e8;color:#538346;font-weight:850}.od-launch-card.is-pending>span{background:#fff2e8;color:#af7032}.od-launch-card h2{font-size:16px;margin:13px 0 7px}.od-launch-card strong{font-size:12px;color:#317654}.od-launch-card.is-pending strong{color:#996533}.od-launch-card p{font-size:12px;line-height:1.65;color:#6d8177;margin:11px 0 0}.od-launch-bottom{background:#edf7f0;padding:24px;border-radius:16px}.od-launch-bottom h2{font-size:20px}.od-launch-bottom p{font-size:13px;line-height:1.7;color:#506d5c}@media(max-width:620px){.od-launch-grid{grid-template-columns:1fr}.od-launch-card{padding:18px}}</style>';
+  echo '<section class="od-launch-bottom" style="margin:20px 0"><h2>Origem dos pedidos pagos</h2><p>Últimos 40 pedidos pagos. Identificadores informados na URL na mesma sessão; não constituem atribuição oficial do Meta. A data é a última atualização do pedido, em UTC. Sem identificador significa origem não determinada, não necessariamente orgânica. CAPI enviada indica aceitação da API, não atribuição.</p>';
+  try{
+    $rows=od_attr_audit(od_orders_db());
+    echo '<div style="overflow-x:auto"><table style="min-width:850px;width:100%;border-collapse:collapse;font-size:12px"><thead><tr>';
+    foreach(['Atualização (UTC)','Valor','Origem','Campanha ID','Conjunto ID','Anúncio ID','Sinal de clique Meta','CAPI'] as $head)echo '<th scope="col" style="padding:9px;text-align:left;border-bottom:1px solid #d1ded6">'.esc($head).'</th>';
+    echo '</tr></thead><tbody>';
+    foreach($rows as $row){
+      $data=[$row['updated_at'],'R$ '.number_format((int)$row['amount_cents']/100,2,',','.'),$row['source']?:'Não determinada',$row['campaign_id']?:'Não registrado',$row['adset_id']?:'Não registrado',$row['ad_id']?:'Não registrado',(!empty($row['meta_click'])||!empty($row['click_cookie']))?'Sim':'Não registrado',$row['capi']];
+      echo '<tr>';foreach($data as $value)echo '<td style="padding:9px;border-bottom:1px solid #d1ded6">'.esc($value).'</td>';echo '</tr>';
+    }
+    echo '</tbody></table></div>';
+  }catch(Throwable $e){echo '<p>Diagnóstico auxiliar temporariamente indisponível.</p>';error_log('[Odonto] Diagnóstico de atribuição indisponível');}
+  echo '</section>';
   foot();exit;
 }
