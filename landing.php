@@ -356,13 +356,6 @@
 </figure>
 </div>
 </div></section>
-<section class="od-pasta-banner" aria-labelledby="od-pasta-banner-title">
-  <div class="od-pasta-banner-content">
-    <span class="od-pasta-banner-eyebrow">30 MODELOS + EDITOR ONLINE</span>
-    <h2 id="od-pasta-banner-title">A pasta documental da sua clínica <em>não precisa começar do zero.</em></h2>
-    <p>Personalize os documentos, revise com o responsável técnico e organize sua pasta A4 para imprimir.</p>
-  </div>
-</section>
 <section class="space od-compare-v1" id="comparativo-rdc" aria-labelledby="od-compare-title"><div class="wrap">
 <div class="section-heading centered"><span class="sec-label">COMPARE A ENTREGA</span><h2 id="od-compare-title">Antes de comprar seu kit RDC, <em>entenda a diferença.</em></h2><p>Receber modelos separados exige que você cuide da edição e da organização. No Odonto em Dia, essas etapas ficam reunidas na mesma plataforma.</p></div>
 <div class="od-compare-shell"><table class="od-compare-table"><thead><tr><th scope="col">O que você recebe</th><th scope="col">Kits de arquivos avulsos</th><th scope="col">Odonto em Dia</th></tr></thead><tbody>
@@ -371,121 +364,19 @@
 <tr><th scope="row">Preenchimento guiado com dados da clínica</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:170ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
 <tr><th scope="row">Histórico de versões</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:255ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
 <tr><th scope="row">Trilha de implementação</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:340ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
-<tr><th scope="row">Raio-X com análise automática e referências normativas</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:425ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
+<tr><th scope="row">Análise automática com referências normativas da Anvisa</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:425ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
 <tr><th scope="row">Montagem integrada da pasta A4</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:510ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
 <tr><th scope="row">Videoaula passo a passo</th><td><span class="od-compare-varies">Varia</span></td><td><span class="od-compare-check" style="--od-delay:595ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
 </tbody></table></div><p class="od-compare-note">Comparação com kits que entregam apenas arquivos avulsos. As funcionalidades de outras soluções podem variar.</p>
-<div class="od-compare-ray"><span class="od-ray-symbol"><?=si('search')?></span><div><span class="sec-label">RAIO-X DOCUMENTAL INTEGRADO</span><h3>Saiba o que precisa revisar antes de imprimir.</h3><p>O Raio-X realiza uma checagem automática do preenchimento e dos dados declarados, identifica possíveis pendências e apresenta as referências normativas relacionadas à RDC 1.002. Tudo dentro da plataforma, para orientar a revisão do responsável técnico.</p><small>Não substitui a revisão técnica nem certifica a conformidade sanitária.</small></div></div>
-<div class="od-compare-cta"><a class="btn btn-large" href="?page=checkout">QUERO ORGANIZAR MEU CONSULTÓRIO <?=si('arrow')?></a></div>
+<div class="od-compare-ray"><span class="od-ray-symbol"><?=si('search')?></span><div><span class="sec-label">ANÁLISE AUTOMÁTICA INTEGRADA</span><h3>Saiba o que precisa revisar antes de imprimir.</h3><p>O sistema confere o preenchimento dos documentos, aponta possíveis pendências e apresenta as referências da RDC 1.002 relacionadas ao modelo. Você sabe o que revisar antes de imprimir.</p><small>Não substitui a revisão técnica nem certifica a conformidade sanitária.</small></div></div>
+<div class="od-compare-cta"><a class="btn btn-large" href="?page=checkout">QUERO ADEQUAR MEU CONSULTÓRIO <?=si('arrow')?></a></div>
 </div></section>
-<section class="kit-clarity" aria-label="Entenda exatamente o produto"><div class="wrap"><div class="kit-clarity-head"><span class="sec-label">Trilha Documental Guiada</span><h2>Saiba por onde começar. <em>Prepare e acompanhe cada etapa.</em></h2><p>Uma sequência de uso com autoavaliação, modelos editáveis e acompanhamento. Prepare os documentos na plataforma, consulte as referências oficiais e reúna uma pasta A4 organizada para imprimir após a revisão do responsável técnico.</p></div><div class="kit-clarity-grid">
-<article class="kit-clarity-card"><div class="kit-clarity-icon"><?=si('book')?></div><div><h3>1. Veja por onde começar</h3><p>Faça a <strong>autoavaliação inicial de 15 pontos</strong> e siga a trilha de primeiros passos para organizar a documentação da clínica.</p></div></article>
-<article class="kit-clarity-card"><div class="kit-clarity-icon"><?=si('file')?></div><div><h3>2. Edite dentro da plataforma</h3><p>Escolha entre <strong>30 materiais de referência</strong>, preencha os dados guiados e salve versões para revisão técnica.</p></div></article>
-<article class="kit-clarity-card"><div class="kit-clarity-icon"><?=si('progress')?></div><div><h3>3. Revise e prepare para imprimir</h3><p>Acompanhe pendências, consulte fontes oficiais e monte uma <strong>pasta A4 com capa, índice e divisórias</strong>. A aprovação técnica é feita pelo RT.</p></div></article>
-</div><p class="kit-clarity-note">Os modelos e versões ficam organizados no ambiente da clínica.</p></div></section>
-<section class="facts"><div class="wrap facts-grid"><div><b>30</b><span>materiais na biblioteca</span></div><div><b>18</b><span>minutas de POPs</span></div><div><b>17</b><span>frentes de acompanhamento</span></div><div><b>15</b><span>verificações iniciais</span></div></div></section>
-
-<section class="space deliver" id="entrega"><div class="wrap"><div class="section-heading centered"><span class="sec-label">O que você recebe</span><h2>Edite, salve e prepare para imprimir. <em>Tudo na plataforma.</em></h2><p>A biblioteca guarda os materiais e o editor registra suas versões. Você pode voltar ao trabalho quando quiser e acompanhar as pendências. Os modelos precisam de adaptação e revisão pelo responsável técnico.</p></div><div class="deliver-grid"><article class="deliver-highlight"><span class="mini-label"><?=si('monitor')?> INCLUÍDO NO KIT DE R$ 67</span><h3>Seu editor e sua pasta documental A4</h3><p>Prepare minutas no editor, salve versões e reúna documentos em uma pasta com capa personalizada, índice e divisórias, pronta para a etapa de revisão e impressão.</p><div class="deliver-highlight-list"><span><?=si('check')?> Onboarding guiado em três etapas</span><span><?=si('check')?> 17 frentes de acompanhamento</span><span><?=si('check')?> Responsáveis, prazos e observações</span><span><?=si('check')?> Autoavaliação inicial com 15 verificações</span><span><?=si('check')?> Pasta A4 para impressão, com capa, índice e divisórias</span></div><a href="?page=amostra" class="inline-link">Ver uma amostra real de minuta <?=si('arrow')?></a></article><div class="deliver-side"><article><span class="small-icon"><?=si('file')?></span><div><strong>18 POPs</strong><p>Minutas de rotinas operacionais, incluindo higienização, processamento de produtos, resíduos e segurança.</p></div></article><article><span class="small-icon"><?=si('clipboard')?></span><div><strong>7 planos estruturados</strong><p>Modelos para organizar PSP, PP-IRAS, PGRSS, PGTS, água, educação permanente e manutenção.</p></div></article><article><span class="small-icon"><?=si('book')?></span><div><strong>2 materiais de SDBPF</strong><p>Mapa dos itens do artigo 113 e estrutura de manual-mestre para preenchimento.</p></div></article><article><span class="small-icon"><?=si('list')?></span><div><strong>2 materiais de formulários e 1 guia</strong><p>Controles, termo de ciência da equipe e roteiro inicial de implantação.</p></div></article></div></div><p class="disclosure">Os materiais podem ser consultados e personalizados na plataforma, com versões salvas, exportação para Word (DOCX) e opção de impressão em PDF. A revisão e aprovação pelo responsável técnico não estão incluídas.</p></div></section>
-<section class="space pack-gallery" aria-label="O que o kit entrega na plataforma">
-  <div class="wrap">
-    <div class="section-heading centered">
-      <span class="sec-label">Materiais organizados em um só lugar</span>
-      <h2>Veja como funciona e <em>o que você recebe.</em></h2>
-      <p>Uma visão prática do sistema e dos materiais disponíveis no seu acesso.</p>
-    </div>
-    <div class="pack-gallery-layout">
-      <figure class="pack-gallery-card">
-        <img src="assets/como-funciona.webp" width="980" height="980" loading="lazy" decoding="async" alt="Fluxo ilustrado: cadastro, personalização dos documentos e acompanhamento">
-        <figcaption><strong>Passo a passo guiado</strong><span>Cadastre o consultório, personalize modelos e acompanhe pendências.</span></figcaption>
-      </figure>
-      <figure class="pack-gallery-card">
-        <img src="assets/materiais-plataforma.webp" width="980" height="980" loading="lazy" decoding="async" alt="Pastas e materiais digitais organizados na biblioteca Odonto em Dia">
-        <figcaption><strong>Biblioteca de 30 materiais</strong><span>POPs, planos, formulários, SDBPF e guia em uma biblioteca online.</span></figcaption>
-      </figure>
-    </div>
-    <p class="pack-gallery-note">Mockups ilustrativos. Documentos são minutas para adaptação e revisão do responsável técnico.</p>
-  </div>
-</section>
-<section class="space normative" id="base-legal"><div class="wrap"><div class="section-heading split"><div><span class="sec-label">Legislação sanitária odontológica</span><h2>RDC 1.002/2025: <em>consulte a norma e organize suas rotinas.</em></h2></div><p>A plataforma usa documentos de referência para apoiar a organização. Não é um produto da Anvisa nem possui certificação ou chancela de órgãos públicos.</p></div><div class="norm-grid"><a href="https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&amp;cod_menu=8499&amp;cod_modulo=293&amp;link=S&amp;numeroAto=00001002&amp;orgao=RDC%2FDC%2FANVISA%2FMS&amp;seqAto=000&amp;tipo=RDC&amp;valorAno=2025" target="_blank" rel="noopener noreferrer" class="norm-card"><span class="icon-box"><?=si('file')?></span><strong>RDC Anvisa 1.002/2025</strong><small>Boas práticas de funcionamento dos serviços odontológicos</small><span class="norm-foot">Consultar texto da norma <?=si('arrow')?></span></a><a href="https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/projeto-de-melhoria-do-processo-de-inspecao-sanitaria-em-servicos-de-saude-e-de-interesse-para-a-saude/harmonizacao-de-roteiros-objetivos-de-inspecao-roi/confira-os-materiais-disponibilizados-roi-planilhas-sintese-e-links-de-limesurvey" target="_blank" rel="noopener noreferrer" class="norm-card"><span class="icon-box"><?=si('clipboard')?></span><strong>Roteiro de Inspeção Odontológica</strong><small>Referência pública da Anvisa, versão 1.2, agosto/2026</small><span class="norm-foot">Consultar material oficial <?=si('arrow')?></span></a><div class="norm-note"><?=si('shield')?><span><b>Importante:</b> “Alinhado à norma” não significa “certificado pela Anvisa”. A implementação e a avaliação da conformidade são atividades distintas da entrega de modelos.</span></div></div></div></section>
-<section class="space od-rdc-editorial" id="orientacao-rdc" aria-labelledby="od-rdc-title">
-  <div class="wrap">
-    <div class="od-rdc-heading">
-      <div class="od-rdc-heading-copy">
-        <span class="sec-label">RDC Anvisa nº 1.002/2025 · Organização documental</span>
-        <h2 id="od-rdc-title">Se pedirem os documentos da clínica hoje, <em>o que você já consegue apresentar?</em></h2>
-        <p>POPs, registros, planos e responsabilidades precisam refletir a rotina real do consultório. A trilha do Odonto em Dia ajuda a localizar modelos, preparar minutas e acompanhar pontos que ainda precisam de atenção.</p>
-      </div>
-      <div class="od-rdc-heading-aside">
-        <span class="od-rdc-aside-icon"><?=si('list')?></span>
-        <strong>Comece pelo que precisa conferir.</strong>
-        <p>Organize os materiais antes da revisão do responsável técnico.</p>
-      </div>
-    </div>
-    <p class="od-rdc-mobile-hint">Deslize para conhecer os 5 assuntos <?=si('arrow')?></p>
-    <div class="od-rdc-card-grid" aria-label="Assuntos para conferir na documentação">
-      <article class="od-rdc-card">
-        <div class="od-rdc-card-icon"><?=si('file')?></div>
-        <span class="od-rdc-card-number">01</span>
-        <h3>Documentos do estabelecimento</h3>
-        <p>Confira dados cadastrais, documentação do serviço e situação da licença sanitária, conforme o caso.</p>
-      </article>
-      <article class="od-rdc-card">
-        <div class="od-rdc-card-icon"><?=si('clipboard')?></div>
-        <span class="od-rdc-card-number">02</span>
-        <h3>POPs e biossegurança</h3>
-        <p>Prepare procedimentos escritos coerentes com as rotinas e os riscos da sua equipe.</p>
-      </article>
-      <article class="od-rdc-card">
-        <div class="od-rdc-card-icon"><?=si('list')?></div>
-        <span class="od-rdc-card-number">03</span>
-        <h3>Registros das rotinas</h3>
-        <p>Organize evidências de esterilização, limpeza e manutenção das atividades realizadas.</p>
-      </article>
-      <article class="od-rdc-card">
-        <div class="od-rdc-card-icon"><?=si('shield')?></div>
-        <span class="od-rdc-card-number">04</span>
-        <h3>Resíduos e PGRSS</h3>
-        <p>Reúna o plano e os registros relacionados ao gerenciamento de resíduos do serviço.</p>
-      </article>
-      <article class="od-rdc-card">
-        <div class="od-rdc-card-icon"><?=si('user')?></div>
-        <span class="od-rdc-card-number">05</span>
-        <h3>Revisão do responsável técnico</h3>
-        <p>Identifique minutas ainda pendentes de conferência, validação profissional e formalização.</p>
-      </article>
-    </div>
-    <div class="od-rdc-checklist">
-      <div class="od-rdc-checklist-title">
-        <span class="od-rdc-checklist-icon"><?=si('clipboard')?></span>
-        <div>
-          <span class="sec-label">Roteiro inicial</span>
-          <h3>Por onde começar a organização?</h3>
-          <p>Exemplos de frentes documentais a avaliar. A aplicabilidade depende dos serviços prestados e das normas pertinentes.</p>
-        </div>
-      </div>
-      <ul class="od-rdc-checklist-items" aria-label="Exemplos de frentes a conferir">
-        <li><?=si('check')?> Dados e licença do estabelecimento</li>
-        <li><?=si('check')?> POPs utilizados pela equipe</li>
-        <li><?=si('check')?> Registros de esterilização</li>
-        <li><?=si('check')?> PGRSS e resíduos</li>
-        <li><?=si('check')?> Limpeza e manutenção</li>
-        <li><?=si('check')?> Revisão técnica das minutas</li>
-      </ul>
-      <div class="od-rdc-checklist-action">
-        <a class="btn btn-large" href="#oferta">Conhecer a trilha guiada <?=si('arrow')?></a>
-        <span>Na plataforma, você acompanha documentos e pendências no mesmo acesso.</span>
-      </div>
-    </div>
-    <p class="od-rdc-technical-note"><?=si('shield')?> A plataforma organiza modelos e permite conferência de preenchimento. Não emite licença, certificado ou parecer de conformidade. A aplicação das normas e a revisão dos documentos dependem do responsável técnico e da realidade da clínica.</p>
-  </div>
-</section>
-
-<section class="od-showcase space" aria-labelledby="od-showcase-heading">
+<section class="od-showcase space" id="metodo" aria-labelledby="od-showcase-heading">
   <div class="wrap">
     <div class="od-showcase-heading">
       <span class="sec-label">Do editor online à pasta impressa</span>
-      <h2 id="od-showcase-heading">Sua documentação organizada para <em>sair da tela e fazer parte da rotina.</em></h2>
-      <p>Uma plataforma para preparar os documentos da clínica, acompanhar o que falta e reunir as versões para revisão técnica e impressão.</p>
+      <h2 id="od-showcase-heading">Do documento à pasta sanitária <em>em três etapas.</em></h2>
+      
     </div>
     <div class="od-showcase-layout">
       <figure class="od-showcase-media">
@@ -493,48 +384,51 @@
           <img src="assets/odonto-clinica-plataforma-pasta-editorial.webp?v=1" width="1672" height="941" loading="lazy" decoding="async" alt="Cena ilustrativa: dentista satisfeito em consultório moderno, tablet com biblioteca documental e pasta A4 impressa em verde institucional.">
           <span class="od-showcase-photo-tag"><?=si('check')?> Plataforma + pasta A4</span>
         </div>
-        <figcaption>Composição publicitária ilustrativa, não uma captura real da tela. Produto 100% digital: a impressão é feita pelo usuário. Os documentos requerem revisão do RT.</figcaption>
+        <figcaption>Imagem ilustrativa. Produto digital; a impressão é feita pelo usuário.</figcaption>
       </figure>
       <div class="od-showcase-story">
         <article class="od-showcase-step">
           <span class="od-showcase-step-label"><b>01</b> Prepare no editor</span>
           <h3>Personalize sem começar tudo do zero.</h3>
-          <p>Escolha entre 30 materiais de referência, preencha os dados da clínica e adapte as minutas às rotinas que realmente são executadas.</p>
+          <p>Comece pela autoavaliação de 15 pontos. Escolha um dos 30 modelos, preencha os dados da clínica e personalize o documento.</p>
           <span class="od-showcase-step-foot"><?=si('file')?> Biblioteca e versões salvas</span>
         </article>
         <article class="od-showcase-step">
           <span class="od-showcase-step-label"><b>02</b> Confira o que falta</span>
           <h3>Tenha clareza antes da revisão técnica.</h3>
-          <p>Acompanhe pendências, consulte referências normativas relacionadas e use a conferência de preenchimento para localizar pontos que precisam de atenção.</p>
+          <p>Use a análise de preenchimento, acompanhe pendências e consulte as referências normativas relacionadas.</p>
           <span class="od-showcase-step-foot"><?=si('clipboard')?> Trilha guiada e acompanhamento</span>
         </article>
         <article class="od-showcase-step">
           <span class="od-showcase-step-label"><b>03</b> Monte a pasta A4</span>
           <h3>Prepare a versão para impressão.</h3>
-          <p>Reúna os modelos selecionados com capa, índice e divisórias. Depois da revisão e formalização pertinentes, imprima ou salve o conjunto em PDF.</p>
+          <p>Reúna os documentos com capa, índice e divisórias. Após revisão técnica, imprima ou salve em PDF.</p>
           <span class="od-showcase-step-foot"><?=si('book')?> Pasta digital pronta para montar</span>
         </article>
         <div class="od-showcase-end">
           <strong>Tudo isso dentro da plataforma Odonto em Dia.</strong>
-          <p>Sem envio de pasta física. A revisão e a aplicação das normas são de responsabilidade da clínica e de seu RT.</p>
-          <a class="btn btn-large" href="#oferta">Conhecer a plataforma por R$ 67 <?=si('arrow')?></a>
+          
+          <a class="btn btn-large" href="?page=checkout">Acessar a plataforma por R$ 67 <?=si('arrow')?></a>
         </div>
       </div>
     </div>
   </div>
 </section>
-<section class="space" id="bonus-minisite" aria-labelledby="bonus-minisite-title"><div class="wrap"><div class="deliver-grid" style="align-items:center;background:#f4f9f6;border:1px solid #d8e8df;border-radius:24px;padding:clamp(20px,4vw,48px);gap:clamp(22px,4vw,48px)"><div><span class="sec-label">BÔNUS DO KIT RDC</span><h2 id="bonus-minisite-title" style="margin:12px 0 16px">Ganhe também um mini site <em>para sua clínica.</em></h2><p style="color:#54736b;line-height:1.7;max-width:490px">Apresente seus tratamentos, especialidades e informações de atendimento em uma página profissional, com localização e botão de contato pelo WhatsApp.</p><ul style="list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;color:#214d43;font-weight:700"><li>✓ Visual profissional adaptado ao celular</li><li>✓ Identidade visual e galeria personalizáveis</li><li>✓ Contato direto com novos pacientes</li></ul><p style="font-size:13px;color:#54736b;line-height:1.6">Acesse o editor de mini sites do Odonto Negócios pela área de membros do Kit RDC.</p><a href="?page=checkout" class="btn btn-large" style="margin-top:16px">QUERO O KIT COM O BÔNUS <?=si('arrow')?></a></div><figure style="margin:0;min-width:0"><img src="/assets/minisite-preview.webp" alt="Prévia ilustrativa do modelo de mini site odontológico do Odonto Negócios" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:14px"><figcaption style="text-align:center;font-size:11px;color:#54736b;margin-top:10px">Modelo ilustrativo. Personalize com os dados da sua clínica.</figcaption></figure></div></div></section>
-<section class="offer-section" id="oferta"><div class="wrap"><div class="offer-layout"><div class="offer-copy"><span class="sec-label light-label">Sua área de trabalho documental</span><h2>Organize os documentos do seu consultório por R$ 67.</h2><p>Tenha seus documentos organizados em uma plataforma própria. Personalize os modelos, acompanhe as pendências e prepare sua pasta documental para impressão.</p>
-<div class="od-preparation-seal" role="note" aria-label="Preparação documental orientada pela RDC Anvisa 1.002 de 2025">
-  <img src="assets/selo-preparacao-documental.svg?v=1" width="106" height="125" alt="Distintivo Odonto em Dia: Preparação documental, referência RDC 1.002/2025" loading="lazy" decoding="async">
-  <div class="od-preparation-seal-copy">
-    <span>REFERÊNCIA NORMATIVA</span>
-    <strong>Prepare os documentos da clínica com uma trilha guiada.</strong>
-    <p>Modelos e conferência de preenchimento com referências à RDC Anvisa nº 1.002/2025. A revisão e a implementação cabem ao responsável técnico.</p>
-    <small>Distintivo da plataforma, não é certificado de regularidade sanitária.</small>
-  </div>
-</div><ul><li><?=si('check')?> 30 materiais de referência</li><li><?=si('check')?> Editor online e videoaulas passo a passo</li><li><?=si('check')?> Pasta A4 premium com sua identidade visual, pronta para imprimir após revisão</li><li><?=si('check')?> Bônus: mini site profissional para sua clínica</li><li><?=si('check')?> Pagamento único, sem mensalidade</li></ul></div><div class="pricing"><div class="pricing-top"><span>ODONTO EM DIA</span><span class="price-label">KIT PRINCIPAL</span></div><div class="price-main"><small>R$</small> 67<sup>,00</sup></div><p>Pagamento único · sem mensalidade.</p><a class="btn btn-large btn-block" href="?page=checkout">QUERO ORGANIZAR MEU CONSULTÓRIO <?=si('arrow')?></a><div class="pricing-note"><?=si('lock')?> Pagamento seguro pelo Mercado Pago. Acesso após confirmação.</div></div></div></div></section>
-<section class="space faq" id="duvidas"><div class="wrap"><div class="section-heading centered"><span class="sec-label">Perguntas frequentes</span><h2>O que saber antes de usar.</h2></div><div class="faq-list"><details><summary>O kit deixa minha clínica regularizada automaticamente?</summary><p>Não. Ele auxilia na organização documental. O responsável técnico deve adaptar, aprovar e implementar os documentos aplicáveis, e a situação do estabelecimento depende da realidade do serviço e das autoridades competentes.</p></details><details><summary>Os documentos já vêm assinados ou certificados?</summary><p>Não. São minutas de referência, não documentos homologados ou certificados oficiais. Não emitimos alvarás, certificações nem laudos.</p></details><details><summary>Os documentos ficam prontos para impressão?</summary><p>Sim. Na plataforma, você seleciona os modelos e monta uma pasta A4 com capa personalizada, índice, divisórias e espaços para assinatura. A prévia abre no navegador, onde você pode imprimir ou salvar como PDF. Os modelos precisam ser adaptados, conferidos e aprovados pelo responsável técnico antes do uso oficial. A plataforma não faz essa aprovação automaticamente.</p></details><details><summary>Quantos materiais estão incluídos?</summary><p>30 materiais na biblioteca: 18 minutas de POPs, 7 roteiros de planos, 2 documentos de SDBPF, 2 materiais de formulários e 1 guia inicial. Também há 17 frentes de acompanhamento no painel e 15 verificações iniciais.</p></details><details><summary>É só uma área de membros com arquivos para baixar?</summary><p>Não. Você acessa uma biblioteca organizada, preenche campos guiados e trabalha nas minutas dentro da plataforma. O sistema registra versões e permite acompanhar pendências. Os documentos continuam sendo modelos de referência que exigem revisão técnica.</p></details><details><summary>Preciso instalar algum programa?</summary><p>Não. O kit fica organizado numa plataforma online que abre no navegador, inclusive no celular. Você abre os modelos, preenche informações guiadas, ajusta o texto quando necessário e salva novas versões. A biblioteca e o acompanhamento ficam no mesmo ambiente.</p></details><details><summary>O valor de R$ 67 inclui a Autoinspeção 360 completa?</summary><p>Não. O kit inclui a autoavaliação inicial com 15 pontos. A Autoinspeção 360 ampliada é um módulo complementar opcional, com 45 verificações e relatório de acompanhamento interno. Não é uma inspeção sanitária oficial.</p></details><details><summary>Já posso pagar e receber meu acesso?</summary><p><?=od_mp_ready()?'Sim. Você confere o valor do kit e do adicional opcional antes de seguir para o Mercado Pago. O acesso é liberado após a confirmação do pagamento.':'A etapa de pagamento está em configuração no momento. O checkout mostrará quando estiver disponível, sem realizar cobranças enquanto estiver inativo.'?></p></details></div></div></section>
+<section class="space deliver" id="entrega"><div class="wrap">
+<div class="section-heading centered"><span class="sec-label">O QUE VOCÊ RECEBE</span><h2>30 materiais editáveis <em>em um só acesso.</em></h2></div>
+<div class="deliver-grid"><article class="deliver-highlight"><span class="mini-label"><?=si('monitor')?> INCLUÍDO NOS R$ 67</span><h3>Seu ambiente de trabalho documental</h3><div class="deliver-highlight-list"><span><?=si('check')?> Editor online com preenchimento guiado</span><span><?=si('check')?> Histórico de versões e análise de preenchimento</span><span><?=si('check')?> 17 frentes de acompanhamento, com responsáveis e prazos</span><span><?=si('check')?> Autoavaliação inicial de 15 pontos e videoaulas</span><span><?=si('check')?> Exportação para Word e impressão em PDF</span></div><a href="?page=amostra" class="inline-link">Ver uma amostra real de documento <?=si('arrow')?></a></article>
+<div class="deliver-side"><article><span class="small-icon"><?=si('file')?></span><div><strong>18 POPs</strong><p>Higienização, esterilização, processamento de produtos, resíduos e segurança.</p></div></article><article><span class="small-icon"><?=si('clipboard')?></span><div><strong>7 planos estruturados</strong><p>PSP, PP-IRAS, PGRSS, PGTS, água, educação permanente e manutenção.</p></div></article><article><span class="small-icon"><?=si('book')?></span><div><strong>2 materiais de SDBPF</strong><p>Mapa de requisitos do artigo 113 e modelo de manual-mestre.</p></div></article><article><span class="small-icon"><?=si('list')?></span><div><strong>2 materiais de formulários e 1 guia</strong><p>Controles, termo de ciência e roteiro de implantação.</p></div></article></div></div>
+<div id="bonus-minisite" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f4f9f6;border:1px solid #d8e8df;border-radius:16px;margin:22px 0 0;padding:16px 20px"><span class="small-icon"><?=si('monitor')?></span><div style="flex:1;min-width:180px"><strong>Bônus: mini site profissional para sua clínica</strong><p style="margin:4px 0 0;font-size:14px;color:#54736b">Personalize sua página com tratamentos, galeria, localização e contato pelo WhatsApp. Editor incluído na área de membros.</p></div></div>
+</div></section>
+<section class="offer-section" id="oferta"><div class="wrap"><div class="offer-layout"><div class="offer-copy"><span class="sec-label light-label">Sua área de trabalho documental</span><h2>Sua plataforma documental por R$ 67.</h2><p>Acesso ao kit principal, com editor, análise documental e montagem da pasta A4.</p>
+<ul><li><?=si('check')?> 30 materiais de referência</li><li><?=si('check')?> Editor online e videoaulas passo a passo</li><li><?=si('check')?> Pasta A4 premium com sua identidade visual, pronta para imprimir após revisão</li><li><?=si('check')?> Bônus: mini site profissional para sua clínica</li><li><?=si('check')?> Pagamento único, sem mensalidade</li></ul></div><div class="pricing"><div class="pricing-top"><span>ODONTO EM DIA</span><span class="price-label">KIT PRINCIPAL</span></div><div class="price-main"><small>R$</small> 67<sup>,00</sup></div><p>Pagamento único · sem mensalidade.</p><p style="font-size:12px">Autoinspeção 360 ampliada disponível como adicional opcional.</p><a class="btn btn-large btn-block" href="?page=checkout">QUERO ADEQUAR MEU CONSULTÓRIO <?=si('arrow')?></a><div class="pricing-note"><?=si('lock')?> Pagamento seguro pelo Mercado Pago. Acesso após confirmação.</div></div></div></div></section>
+<section class="space faq" id="duvidas"><div class="wrap"><div class="section-heading centered"><span class="sec-label">PERGUNTAS FREQUENTES</span><h2>O que saber antes de comprar.</h2></div><div class="faq-list">
+<details><summary>Como acesso a plataforma?</summary><p>Você acessa pelo navegador, inclusive no celular, sem instalar programas. O editor, os documentos e o acompanhamento ficam no mesmo ambiente. <?=od_mp_ready()?'O acesso é liberado após a confirmação do pagamento pelo Mercado Pago.':'A etapa de pagamento está em configuração; o checkout informa a disponibilidade.'?></p></details>
+<details><summary>Vou receber arquivos Word, links do Canva ou uma pasta física?</summary><p>Não. Você recebe acesso à plataforma online. Pode exportar os documentos para Word (DOCX) ou montar a pasta A4 com capa, índice e divisórias, para imprimir ou salvar em PDF após a revisão. Não há envio de pasta física.</p></details>
+<details><summary>Como funciona a análise documental e a revisão técnica?</summary><p>A conferência automática identifica possíveis pendências de preenchimento e dados declarados e apresenta referências normativas relacionadas ao modelo. Os documentos são minutas que precisam ser adaptadas, revisadas, aprovadas e formalizadas conforme as exigências aplicáveis. O sistema não certifica a regularidade da clínica, não emite alvarás, laudos ou documentos assinados e não substitui o responsável técnico. A revisão e a aprovação técnica não estão incluídas.</p></details>
+<details><summary>O valor de R$ 67 inclui a Autoinspeção 360 completa?</summary><p>O kit inclui a autoavaliação inicial de 15 pontos. A Autoinspeção 360 ampliada é um módulo complementar opcional, com 45 verificações e relatório interno. Não é uma inspeção sanitária oficial.</p></details>
+<details id="base-legal"><summary>Quais são as referências normativas da plataforma?</summary><p>O Odonto em Dia utiliza referências públicas da Anvisa, sem vínculo, endosso ou certificação de órgãos públicos. Consulte as fontes oficiais e a aplicabilidade das normas com o responsável técnico.</p><p><a href="https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&amp;cod_menu=8499&amp;cod_modulo=293&amp;link=S&amp;numeroAto=00001002&amp;orgao=RDC%2FDC%2FANVISA%2FMS&amp;seqAto=000&amp;tipo=RDC&amp;valorAno=2025" target="_blank" rel="noopener noreferrer">Consultar RDC Anvisa 1.002/2025</a></p><p><a href="https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/projeto-de-melhoria-do-processo-de-inspecao-sanitaria-em-servicos-de-saude-e-de-interesse-para-a-saude/harmonizacao-de-roteiros-objetivos-de-inspecao-roi/confira-os-materiais-disponibilizados-roi-planilhas-sintese-e-links-de-limesurvey" target="_blank" rel="noopener noreferrer">Consultar roteiro oficial de inspeção odontológica</a></p></details>
+</div></div></section>
 <?php if (is_file(dirname(__DIR__) . '/assets/rdc-hero.mp4')): ?>
 <section class="space" id="demonstracao" aria-labelledby="od-demo-title"><div class="wrap">
  <div class="section-heading centered"><span class="sec-label">DEMONSTRAÇÃO DA PLATAFORMA</span><h2 id="od-demo-title">Veja como funciona <em>na prática.</em></h2><p>Conheça a biblioteca, a organização dos documentos e os recursos da plataforma. Aperte o play para assistir.</p></div>
@@ -547,5 +441,6 @@
 <script>(function(){var s=document.getElementById('comparativo-rdc');if(!s||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){s.classList.add('od-compare-active');o.disconnect()}},{threshold:0.12});o.observe(s)})();</script>
 <script>(function(){var figure=document.querySelector('.od-hero-product');if(!figure)return;var button=figure.querySelector('.od-scan-toggle');if(!button)return;var paused=false,visible=true;function sync(){figure.classList.toggle('od-motion-paused',paused||!visible||document.hidden)}button.addEventListener('click',function(){paused=!paused;button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Retomar animação':'Pausar animação';button.setAttribute('aria-label',paused?'Retomar animação da demonstração':'Pausar animação da demonstração');sync()});if('IntersectionObserver' in window){new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:0.05}).observe(figure)}document.addEventListener('visibilitychange',sync);sync()})();</script>
 <script>(function(){var f=document.querySelector('.od-hero-gif');if(!f)return;var i=f.querySelector('img'),c=f.querySelector('canvas'),b=f.querySelector('button'),src=i.getAttribute('src'),paused=false;b.addEventListener('click',function(){if(!paused){if(!i.complete||!i.naturalWidth)return;try{c.getContext('2d').drawImage(i,0,0,c.width,c.height)}catch(e){return}c.hidden=false;i.hidden=true;i.removeAttribute('src')}else{i.setAttribute('src',src);i.hidden=false;c.hidden=true}paused=!paused;b.setAttribute('aria-pressed',String(paused));b.textContent=paused?'Retomar animação':'Pausar animação'});i.addEventListener('error',function(){if(paused||!i.getAttribute('src'))return;var p=f.closest('.hero-media');p.classList.remove('od-hero-gif-active');f.hidden=true;f.style.display='none'})})();</script>
+<script>(function(){var d=document.getElementById('base-legal');if(!d)return;function openLegal(){if(location.hash==='#base-legal')d.open=true}document.querySelectorAll('a[href="#base-legal"]').forEach(function(a){a.addEventListener('click',function(){d.open=true})});window.addEventListener('hashchange',openLegal);openLegal()})();</script>
 </body>
 </html>
