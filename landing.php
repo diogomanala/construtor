@@ -370,6 +370,25 @@
 .od-bonus-copy .od-bonus-included{font-size:13px;color:#316655;border-top:1px solid #d5e5db;padding-top:14px;margin-bottom:0}
 @media(max-width:760px){.od-bonus-layout{grid-template-columns:1fr;gap:20px}.od-bonus-copy{grid-row:1}.od-bonus-visual{grid-row:2}.od-benefit-ribbon{padding-block:12px}.od-benefit-item{font-size:12px}.od-benefit-item i{margin-inline:20px}}
 
+
+/* Prova social editorial: depoimento original, sem inventar uma avaliação numérica. */
+.od-testimonial-section{padding:clamp(42px,5.5vw,74px) 0;background:#fff;border-top:1px solid #e5ede8}
+.od-testimonial-heading{text-align:center;max-width:700px;margin:0 auto 25px}
+.od-testimonial-heading h2{font-size:clamp(29px,3.45vw,43px);line-height:1.15;margin:10px 0 0;letter-spacing:-.045em}
+.od-testimonial-card{position:relative;max-width:780px;margin:0 auto;padding:clamp(24px,4vw,40px);border:1px solid #d5e6dc;border-radius:24px;background:linear-gradient(145deg,#fff 0,#fbfdfb 100%);box-shadow:0 20px 50px -34px #234d3f5c;overflow:hidden}
+.od-testimonial-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.od-testimonial-stars{display:flex;align-items:center;gap:4px;color:#d6a043}
+.od-testimonial-origin{display:flex;align-items:center;gap:6px;color:#60776c;font-size:11px;font-weight:600}
+.od-testimonial-quote-mark{position:absolute;right:22px;top:49px;font-family:Georgia,serif;font-size:110px;line-height:1;color:#e3eee6;pointer-events:none}
+.od-testimonial-card blockquote{position:relative;margin:0 0 24px;font-size:clamp(17px,1.9vw,22px);line-height:1.6;letter-spacing:-.018em;color:#304b42;font-weight:450}
+.od-testimonial-card blockquote strong{font-weight:750;color:#154e40}
+.od-testimonial-author{display:flex;align-items:center;gap:13px;padding-top:18px;border-top:1px solid #e2ebe5}
+.od-testimonial-author img{width:64px;height:64px;display:block;object-fit:cover;border-radius:50%;border:3px solid #e6f2ea;flex:none}
+.od-testimonial-author div{display:grid;gap:4px}
+.od-testimonial-author strong{font-size:15px;color:#173d34}
+.od-testimonial-author span{font-size:12px;color:#60776c}
+@media(max-width:600px){.od-testimonial-section .wrap{width:calc(100% - 32px)}.od-testimonial-card{border-radius:20px;padding:22px}.od-testimonial-top{gap:10px;margin-bottom:17px}.od-testimonial-origin{font-size:10px}.od-testimonial-stars svg{width:16px;height:16px}.od-testimonial-card blockquote{font-size:17px;line-height:1.58;margin-bottom:19px}.od-testimonial-quote-mark{font-size:80px;right:13px;top:52px}.od-testimonial-author img{width:56px;height:56px}}
+
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -529,6 +548,15 @@
   <div class="od-bonus-copy"><span class="od-bonus-kicker"><?=si('spark')?> BÔNUS INCLUÍDO SEM CUSTO EXTRA</span><h2 id="bonus-minisite-title">Seu consultório também ganha <em>um mini site profissional.</em></h2><p>Divulgue seus tratamentos e facilite o contato de novos pacientes com uma página própria, personalizável na área de membros.</p><ul><li><?=si('check')?> Visual adaptado ao celular</li><li><?=si('check')?> Sua identidade visual, tratamentos e galeria</li><li><?=si('check')?> Localização e contato pelo WhatsApp</li></ul><p class="od-bonus-included">Incluído no Kit RDC. Não precisa comprar o editor de mini sites separadamente.</p></div>
  </div>
 </section>
+<section class="od-testimonial-section space" id="depoimento-amanda" aria-labelledby="od-testimonial-title"><div class="wrap">
+ <div class="od-testimonial-heading"><span class="sec-label">DEPOIMENTO DE CLIENTE</span><h2 id="od-testimonial-title">A diferença de ter <em>tudo organizado.</em></h2></div>
+ <article class="od-testimonial-card">
+  <div class="od-testimonial-top"><div class="od-testimonial-stars" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="od-testimonial-origin"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor"/></svg> Depoimento recebido pelo Instagram</span></div>
+  <div class="od-testimonial-quote-mark" aria-hidden="true">“</div>
+  <blockquote>Faço questão de deixar meu depoimento... Tinha comprado um que era um amontoado de links bagunçados. Essa plataforma é perfeita. <strong>Me ajudou muito a organizar, centraliza tudo ali com total suporte.</strong> Vale muito mais! ❤️</blockquote>
+  <div class="od-testimonial-author"><img src="assets/cliente-depoimento.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><strong>Dra. Amanda Novaes</strong><span>@dra.amanda.novaes</span></div></div>
+ </article>
+</div></section>
 <section class="offer-section od-offer-final" id="oferta" aria-labelledby="od-offer-title">
  <div class="wrap od-offer-wrap">
   <header class="od-offer-heading">
