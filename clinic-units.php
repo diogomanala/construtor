@@ -29,7 +29,7 @@ function od_units_valid_cpf(string $cpf):bool {
 function od_units_set_active(int $id):void {
     $_SESSION['od_unit_id']=$id;
     // Reject forms rendered for the previous clinic, including old browser tabs.
-    unset($_SESSION['csrf']);
+    unset($_SESSION['csrf'],$_SESSION['od_csrf_scope']);
 }
 function od_units_switch():never {
     $id=filter_var($_POST['unit_id']??null,FILTER_VALIDATE_INT);

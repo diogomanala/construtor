@@ -114,7 +114,7 @@ function od_pasta_print(): never {
     $clinicName=(string)$c['name'];
     $location=trim((string)($c['city']??'').((!empty($c['state']))?' / '.$c['state']:''));
     $rt=trim((string)($c['rt_name']??'').(empty($c['rt_cro'])?'':' · '.$c['rt_cro']));
-    $logo=$brand['logo_mime']?'<img src="?page=logo-clinica" class="pasta-clinic-logo" alt="Logo da clínica">':'<span class="pasta-lettermark">'.esc(mb_strtoupper(mb_substr($clinicName,0,1))).'</span>';
+    $logo=$brand['logo_mime']?'<img src="?page=logo-clinica&amp;unit='.(int)$c['id'].'" class="pasta-clinic-logo" alt="Logo da clínica">':'<span class="pasta-lettermark">'.esc(mb_strtoupper(mb_substr($clinicName,0,1))).'</span>';
     $incomplete=0;foreach($selected as $id)if(!isset($saved[$id]))$incomplete++;
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: private, no-store, max-age=0');

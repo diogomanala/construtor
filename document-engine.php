@@ -217,13 +217,13 @@ function odx_page():never {
     if(!$historical)$html=od_profile_apply_document($html,$profileContext,$displayData);
     $brand=od_brand_current($c);
     $paperClinic=$c;
-    $brandLogoUrl='?page=logo-clinica';
+    $brandLogoUrl='?page=logo-clinica&unit='.(int)$c['id'];
     if($historical){
         $brandAtVersion=od_brand_historical((int)$c['id'],(int)$id,(int)$requestedVersion);
         if($brandAtVersion){
             $brand=$brandAtVersion;
             $paperClinic=array_merge($c,['cpf'=>''],$brandAtVersion['clinic_info']);
-            $brandLogoUrl='?page=logo-clinica&template_id='.(int)$id.'&version='.(int)$requestedVersion;
+            $brandLogoUrl='?page=logo-clinica&unit='.(int)$c['id'].'&template_id='.(int)$id.'&version='.(int)$requestedVersion;
         }
     }
     // Documentos existentes exibem a arte gravada na própria versão.

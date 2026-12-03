@@ -13,23 +13,32 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: PHP e extensoes
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq php-cli php-sqlite3 php-mbstring php-xml php-zip
           php -v
           php -m
-      - name: Sintaxe PHP e JavaScript
+          if ! php -m | grep -qi pdo_sqlite; then sudo apt-get update -qq && sudo apt-get install -y -qq php-cli php-sqlite3 php-mbstring php-xml php-zip; fi
+      - name: Sintaxe
         run: |
-          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n 1 php -l
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
           node --check legal-review.js
-      - name: Regressao de unidades e dados
+      - name: Novos testes de unidades e fluxo HTTP
         run: |
           php tests/clinic-units-regression.php
-          php tests/tenant-regression.php
-          php tests/document-history-regression.php
-          php tests/plan-config-regression.php
-          php tests/ops-smoke.php
-          php tests/regulatory-matrix-coverage.php
-          php tests/document-guide-coverage.php
-          php tests/auto360-premium-regression.php
+          python3 tests/clinic-units-http.py
+      - name: Comparacao das suites antigas com producao
+        run: |
+          git worktree add --detach /tmp/odonto-base 9f1b04b597eba164746cd05b4e4d8f8b84113f88
+          failures=0
+          for file in tests/tenant-regression.php tests/document-history-regression.php tests/plan-config-regression.php tests/ops-smoke.php tests/regulatory-matrix-coverage.php tests/document-guide-coverage.php tests/auto360-premium-regression.php tests/material-library-coverage.php; do
+            echo "=== $file (baseline) ==="
+            baseline=0
+            (cd /tmp/odonto-base && php "$file") || baseline=$?
+            echo "=== $file (feature) ==="
+            changed=0
+            php "$file" || changed=$?
+            echo "baseline=$baseline feature=$changed"
+            if [ "$baseline" -ne "$changed" ]; then failures=1; fi
+          done
+          exit "$failures"

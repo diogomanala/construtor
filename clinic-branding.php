@@ -198,6 +198,7 @@ function od_brand_historical(int $clinicId,int $templateId,int $version): ?array
 function od_brand_logo(): never {
     $c=clinic();
     if(!$c||!user()){http_response_code(403);exit('Sem acesso');}
+    if(isset($_GET['unit'])&&(int)$_GET['unit']!==(int)$c['id']){http_response_code(409);exit('Unidade alterada. Recarregue a página.');}
     $tid=filter_var($_GET['template_id']??null,FILTER_VALIDATE_INT);
     $ver=filter_var($_GET['version']??null,FILTER_VALIDATE_INT);
     if(isset($_GET['template_id']) || isset($_GET['version'])){

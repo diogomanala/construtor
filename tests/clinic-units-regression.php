@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 require __DIR__.'/../clinic-units.php';
+require __DIR__.'/../clinic-profile.php';
+function esc($v):string{return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function ok(bool $v,string $m):void{if(!$v)throw new RuntimeException($m);echo "OK: ".$m.PHP_EOL;}
 $db=new PDO('sqlite::memory:',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
 $db->exec("CREATE TABLE clinics(id INTEGER PRIMARY KEY,user_id INTEGER NOT NULL,name TEXT NOT NULL,cnpj TEXT DEFAULT '',city TEXT DEFAULT '',state TEXT DEFAULT '',chairs INTEGER DEFAULT 1)");
@@ -20,3 +22,7 @@ ok($db->query('SELECT body FROM docs WHERE clinic_id=1')->fetchColumn()==='Docum
 ok(json_decode($db->query('SELECT fields_json FROM od_clinic_shared_profile WHERE clinic_id='.$id)->fetchColumn(),true)['cpf']==='529.982.247-25','CPF stored separately');
 try{od_units_create_record($db,10,'Terceira','','','Rua C','Rio','RJ');throw new RuntimeException('limit missing');}catch(DomainException $e){ok(count(od_units_list($db,10))===2,'two units limit');}
 $_SESSION=['csrf'=>'old','uid'=>10];od_units_set_active($id);ok(!isset($_SESSION['csrf'])&&$_SESSION['uid']===10&&$_SESSION['od_unit_id']===$id,'switch invalidates old forms without logging out');
+$doc=od_profile_apply_document('<p>Razão social: [ ], CNPJ: [ ], endereço: [ ].</p><p>[NOME / CNPJ]</p>',['name'=>'Pessoa física','cpf'=>'529.982.247-25','cnpj'=>'','endereco'=>'Rua B']);
+ok(str_contains($doc,'CPF: 529.982.247-25')&&!str_contains($doc,'CNPJ:'),'CPF renders with correct label');
+$doc=od_profile_apply_document('<p>CNPJ: [ ]</p><p>[NOME / CNPJ]</p>',['name'=>'Empresa','cnpj'=>'12345678000199','cpf'=>'']);
+ok(str_contains($doc,'CNPJ: 12345678000199')&&!str_contains($doc,'CPF:'),'existing company document unchanged');
