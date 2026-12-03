@@ -19,7 +19,8 @@ h('Vamos configurar seu consultório');
 <h2>Primeiro, vamos conhecer sua clínica.</h2><p class="muted">Usaremos esses dados para identificar o estabelecimento nos modelos documentais.</p>
 <div class="two">
 <label>Nome do estabelecimento *<input name="name" required maxlength="180" placeholder="Ex.: Clínica Sorriso" value="<?=esc($c['name']??'')?>"></label>
-<label>CNPJ<input name="cnpj" maxlength="18" placeholder="00.000.000/0000-00" value="<?=esc($c['cnpj']??'')?>"></label>
+<label>CPF (pessoa física)<input name="cpf" maxlength="14" inputmode="numeric" placeholder="000.000.000-00" value="<?=esc($c['cpf']??'')?>"></label>
+<label>CNPJ (pessoa jurídica)<input name="cnpj" maxlength="18" placeholder="00.000.000/0000-00" value="<?=esc($c['cnpj']??'')?>"><small>Informe CPF ou CNPJ, conforme a unidade.</small></label>
 <label>Cidade<input name="city" maxlength="120" placeholder="Ex.: Rio de Janeiro" value="<?=esc($c['city']??'')?>"></label>
 <label>UF<input name="state" maxlength="2" placeholder="RJ" value="<?=esc($c['state']??'')?>"></label>
 </div>

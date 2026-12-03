@@ -172,7 +172,7 @@ function od_brand_save(): never {
 function od_brand_snapshot(PDO $db,array $c,int $templateId,int $version): void {
     $brand=od_brand_current($c);
     $info=[];
-    foreach(['name','cnpj','city','state','rt_name','rt_cro'] as $key)$info[$key]=(string)($c[$key]??'');
+    foreach(['name','cnpj','cpf','city','state','rt_name','rt_cro'] as $key)$info[$key]=(string)($c[$key]??'');
     $stmt=$db->prepare('INSERT INTO od_document_brand_history(clinic_id,template_id,version,clinic_json,palette,accent,logo_mime,logo_blob) VALUES(?,?,?,?,?,?,?,?)');
     $stmt->bindValue(1,(int)$c['id'],PDO::PARAM_INT);
     $stmt->bindValue(2,$templateId,PDO::PARAM_INT);
@@ -220,7 +220,7 @@ function od_brand_page(): never {
     $return=filter_var($_GET['return_id']??null,FILTER_VALIDATE_INT);
     if(!$return||!template_by_id((int)$return))$return=0;
     h('Identidade da clínica',false);
-    echo '<div class="od-brand-top"><span>PERSONALIZAÇÃO DA DOCUMENTAÇÃO</span><h2>A identidade da sua clínica, em cada documento.</h2><p>Escolha a cor e o logo dos documentos. Nome, CNPJ e responsáveis vêm automaticamente de Dados da clínica.</p></div>';
+    echo '<div class="od-brand-top"><span>PERSONALIZAÇÃO DA DOCUMENTAÇÃO</span><h2>A identidade da sua clínica, em cada documento.</h2><p>Escolha a cor e o logo dos documentos. Nome, CPF ou CNPJ e responsáveis vêm automaticamente de Dados da clínica.</p></div>';
     echo '<div class="od-brand-grid"><section class="od-brand-card"><form method="post" action="?page=identidade'.($return?'&amp;return_id='.$return:'').'" enctype="multipart/form-data" id="od-brand-form">'.token().'<input type="hidden" name="act" value="brand_save">';
     echo '<div class="od-brand-clinic-ref"><span>CLÍNICA CADASTRADA</span><strong>'.esc($c['name']).'</strong><a href="?page=dados-compartilhados">Editar dados da clínica</a></div>';
     echo '<h3>Paleta de cores</h3><p class="od-brand-help">Cores selecionadas para manter boa leitura em fundo claro e escuro.</p><div class="od-brand-palettes">';

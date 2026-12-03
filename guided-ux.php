@@ -159,7 +159,7 @@ function od_guided_clinic_page(): never {
   h('Minha clínica',false);
   echo '<div class="od-ui-page"><header class="od-ui-simple-head"><span class="od-ui-kicker">CONFIGURAÇÕES DA UNIDADE</span><h1>Sua clínica, seus documentos.</h1><p>Os dados e a identidade visual são reaproveitados nas minutas. Configure uma vez e edite quando necessário.</p></header><div class="od-ui-shortcuts od-ui-settings">';
   foreach([
-    ['dados-compartilhados','building','Dados para todos os documentos','Razão social, CNPJ, endereço, licença e responsáveis. Preencha uma vez e reaproveite.'],
+    ['dados-compartilhados','building','Dados para todos os documentos','Nome legal, CPF ou CNPJ, endereço, licença e responsáveis. Preencha uma vez e reaproveite.'],
     ['perfil-operacional','building','Atividades da unidade','Consultórios, radiologia, sedação e processamento dos materiais.'],
     ['identidade','palette','Identidade visual','Envie o logo e escolha a cor usada nas minutas.'],
     ['boas-vindas','list','Mapa da unidade','Pontos de atenção com base nos serviços informados.'],
@@ -275,7 +275,8 @@ function od_guided_prepare_template_html(string $html,array $clinic): string {
   $rt=trim((string)($clinic['rt_name']??''));
   $cro=trim((string)($clinic['rt_cro']??''));
   $replacements=[];
-  if($name!==''&&$cnpj!=='')$replacements['[NOME / CNPJ]']=esc($name.' / '.$cnpj);
+  $cpf=trim((string)($clinic['cpf']??''));
+  if($name!==''&&($cnpj!==''||$cpf!==''))$replacements['[NOME / CNPJ]']=esc($name.' / '.($cnpj!==''?$cnpj:'CPF: '.$cpf));
   if($rt!==''&&$cro!==''){
     $replacements['[NOME / CRO-UF]']=esc($rt.' / '.$cro);
     $replacements['[NOME / CRO]']=esc($rt.' / '.$cro);
