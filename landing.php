@@ -130,6 +130,50 @@
 @keyframes od-product-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){.od-product-card{animation:none;will-change:auto}}
 @media(max-width:760px){.od-product-scene{border-radius:18px}.od-product-card{box-shadow:0 5px 16px #183d3726}.od-hero-product figcaption{font-size:10px}}
+
+/* Sequência demonstrativa: leitura de cima para baixo, resultado e referência normativa. */
+.od-hero-product{--od-scan-duration:9s}
+.od-product-scan{top:-25%;height:25%;z-index:3;opacity:0;background:linear-gradient(180deg,transparent 0%,#57e4bd12 30%,#34d7aa42 86%,#82f6d9a6 98%);border-bottom:1px solid #6cf5d7;box-shadow:0 2px 11px #32dab5a6,0 11px 24px -10px #00b98a77;animation:od-scan-pass var(--od-scan-duration) linear infinite}
+.od-product-scan:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,#b5fae321 9px 10px),repeating-linear-gradient(0deg,transparent 0 6px,#b5fae321 6px 7px);mask-image:linear-gradient(transparent,#000);pointer-events:none}
+.od-product-scan i{position:absolute;bottom:0;left:0;right:0;height:1px;background:#c5ffed;box-shadow:0 0 6px 1px #49e6c2}
+.od-scan-field{position:relative;border-radius:4px;padding:.5cqw .6cqw;margin:0 -.6cqw}
+.od-scan-field h4{display:flex;justify-content:space-between;align-items:center;gap:.35cqw}
+.od-scan-tick{display:inline-flex;color:#148269;animation:od-scan-ok var(--od-scan-duration) ease infinite}
+.od-scan-tick .icon{width:1.9cqw;height:1.9cqw}
+.od-scan-field-ok{animation:od-scan-green var(--od-scan-duration) ease infinite}
+.od-scan-field-pending{animation:od-scan-amber var(--od-scan-duration) ease infinite}
+.od-scan-empty{display:flex;align-items:center;justify-content:space-between;gap:.3cqw;border:1px dashed #b4c9bf;background:#f5f8f6;padding:.55cqw;border-radius:3px;color:#788c83;font-size:1.2cqw;line-height:1.25;animation:od-scan-empty var(--od-scan-duration) ease infinite}
+.od-scan-empty b{font-size:1.5cqw;opacity:0;animation:od-scan-pending-icon var(--od-scan-duration) ease infinite}
+.od-scan-status{position:relative;display:grid;min-height:2.8cqw;align-items:center;margin:1cqw 0 .5cqw;font-size:1.35cqw;font-weight:700;color:#13765f}
+.od-scan-status>span{grid-area:1/1;display:flex;align-items:center;gap:.6cqw}
+.od-scan-status-run{animation:od-scan-running var(--od-scan-duration) linear infinite}
+.od-scan-status-run i{width:1cqw;height:1cqw;border-radius:50%;background:#1a9a78;box-shadow:0 0 5px #36b893;animation:od-scan-pulse .9s ease-in-out infinite}
+.od-scan-status-done{animation:od-scan-done var(--od-scan-duration) linear infinite}
+.od-scan-status-done .icon{width:1.6cqw;height:1.6cqw}
+.od-scan-progress{height:.65cqw;background:#dcebe3;overflow:hidden;border-radius:10px}
+.od-scan-progress i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#14866e,#65d5b0);transform-origin:left;animation:od-scan-progress var(--od-scan-duration) linear infinite}
+.od-product-alert{animation:od-scan-result var(--od-scan-duration) ease infinite}
+.od-product-ref{animation:od-scan-reference var(--od-scan-duration) ease infinite}
+.od-product-review-note{animation:od-scan-note var(--od-scan-duration) ease infinite}
+.od-product-card-two{top:7%;right:2%;animation-delay:-2.8s}
+.od-product-card-one{top:4%;left:2%;right:auto}
+.od-product-card-three{bottom:3.7%;left:auto;right:3%}
+.od-motion-caption .od-scan-toggle{display:inline-block;margin-left:3px;border:0;background:none;color:#547468;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:3px 5px}
+.od-hero-product.od-motion-paused *{animation-play-state:paused!important}
+@keyframes od-scan-pass{0%,5%{top:-25%;opacity:0}7%{top:-23%;opacity:1}49%{top:100%;opacity:1}52%,100%{top:100%;opacity:0}}
+@keyframes od-scan-ok{0%,28%{opacity:0;transform:scale(.7)}32%,98%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+@keyframes od-scan-green{0%,28%,100%{background:transparent}33%,98%{background:#e3f5eb}}
+@keyframes od-scan-amber{0%,42%,100%{background:transparent}47%,98%{background:#fff1d5}}
+@keyframes od-scan-empty{0%,42%,100%{background:#f5f8f6;color:#788c83;border-color:#b4c9bf}47%,98%{background:#fff9ec;color:#8a621a;border-color:#d8a84e}}
+@keyframes od-scan-pending-icon{0%,42%,100%{opacity:0}47%,98%{opacity:1}}
+@keyframes od-scan-running{0%,51%{opacity:1}54%,98%{opacity:0}100%{opacity:1}}
+@keyframes od-scan-done{0%,51%,100%{opacity:0}55%,98%{opacity:1}}
+@keyframes od-scan-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes od-scan-progress{0%,5%{transform:scaleX(0)}50%,98%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes od-scan-result{0%,52%,100%{opacity:0;transform:translateY(5px)}58%,98%{opacity:1;transform:translateY(0)}}
+@keyframes od-scan-reference{0%,58%,100%{opacity:0;transform:translateY(5px)}65%,98%{opacity:1;transform:translateY(0)}}
+@keyframes od-scan-note{0%,63%,100%{opacity:0}69%,98%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.od-hero-product *{animation:none!important;transform:none!important}.od-product-scan,.od-scan-status-run,.od-scan-toggle{display:none!important}.od-scan-field-ok{background:#e3f5eb}.od-scan-field-pending{background:#fff1d5}.od-scan-empty{background:#fff9ec;color:#8a621a;border-color:#d8a84e}.od-scan-empty b{opacity:1}.od-scan-progress i{transform:scaleX(1)!important}}
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -178,8 +222,8 @@
      <div class="od-product-side"><div class="od-product-brand"><img src="assets/favicon.svg?v=9" alt="" width="24" height="24"><b>odonto<span>emdia</span></b></div><small>GESTÃO DOCUMENTAL</small><div><?=si('monitor')?> Visão geral</div><div class="od-product-selected"><?=si('book')?> Biblioteca documental</div><div><?=si('file')?> Meus documentos</div><div><?=si('clipboard')?> Pasta documental</div><div><?=si('user')?> Minha clínica</div></div>
      <div class="od-product-main"><div class="od-product-kicker">BIBLIOTECA / EDITOR</div><h3>POP de esterilização</h3><div class="od-product-meta"><span>Minuta em elaboração</span><span>Versão 1</span></div>
       <div class="od-product-workspace">
-       <div class="od-product-paper"><div class="od-product-paperhead"><span>ODONTO EM DIA</span><b>POP</b></div><strong>Processamento de produtos para saúde</strong><small>Procedimento operacional padrão</small><div class="od-product-line"></div><div class="od-product-line"></div><div class="od-product-line short"></div><h4>Dados da clínica</h4><div class="od-product-line"></div><div class="od-product-line short"></div><h4>Responsável técnico</h4><div class="od-product-line"></div><div class="od-product-scan"></div></div>
-       <div class="od-product-review"><div class="od-product-review-title"><?=si('search')?> Conferência de preenchimento</div><p>Confira sua minuta antes de enviar ao RT.</p><div class="od-product-alert"><?=si('clipboard')?> <span>Possíveis pendências<br><small>Confira os dados informados</small></span></div><div class="od-product-ref"><?=si('book')?> <span>Referências oficiais<br><b>RDC 1.002/2025</b><small>Normas relacionadas ao modelo</small></span></div><div class="od-product-review-note">Revisão técnica necessária</div></div>
+       <div class="od-product-paper"><div class="od-product-paperhead"><span>ODONTO EM DIA</span><b>POP</b></div><strong>Processamento de produtos para saúde</strong><small>Procedimento operacional padrão</small><div class="od-product-line"></div><div class="od-product-line"></div><div class="od-product-line short"></div><div class="od-scan-field od-scan-field-ok"><h4>Dados da clínica <span class="od-scan-tick"><?=si('check')?></span></h4><div class="od-product-line"></div><div class="od-product-line short"></div></div><div class="od-scan-field od-scan-field-pending"><h4>Responsável técnico</h4><div class="od-scan-empty"><span>CRO não preenchido</span><b>!</b></div></div><div class="od-product-scan"><i></i></div></div>
+       <div class="od-product-review"><div class="od-product-review-title"><?=si('search')?> Conferência de preenchimento</div><div class="od-scan-status"><span class="od-scan-status-run"><i></i> Analisando preenchimento</span><span class="od-scan-status-done"><?=si('check')?> Conferência concluída</span></div><div class="od-scan-progress"><i></i></div><div class="od-product-alert"><?=si('clipboard')?> <span>1 pendência de exemplo<br><small>Informe nome e CRO do responsável técnico.</small></span></div><div class="od-product-ref"><?=si('book')?> <span>Referências oficiais<br><b>RDC 1.002/2025</b><small>Consulte as normas relacionadas</small></span></div><div class="od-product-review-note">Revisão técnica necessária</div></div>
       </div>
      </div>
     </div>
@@ -189,7 +233,7 @@
   <div class="od-product-card od-product-card-two"><?=si('search')?><div><strong>Análise automática</strong><small>Referências normativas da Anvisa</small></div></div>
   <div class="od-product-card od-product-card-three"><?=si('clipboard')?><div><strong>Pasta sanitária personalizada</strong><small>Organize, revise e imprima</small></div></div>
  </div>
- <figcaption>Ilustração da plataforma e da conferência documental. A revisão técnica é feita pelo responsável técnico.</figcaption>
+ <figcaption class="od-motion-caption">Demonstração ilustrativa da conferência documental. A revisão técnica é feita pelo responsável técnico. <button type="button" class="od-scan-toggle" aria-pressed="false" aria-label="Pausar animação da demonstração">Pausar animação</button></figcaption>
 </figure>
 </div>
 </div></section>
@@ -382,5 +426,6 @@
 <footer class="site-footer"><div class="wrap footer-flex"><div><a href="?page=inicio" class="footer-brand"><img class="footer-mark" src="assets/favicon.svg?v=9" width="26" height="26" alt=""> odonto<span>emdia</span></a><p>Ferramenta auxiliar de organização documental odontológica.<br>Sem vínculo, endosso ou certificação da Anvisa, CRO ou órgãos fiscalizadores.</p><p>Já é cliente? O suporte está disponível na sua área de membros.</p></div><div class="footer-links"><a href="#entrega">Ver materiais</a><a href="?page=entrar">Entrar</a><a href="mailto:contato@odontonegocios.com">Contato: contato@odontonegocios.com</a><a href="#base-legal">Base normativa</a><a href="?page=termos">Termos de uso</a><a href="?page=politica-privacidade">Privacidade</a><span>© 2026 Odonto em Dia</span></div></div></footer>
 <div class="mobile-sticky"><span><small>Pagamento único</small><b>R$ 67</b></span><a href="?page=checkout" class="btn">QUERO ACESSAR A PLATAFORMA <?=si('arrow')?></a></div>
 <script>(function(){var s=document.getElementById('comparativo-rdc');if(!s||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){s.classList.add('od-compare-active');o.disconnect()}},{threshold:0.12});o.observe(s)})();</script>
+<script>(function(){var figure=document.querySelector('.od-hero-product');if(!figure)return;var button=figure.querySelector('.od-scan-toggle');if(!button)return;var paused=false,visible=true;function sync(){figure.classList.toggle('od-motion-paused',paused||!visible||document.hidden)}button.addEventListener('click',function(){paused=!paused;button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Retomar animação':'Pausar animação';button.setAttribute('aria-label',paused?'Retomar animação da demonstração':'Pausar animação da demonstração');sync()});if('IntersectionObserver' in window){new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:0.05}).observe(figure)}document.addEventListener('visibilitychange',sync);sync()})();</script>
 </body>
 </html>
