@@ -539,13 +539,14 @@
    <div class="od-offer-brand"><img src="assets/favicon.svg?v=9" width="30" height="30" alt=""><span>odonto<b>emdia</b></span></div>
    <h3>Kit RDC 1.002</h3>
    <div class="od-final-price" aria-label="67 reais"><span class="od-currency">R$</span><strong>67</strong><span class="od-cents">,00</span></div>
-   <p class="od-offer-billing">Pagamento único. 12 meses de acesso.<br>Sem mensalidade ou renovação automática.</p>
+   <p class="od-offer-billing">Pagamento único. Sem mensalidade ou renovação automática.</p>
    <div class="od-offer-included">
     <ul>
      <li><?=si('check')?> <span>30 modelos com editor online</span></li>
      <li><?=si('check')?> <span>Análise automática de preenchimento e referências normativas</span></li>
      <li><?=si('check')?> <span>Pasta A4 personalizada para revisão e impressão</span></li>
      <li><?=si('check')?> <span>Trilha guiada e videoaulas</span></li>
+     <li><?=si('check')?> <span>1 ano de atualizações</span></li>
      <li class="od-offer-bonus"><?=si('check')?> <span><b>Bônus:</b> mini site profissional da clínica</span></li>
     </ul>
    </div>
