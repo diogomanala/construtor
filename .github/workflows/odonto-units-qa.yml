@@ -1,0 +1,35 @@
+name: Odonto multi-unidade QA
+on:
+  push:
+    branches:
+      - feat/odonto-cpf-duas-unidades-20261203
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: PHP e extensoes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq php-cli php-sqlite3 php-mbstring php-xml php-zip
+          php -v
+          php -m
+      - name: Sintaxe PHP e JavaScript
+        run: |
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n 1 php -l
+          node --check legal-review.js
+      - name: Regressao de unidades e dados
+        run: |
+          php tests/clinic-units-regression.php
+          php tests/tenant-regression.php
+          php tests/document-history-regression.php
+          php tests/plan-config-regression.php
+          php tests/ops-smoke.php
+          php tests/regulatory-matrix-coverage.php
+          php tests/document-guide-coverage.php
+          php tests/auto360-premium-regression.php
