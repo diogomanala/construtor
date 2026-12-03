@@ -174,6 +174,90 @@
 @keyframes od-scan-reference{0%,58%,100%{opacity:0;transform:translateY(5px)}65%,98%{opacity:1;transform:translateY(0)}}
 @keyframes od-scan-note{0%,63%,100%{opacity:0}69%,98%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.od-hero-product *{animation:none!important;transform:none!important}.od-product-scan,.od-scan-status-run,.od-scan-toggle{display:none!important}.od-scan-field-ok{background:#e3f5eb}.od-scan-field-pending{background:#fff1d5}.od-scan-empty{background:#fff9ec;color:#8a621a;border-color:#d8a84e}.od-scan-empty b{opacity:1}.od-scan-progress i{transform:scaleX(1)!important}}
+
+/* Cena tridimensional documental. Todas as etapas compartilham o mesmo relógio. */
+.od-hero-product{--od-scan-duration:14s}
+.od-product-scene{perspective:1100px;aspect-ratio:1.12;background:radial-gradient(ellipse at 42% 23%,#fafffd 0,#edf5f0 43%,#d2e5db 75%,#c1d9cd 100%)}
+.od-stage-floor{position:absolute;inset:56% -12% -20%;background:linear-gradient(180deg,#d7e9df00,#f8fcfa55);transform:rotateX(48deg);pointer-events:none}
+.od-product-device{z-index:1;top:15%;left:6%;width:88%;transform-origin:50% 62%;animation:od-device-transform var(--od-scan-duration) cubic-bezier(.4,0,.2,1) infinite;filter:drop-shadow(0 15px 10px #163c3740)}
+.od-product-screen{position:relative;border-radius:1.8cqw 1.8cqw .65cqw .65cqw;padding:1.7%;background:linear-gradient(145deg,#606c6b 0,#182828 7%,#0b1d1c 89%,#80908e 100%);border:1px solid #91a39e;box-shadow:inset 0 0 0 1px #b0c4bd44}
+.od-product-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff0e 2%,transparent 38%,#ffffff07 60%,transparent 80%)}
+.od-laptop-hinge{height:.8cqw;background:linear-gradient(#566765,#a2b3ad)}
+.od-laptop-keydeck{position:relative;height:9cqw;margin:0 -3.8%;background:linear-gradient(140deg,#ecf1f0,#a8b9b6 70%,#d8e2df);clip-path:polygon(3.6% 0,96.4% 0,100% 100%,0 100%);border-radius:0 0 1.3cqw 1.3cqw;box-shadow:inset 0 1px 2px #fff}
+.od-laptop-keys{position:absolute;left:15%;right:15%;top:11%;height:43%;border-radius:.4cqw;background:repeating-linear-gradient(90deg,transparent 0 3.6cqw,#b0bfbc 3.6cqw 4.05cqw),repeating-linear-gradient(0deg,#233b39 0 1cqw,#a5b9b3 1cqw 1.3cqw)}
+.od-laptop-trackpad{position:absolute;top:59%;left:39%;right:39%;height:35%;border:1px solid #879d98;border-radius:.5cqw;background:#d1ded9}
+.od-product-base{height:1.8cqw;margin:0 -3.8%;border-radius:0 0 2.3cqw 2.3cqw;background:linear-gradient(#e4ece9,#9cafa9 25%,#71857e 70%,#a8b9b3);border-top:1px solid #fff}
+.od-product-card{z-index:8;max-width:49%;padding:1.8cqw 2cqw;gap:1.4cqw;animation:od-product-float 5.5s ease-in-out infinite}
+.od-product-card strong{font-size:2.6cqw}.od-product-card small{font-size:1.9cqw}.od-product-card>.icon{width:4.4cqw;height:4.4cqw}
+.od-product-card-one{top:3%;left:2%;right:auto}
+.od-product-card-two{top:4.5%;right:2%;left:auto}
+.od-product-card-three{bottom:3%;right:3%;left:auto}
+.od-transform-sheets{position:absolute;inset:0;pointer-events:none;z-index:4;perspective:800px}
+.od-fly-sheet{position:absolute;left:42%;top:38%;width:25%;height:40%;padding:2.2cqw 1.6cqw;background:linear-gradient(140deg,#fff,#eef4f0);border:1px solid #d0ded5;box-shadow:4px 7px 14px #1d443a33;opacity:0;border-radius:.4cqw;color:#34584b;transform-origin:50% 60%;animation:od-fly-a var(--od-scan-duration) cubic-bezier(.3,.05,.2,1) infinite}
+.od-fly-sheet small{display:block;font-size:1.1cqw;font-weight:800;color:#18795f;border-bottom:1px solid #c9ddd1;padding-bottom:1cqw}
+.od-fly-sheet strong{display:block;font-size:1.9cqw;line-height:1.25;margin:1.2cqw 0}
+.od-fly-sheet i{display:block;height:.65cqw;background:#d7e5dc;margin:1.15cqw 0;width:100%;border-radius:2px}
+.od-fly-sheet i:nth-of-type(3){width:70%}
+.od-fly-sheet em{display:block;font-size:1.1cqw;margin-top:2cqw;font-style:normal}
+.od-fly-sheet-b{animation-name:od-fly-b}.od-fly-sheet-c{animation-name:od-fly-c}
+.od-binder-stage{position:absolute;inset:14% 8% 15%;z-index:3;perspective:900px;pointer-events:none;opacity:0;animation:od-binder-reveal var(--od-scan-duration) ease infinite}
+.od-binder-shadow{position:absolute;bottom:3%;left:15%;right:10%;height:17%;border-radius:50%;background:radial-gradient(ellipse,#133c2c50 0,transparent 71%);filter:blur(5px)}
+.od-binder{position:absolute;top:6%;left:25%;width:49%;height:82%;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-14deg) rotateZ(-5deg);animation:od-binder-pose var(--od-scan-duration) ease-in-out infinite}
+.od-binder-back,.od-binder-cover,.od-binder-pages{position:absolute;inset:0;border-radius:.9cqw 1.4cqw 1.4cqw .7cqw}
+.od-binder-back{background:linear-gradient(140deg,#185c47,#0a3428);transform:translateZ(-2.2cqw) translate(1.7cqw,1.6cqw);box-shadow:7px 12px 20px #163c3740;border:1px solid #265d49}
+.od-binder-spine{position:absolute;top:0;bottom:0;left:0;width:4.5cqw;background:linear-gradient(90deg,#062c22,#22795d 45%,#0b4e3a);transform-origin:left;transform:rotateY(-75deg);border-radius:.9cqw 0 0 .9cqw;display:flex;align-items:center;justify-content:space-around;flex-direction:column;color:#cde9dc;writing-mode:vertical-rl;font-size:1cqw}
+.od-binder-spine i{width:2.1cqw;height:2.1cqw;border-radius:50%;background:radial-gradient(circle,#133329 40%,#c1c9be 48%,#71827b 68%,#18382f 74%)}
+.od-binder-pages{inset:1.5% -2% 1% 5%;transform:translateZ(-.75cqw);background:repeating-linear-gradient(0deg,#fbfcf9 0 1px,#d5dfd6 1px 2px);box-shadow:2px 4px 0 #bacfc0,3px 7px 0 #8fac9c}
+.od-binder-index{position:absolute;inset:1% 2.5% 2% 2.5%;padding:3.6cqw 2.6cqw 2.2cqw 4cqw;background:#fffffc;border-radius:.35cqw;border-left:1px solid #d8e4da;color:#245344}
+.od-binder-index small{font-size:1.2cqw;font-weight:800;color:#188064;letter-spacing:.13cqw}
+.od-binder-index strong{display:block;font-size:4.3cqw;margin:1.9cqw 0 1.2cqw;letter-spacing:-.15cqw}
+.od-binder-index span{display:block;font-size:1.8cqw;padding:1.1cqw 0;border-bottom:1px solid #d9e6de}
+.od-binder-index span b{margin-right:1.1cqw;color:#16856a;font-size:1.5cqw}
+.od-binder-index em{display:block;font-size:1.2cqw;font-style:normal;margin-top:2cqw}
+.od-binder-tab{position:absolute;right:-4.5cqw;width:5.4cqw;height:4.2cqw;border-radius:0 .7cqw .7cqw 0;padding:.5cqw .3cqw;text-align:center;font-weight:750;font-size:1.2cqw;display:grid;place-items:center;background:#81bd9f;color:#123b2d;box-shadow:2px 2px 4px #153d3425}
+.od-tab-a{top:13%}.od-tab-b{top:29%;background:#c0d8ad}.od-tab-c{top:45%;background:#b2cfbb}.od-tab-d{top:61%;background:#deca9c}
+.od-binder-ring{position:absolute;left:0;display:block;width:3.2cqw;height:2.6cqw;border:.55cqw solid #bdc9c5;border-top-color:#fafdfb;border-bottom-color:#687d74;border-radius:50%;box-shadow:1px 2px 3px #24483d44}
+.od-ring-a{top:16%}.od-ring-b{top:47%}.od-ring-c{top:78%}
+.od-binder-cover{transform-origin:left center;transform-style:preserve-3d;transform:translateZ(1.2cqw);background:linear-gradient(125deg,#226b53 0,#104c3a 45%,#0b362b 100%);color:#f3faf5;overflow:hidden;box-shadow:inset 0 0 0 1px #a2ccae33,3px 2px 0 #0c3428,5px 6px 12px #1b433b44;animation:od-binder-close var(--od-scan-duration) cubic-bezier(.4,0,.2,1) infinite}
+.od-binder-foil{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(97deg,transparent 0 2px,#ffffff04 2px 3px),linear-gradient(127deg,#ffffff21 0,transparent 32%,#ffffff06 60%,transparent 90%);border:1px solid #eef9e433;border-radius:inherit}
+.od-binder-brand{position:absolute;top:9%;left:12%;display:flex;align-items:center;gap:1.2cqw}
+.od-binder-brand img{width:4.1cqw;height:4.1cqw;border-radius:1.2cqw;background:#effaf0;padding:.4cqw}
+.od-binder-brand>span{font-size:2.6cqw;font-weight:600;letter-spacing:-.13cqw;line-height:1.1}
+.od-binder-brand>span b{color:#b5e2c3}
+.od-binder-brand small{display:block;letter-spacing:.12cqw;font-size:.9cqw;margin-top:.5cqw}
+.od-binder-cover-title{position:absolute;left:12%;right:8%;top:35%;border-top:1px solid #b2ddc499;padding-top:2.5cqw}
+.od-binder-cover-title>span{font-size:1.3cqw;letter-spacing:.1cqw;color:#c8e8d3;font-weight:650}
+.od-binder-cover-title>strong{display:block;font-size:5.5cqw;letter-spacing:-.2cqw;line-height:1.02;margin:1.5cqw 0 1.8cqw;font-weight:700}
+.od-binder-cover-title>small{display:block;font-size:1.6cqw;color:#d3e9dc}
+.od-binder-cover-foot{position:absolute;bottom:10%;left:12%;right:10%;display:flex;align-items:center;justify-content:space-between;gap:1cqw;border-top:1px solid #b2ddc455;padding-top:1.5cqw;font-size:1.2cqw;color:#c5e3ce}
+.od-binder-cover-foot b{font-size:2.5cqw;color:#e4f1e6}
+.od-motion-phase{position:absolute;z-index:7;left:5%;bottom:6%;width:47%;display:grid;align-items:center;min-height:3cqw;font-size:1.8cqw;color:#235a45;font-weight:750;line-height:1.3}
+.od-motion-phase span{grid-area:1/1;animation:od-phase-one var(--od-scan-duration) linear infinite}
+.od-motion-phase .od-phase-two{animation-name:od-phase-two}.od-motion-phase .od-phase-three{animation-name:od-phase-three}
+/* Resultado permanece legível antes da montagem da pasta. */
+@keyframes od-scan-pass{0%,3%{top:-25%;opacity:0}5%{top:-23%;opacity:1}29%{top:100%;opacity:1}31%,100%{top:100%;opacity:0}}
+@keyframes od-scan-ok{0%,16%{opacity:0;transform:scale(.7)}19%,98%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes od-scan-green{0%,16%,100%{background:transparent}19%,98%{background:#e3f5eb}}
+@keyframes od-scan-amber{0%,25%,100%{background:transparent}28%,98%{background:#fff1d5}}
+@keyframes od-scan-empty{0%,25%,100%{background:#f5f8f6;color:#788c83;border-color:#b4c9bf}28%,98%{background:#fff9ec;color:#8a621a;border-color:#d8a84e}}
+@keyframes od-scan-pending-icon{0%,25%,100%{opacity:0}28%,98%{opacity:1}}
+@keyframes od-scan-running{0%,30%{opacity:1}32%,98%{opacity:0}100%{opacity:1}}
+@keyframes od-scan-done{0%,30%,100%{opacity:0}33%,98%{opacity:1}}
+@keyframes od-scan-progress{0%,3%{transform:scaleX(0)}29%,98%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes od-scan-result{0%,31%,100%{opacity:0;transform:translateY(5px)}35%,98%{opacity:1;transform:translateY(0)}}
+@keyframes od-scan-reference{0%,35%,100%{opacity:0;transform:translateY(5px)}39%,98%{opacity:1;transform:translateY(0)}}
+@keyframes od-scan-note{0%,39%,100%{opacity:0}42%,98%{opacity:1}}
+@keyframes od-device-transform{0%,48%,100%{opacity:1;transform:perspective(900px) rotateY(-6deg) rotateX(3deg)}58%{opacity:0;transform:perspective(900px) rotateY(-15deg) rotateX(9deg) scale(.76) translate(-12%,7%)}59%,93%{opacity:0;transform:perspective(900px) rotateY(-15deg) rotateX(9deg) scale(.76) translate(-12%,7%)}}
+@keyframes od-fly-a{0%,48%{opacity:0;transform:translate(-28%,-5%) scale(.64) rotateY(-8deg)}51%{opacity:1;transform:translate(-25%,-12%) scale(.82) rotateZ(-8deg)}57%{opacity:1;transform:translate(-86%,-55%) rotateZ(-13deg) scale(1.07)}64%{opacity:1;transform:translate(-6%,2%) rotateZ(-5deg) scale(.86)}67%,100%{opacity:0;transform:translate(-6%,2%) rotateZ(-5deg) scale(.86)}}
+@keyframes od-fly-b{0%,50%{opacity:0;transform:translate(0,-10%) scale(.64)}53%{opacity:1;transform:translate(0,-20%) scale(.9)}59%{opacity:1;transform:translate(67%,-65%) rotateZ(12deg) scale(1.03)}66%{opacity:1;transform:translate(-6%,2%) rotateZ(-5deg) scale(.86)}69%,100%{opacity:0;transform:translate(-6%,2%) rotateZ(-5deg) scale(.86)}}
+@keyframes od-fly-c{0%,52%{opacity:0;transform:translate(12%,5%) scale(.65)}55%{opacity:1;transform:translate(36%,0) rotateZ(4deg) scale(.95)}61%{opacity:1;transform:translate(30%,-36%) rotateZ(18deg) scale(1.05)}68%{opacity:1;transform:translate(-6%,2%) rotateZ(-5deg) scale(.86)}71%,100%{opacity:0;transform:translate(-6%,2%) rotateZ(-5deg) scale(.86)}}
+@keyframes od-binder-reveal{0%,54%,100%{opacity:0;transform:translateY(5%) scale(.9)}62%,90%{opacity:1;transform:translateY(0) scale(1)}96%{opacity:0;transform:translateY(3%) scale(.95)}}
+@keyframes od-binder-close{0%,64%{transform:translateZ(1.2cqw) rotateY(-112deg)}74%,91%{transform:translateZ(1.2cqw) rotateY(0)}100%{transform:translateZ(1.2cqw) rotateY(-112deg)}}
+@keyframes od-binder-pose{0%,60%{transform:rotateX(12deg) rotateY(-13deg) rotateZ(-7deg)}76%,87%{transform:rotateX(8deg) rotateY(-21deg) rotateZ(-4deg)}94%,100%{transform:rotateX(12deg) rotateY(-13deg) rotateZ(-7deg)}}
+@keyframes od-phase-one{0%,30%{opacity:1}33%,96%{opacity:0}100%{opacity:1}}
+@keyframes od-phase-two{0%,31%,52%,100%{opacity:0}34%,48%{opacity:1}}
+@keyframes od-phase-three{0%,53%,100%{opacity:0}59%,94%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.od-transform-sheets,.od-binder-stage,.od-motion-phase{display:none!important}.od-product-device{opacity:1!important}}
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -212,9 +296,9 @@
  <p class="tiny">Modelos de referência para adaptar e revisar com o responsável técnico. A plataforma não certifica conformidade sanitária.</p>
 </div>
 <div class="hero-media">
-<figure class="od-hero-product" aria-label="Ilustração do editor documental, da conferência de preenchimento e das referências normativas da Anvisa">
+<figure class="od-hero-product" aria-label="Ilustração do editor documental, da conferência de preenchimento, das referências normativas da Anvisa e da organização da pasta A4">
  <div class="od-product-scene">
-  <div class="od-product-halo"></div>
+  <div class="od-product-halo"></div><div class="od-stage-floor" aria-hidden="true"></div>
   <div class="od-product-device" aria-hidden="true">
    <div class="od-product-screen">
     <div class="od-product-browser"><i></i><i></i><i></i><span><?=si('lock')?> odontonegocios.com/rdc</span></div>
@@ -227,13 +311,32 @@
       </div>
      </div>
     </div>
-   </div><div class="od-product-base"></div>
+   </div><div class="od-laptop-hinge"></div><div class="od-laptop-keydeck"><div class="od-laptop-keys"></div><div class="od-laptop-trackpad"></div></div><div class="od-product-base"></div>
   </div>
+  <div class="od-transform-sheets" aria-hidden="true">
+   <div class="od-fly-sheet od-fly-sheet-a"><small>ODONTO EM DIA · POP</small><strong>Processamento de produtos para saúde</strong><i></i><i></i><i></i><em>Minuta para revisão</em></div>
+   <div class="od-fly-sheet od-fly-sheet-b"><small>ODONTO EM DIA · PLANO</small><strong>Gerenciamento de resíduos</strong><i></i><i></i><i></i><em>Minuta para revisão</em></div>
+   <div class="od-fly-sheet od-fly-sheet-c"><small>ODONTO EM DIA · SDBPF</small><strong>Documentação da clínica</strong><i></i><i></i><i></i><em>Minuta para revisão</em></div>
+  </div>
+  <div class="od-binder-stage" aria-hidden="true">
+   <div class="od-binder-shadow"></div>
+   <div class="od-binder">
+    <div class="od-binder-back"></div>
+    <div class="od-binder-spine"><b>ODONTO EM DIA</b><span>RDC 1.002/2025</span><i></i></div>
+    <div class="od-binder-pages">
+     <div class="od-binder-index"><small>GESTÃO DOCUMENTAL</small><strong>Índice</strong><span><b>01</b> POPs</span><span><b>02</b> Planos</span><span><b>03</b> SDBPF</span><span><b>04</b> Formulários</span><em>Revisão pelo responsável técnico</em></div>
+     <div class="od-binder-tab od-tab-a">POPs</div><div class="od-binder-tab od-tab-b">Planos</div><div class="od-binder-tab od-tab-c">SDBPF</div><div class="od-binder-tab od-tab-d">Registros</div>
+     <i class="od-binder-ring od-ring-a"></i><i class="od-binder-ring od-ring-b"></i><i class="od-binder-ring od-ring-c"></i>
+    </div>
+    <div class="od-binder-cover"><div class="od-binder-foil"></div><div class="od-binder-brand"><img src="assets/favicon.svg?v=9" width="32" height="32" alt=""><span>odonto<b>emdia</b><small>GESTÃO DOCUMENTAL</small></span></div><div class="od-binder-cover-title"><span>RDC ANVISA 1.002/2025</span><strong>Pasta<br>documental</strong><small>Documentos da sua clínica</small></div><div class="od-binder-cover-foot"><span>POPs · Planos · SDBPF</span><b>A4</b></div></div>
+   </div>
+  </div>
+  <div class="od-motion-phase" aria-hidden="true"><span class="od-phase-one">01 · Análise automática</span><span class="od-phase-two">02 · Pendências e referências</span><span class="od-phase-three">03 · Sua pasta para revisão e impressão</span></div>
   <div class="od-product-card od-product-card-one"><?=si('file')?><div><strong>Sem arquivos soltos</strong><small>Word e Canva não são necessários</small></div></div>
   <div class="od-product-card od-product-card-two"><?=si('search')?><div><strong>Análise automática</strong><small>Referências normativas da Anvisa</small></div></div>
   <div class="od-product-card od-product-card-three"><?=si('clipboard')?><div><strong>Pasta sanitária personalizada</strong><small>Organize, revise e imprima</small></div></div>
  </div>
- <figcaption class="od-motion-caption">Demonstração ilustrativa da conferência documental. A revisão técnica é feita pelo responsável técnico. <button type="button" class="od-scan-toggle" aria-pressed="false" aria-label="Pausar animação da demonstração">Pausar animação</button></figcaption>
+ <figcaption class="od-motion-caption">Demonstração ilustrativa. Pasta digital para revisão e impressão pelo usuário. <button type="button" class="od-scan-toggle" aria-pressed="false" aria-label="Pausar animação da demonstração">Pausar animação</button></figcaption>
 </figure>
 </div>
 </div></section>
