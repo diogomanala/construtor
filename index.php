@@ -23,6 +23,8 @@ function user():?int{return isset($_SESSION['uid'])?(int)$_SESSION['uid']:null;}
 function clinic():?array{if(!user())return null;$c=od_units_resolve(db(),(int)user(),(int)($_SESSION['od_unit_id']??0));if(!$c)return null;$extra=od_profile_current($c);$c['cpf']=$extra['cpf']??'';return $c;}
 function flash(string $s):void{$_SESSION['flash']=$s;}
 require_once __DIR__.'/meta-pixel.php';
+require_once __DIR__.'/order-attribution.php';
+od_attr_capture_landing();
 function h(string $page,bool $showHeading=true):void {
  $active=(string)($_GET['page']??'painel');
  $authenticated=user()!==null;
