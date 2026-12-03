@@ -440,11 +440,11 @@
 <section class="hero od-hero-static"><div class="wrap hero-layout">
 <div class="hero-copy">
  <div class="pill-label"><?=si('shield')?> PLATAFORMA ODONTOLÓGICA · RDC 1.002/2025</div>
- <h1>Prepare seu consultório para as exigências da Anvisa <span>com muito menos trabalho.</span></h1>
- <p>Em vez de receber dezenas de arquivos Word e links do Canva, tenha uma plataforma que personaliza seus documentos, identifica possíveis pendências automaticamente com base nas referências da RDC 1.002 e organiza sua pasta sanitária.</p>
- <div class="hero-footline od-rdc-benefits"><span><?=si('check')?> 30 modelos com preenchimento inteligente</span><span><?=si('check')?> Análise automática integrada às referências normativas</span><span><?=si('check')?> Pasta sanitária personalizada para revisão e impressão</span></div>
- <div class="hero-buttons"><a class="btn btn-large od-hero-primary" href="?page=checkout">QUERO ADEQUAR MEU CONSULTÓRIO <?=si('arrow')?></a></div>
- <div class="od-hero-price">Toda a plataforma por <strong>R$ 67</strong>. Sem mensalidade.</div>
+ <h1>Prepare seu consultório para as exigências da Anvisa, <span>sem complicação.</span></h1>
+ <p>Esqueça os arquivos soltos de Word e Canva. Tenha uma plataforma que orienta cada etapa, automatiza o preenchimento e analisa possíveis pendências com base nas normas da Anvisa.</p>
+ <div class="hero-footline od-rdc-benefits"><span><?=si('check')?> Direcionamento do início à impressão</span><span><?=si('check')?> Preenchimento inteligente, sem retrabalho</span><span><?=si('check')?> Pasta sanitária personalizada e organizada</span></div>
+ <div class="hero-buttons"><a class="btn btn-large od-hero-primary" href="?page=checkout">QUERO MEU ACESSO <?=si('arrow')?></a></div>
+ <div class="od-hero-price">Apenas <strong>R$ 67</strong>. Sem mensalidade.</div>
  <p class="tiny">Modelos de referência para adaptar e revisar com o responsável técnico. A plataforma não certifica conformidade sanitária.</p>
 </div>
 <div class="hero-media">
