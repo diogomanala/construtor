@@ -269,6 +269,21 @@
 .od-hero-gif-active .od-hero-product{display:none}
 @media(prefers-reduced-motion:reduce){.od-hero-gif-active .od-hero-gif{display:none}.od-hero-gif-active .od-hero-product{display:block}}
 .od-showcase-demo{min-width:0;align-self:start}.od-showcase-demo .od-demo-video{margin:0;width:100%;background:#eef3ef;border-radius:18px}.od-showcase-demo figcaption{margin-top:10px;text-align:center}
+
+/* Tablet frontal: tela íntegra, sem teclado ou distorção de perspectiva. */
+.od-product-device.od-product-tablet{left:5%;width:90%;top:15%;padding:1.5cqw;box-sizing:border-box;border-radius:3.6cqw;background:linear-gradient(145deg,#d0d8d7 0%,#788d88 8%,#b9c8c4 17%,#586b66 49%,#a8b9b4 83%,#e8efec 100%);border:1px solid #a9bbb5;box-shadow:0 .8cqw 0 #748b83,0 1cqw 0 #a4b8af,0 2.5cqw 5cqw #173b3052,inset 0 1px 1px #f8fffc;filter:none;transform-origin:50% 50%}
+.od-product-tablet .od-product-screen{padding:1.65cqw 1.6cqw 2cqw;border-radius:2.4cqw;border:1px solid #121d1b;background:#101b19;box-shadow:inset 0 0 0 1px #35443f;overflow:hidden}
+.od-product-tablet .od-product-screen:after{background:linear-gradient(120deg,#ffffff08,transparent 32%,transparent 71%,#ffffff06);border-radius:inherit}
+.od-product-tablet .od-product-browser{border-radius:1.1cqw 1.1cqw 0 0;height:3.7cqw;background:#edf3ef}
+.od-tablet-statusbar span{margin:0}
+.od-product-tablet .od-product-app{min-height:49cqw;border-radius:0 0 1cqw 1cqw;overflow:hidden}
+.od-tablet-camera{position:absolute;left:50%;top:1.95cqw;width:.7cqw;height:.7cqw;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#4f8494 0,#203a48 22%,#070c0e 60%,#35423e 100%);box-shadow:0 0 0 .16cqw #151e1b}
+.od-tablet-button{position:absolute;top:18%;right:-.38cqw;width:.36cqw;height:6cqw;border-radius:0 .2cqw .2cqw 0;background:linear-gradient(90deg,#71847d,#d7e1dc);box-shadow:1px 0 1px #51655c}
+.od-tablet-volume{top:30%;height:9cqw}
+.od-tablet-home{position:absolute;bottom:2.05cqw;left:44%;right:44%;height:.4cqw;border-radius:1cqw;background:#7d9189}
+@keyframes od-device-transform{0%,48%,100%{opacity:1;transform:translateY(0) scale(1)}58%,93%{opacity:0;transform:translateY(2.5cqw) scale(.86)}}
+@media(prefers-reduced-motion:reduce){.od-product-device.od-product-tablet{transform:none!important}.od-tablet-camera{transform:translateX(-50%)!important}}
+
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -310,9 +325,9 @@
 <figure class="od-hero-product" aria-label="Ilustração do editor documental, da conferência de preenchimento, das referências normativas da Anvisa e da organização da pasta A4">
  <div class="od-product-scene">
   <div class="od-product-halo"></div><div class="od-stage-floor" aria-hidden="true"></div>
-  <div class="od-product-device" aria-hidden="true">
+  <div class="od-product-device od-product-tablet" aria-hidden="true">
    <div class="od-product-screen">
-    <div class="od-product-browser"><i></i><i></i><i></i><span><?=si('lock')?> odontonegocios.com/rdc</span></div>
+    <div class="od-product-browser od-tablet-statusbar"><span><?=si('lock')?> odontonegocios.com/rdc</span></div>
     <div class="od-product-app">
      <div class="od-product-side"><div class="od-product-brand"><img src="assets/favicon.svg?v=9" alt="" width="24" height="24"><b>odonto<span>emdia</span></b></div><small>GESTÃO DOCUMENTAL</small><div><?=si('monitor')?> Visão geral</div><div class="od-product-selected"><?=si('book')?> Biblioteca documental</div><div><?=si('file')?> Meus documentos</div><div><?=si('clipboard')?> Pasta documental</div><div><?=si('user')?> Minha clínica</div></div>
      <div class="od-product-main"><div class="od-product-kicker">BIBLIOTECA / EDITOR</div><h3>POP de esterilização</h3><div class="od-product-meta"><span>Minuta em elaboração</span><span>Versão 1</span></div>
@@ -322,7 +337,7 @@
       </div>
      </div>
     </div>
-   </div><div class="od-laptop-hinge"></div><div class="od-laptop-keydeck"><div class="od-laptop-keys"></div><div class="od-laptop-trackpad"></div></div><div class="od-product-base"></div>
+   </div><span class="od-tablet-camera"></span><span class="od-tablet-button od-tablet-power"></span><span class="od-tablet-button od-tablet-volume"></span><span class="od-tablet-home"></span>
   </div>
   <div class="od-transform-sheets" aria-hidden="true">
    <div class="od-fly-sheet od-fly-sheet-a"><small>ODONTO EM DIA · POP</small><strong>Processamento de produtos para saúde</strong><i></i><i></i><i></i><em>Minuta para revisão</em></div>
@@ -376,8 +391,8 @@
     <div class="od-showcase-layout">
       <?php if (is_file(dirname(__DIR__) . '/assets/rdc-hero.mp4')): ?>
       <figure class="od-showcase-media od-showcase-demo" id="demonstracao">
-        <div class="od-demo-video"><video id="rdcHeroVideo" controls playsinline preload="none" width="960" height="540" aria-label="Demonstração do Odonto em Dia" <?php if (is_file(__DIR__ . '/assets/rdc-hero-poster.webp')): ?>poster="assets/rdc-hero-poster.webp"<?php else: ?>poster="assets/materiais-plataforma.webp"<?php endif; ?>><source src="/assets/rdc-hero.mp4" type="video/mp4"></video></div>
-        <figcaption>Demonstração da plataforma. Aperte o play para assistir.</figcaption>
+        <div class="od-demo-video"><video id="rdcHeroVideo" controls muted loop playsinline preload="none" width="960" height="540" aria-label="Demonstração do Odonto em Dia" <?php if (is_file(__DIR__ . '/assets/rdc-hero-poster.webp')): ?>poster="assets/rdc-hero-poster.webp"<?php else: ?>poster="assets/materiais-plataforma.webp"<?php endif; ?>><source src="/assets/rdc-hero.mp4" type="video/mp4"></video></div>
+        <figcaption>Demonstração da plataforma. Reprodução automática sem som; use os controles para ouvir ou pausar.</figcaption>
       </figure>
       <?php else: ?>
       <figure class="od-showcase-media">
@@ -438,5 +453,24 @@
 <script>(function(){var figure=document.querySelector('.od-hero-product');if(!figure)return;var button=figure.querySelector('.od-scan-toggle');if(!button)return;var paused=false,visible=true;function sync(){figure.classList.toggle('od-motion-paused',paused||!visible||document.hidden)}button.addEventListener('click',function(){paused=!paused;button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Retomar animação':'Pausar animação';button.setAttribute('aria-label',paused?'Retomar animação da demonstração':'Pausar animação da demonstração');sync()});if('IntersectionObserver' in window){new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:0.05}).observe(figure)}document.addEventListener('visibilitychange',sync);sync()})();</script>
 
 <script>(function(){var d=document.getElementById('base-legal');if(!d)return;function openLegal(){if(location.hash==='#base-legal')d.open=true}document.querySelectorAll('a[href="#base-legal"]').forEach(function(a){a.addEventListener('click',function(){d.open=true})});window.addEventListener('hashchange',openLegal);openLegal()})();</script>
+<script>(function(){
+ var v=document.getElementById('rdcHeroVideo');if(!v)return;
+ var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ var visible=false,userPaused=false,observerPause=false,autoPending=false;
+ v.muted=true;
+ function sync(){
+  if(!visible||document.hidden){if(!v.paused||autoPending){observerPause=true;v.pause();}return;}
+  if(motion.matches||userPaused||!v.paused||autoPending)return;
+  observerPause=false;autoPending=true;
+  var p=v.play();
+  if(p&&typeof p.then==='function'){p.then(function(){autoPending=false;if(!visible||document.hidden){observerPause=true;v.pause();}}).catch(function(){autoPending=false;});}else{autoPending=false;}
+ }
+ v.addEventListener('pause',function(){if(observerPause){observerPause=false;return;}if(visible&&!document.hidden&&!autoPending&&!v.ended)userPaused=true;});
+ v.addEventListener('play',function(){userPaused=false;observerPause=false;});
+ if('IntersectionObserver' in window){new IntersectionObserver(function(entries){var e=entries[0];if(e.intersectionRatio>=.35)visible=true;else if(e.intersectionRatio<.1)visible=false;sync();},{threshold:[0,.1,.35]}).observe(v);}
+ else{function measure(){var r=v.getBoundingClientRect(),h=window.innerHeight||document.documentElement.clientHeight;var ratio=Math.max(0,Math.min(r.bottom,h)-Math.max(r.top,0))/Math.max(1,r.height);if(ratio>=.35)visible=true;else if(ratio<.1)visible=false;sync();}window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',measure);measure();}
+ document.addEventListener('visibilitychange',sync);
+ if(motion.addEventListener)motion.addEventListener('change',function(){if(motion.matches&&!v.paused){observerPause=true;v.pause();}else sync();});
+})();</script>
 </body>
 </html>
