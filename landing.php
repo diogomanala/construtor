@@ -338,6 +338,38 @@
 .od-offer-final .od-final-price-card .od-final-optional{font-size:11px;color:#546d63;line-height:1.4;margin:16px 0 0}
 @media(max-width:600px){.od-offer-final .od-offer-wrap{gap:20px;width:calc(100% - 32px)}.od-offer-final .od-final-price-card{padding:24px 20px;border-radius:21px}.od-offer-heading h2{font-size:30px}.od-offer-break{display:none}.od-offer-included li{font-size:13.5px}.od-offer-final .od-final-price-card .od-final-buy{font-size:14px}.od-offer-heading p{max-width:340px;margin:10px auto 0}}
 
+
+/* Faixa de benefícios com fluxo contínuo e controle de movimento. */
+.od-benefit-ribbon{position:relative;overflow:hidden;background:#f1f7f3;border-block:1px solid #dbe9e1;padding:16px 42px 16px 0;color:#25584c}
+.od-benefit-viewport{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.od-benefit-track{display:flex;width:max-content;align-items:center;animation:od-benefit-scroll 32s linear infinite;will-change:transform}
+.od-benefit-group{display:flex;align-items:center;flex:none}
+.od-benefit-item{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:.01em}
+.od-benefit-item .icon{width:19px;height:19px;color:#11806c;stroke-width:1.65}
+.od-benefit-item i{width:4px;height:4px;margin:0 30px;border-radius:50%;background:#9bc5b3;flex:none}
+@keyframes od-benefit-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.od-benefit-ribbon:hover .od-benefit-track,.od-benefit-ribbon.od-benefits-paused .od-benefit-track{animation-play-state:paused}
+.od-benefit-pause{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:grid;place-items:center;border:1px solid #d1e4d8;border-radius:50%;background:#fff;color:#527c6d;cursor:pointer}
+.od-benefit-pause span{width:8px;height:10px;border-left:2px solid currentColor;border-right:2px solid currentColor}
+.od-benefit-pause[aria-pressed="true"] span{width:0;height:0;border:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor}
+.od-benefit-pause:focus-visible{outline:2px solid #117c70;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.od-benefit-ribbon{padding:16px}.od-benefit-track{animation:none;width:100%}.od-benefit-viewport{mask-image:none;-webkit-mask-image:none}.od-benefit-group{flex-wrap:wrap;justify-content:center;gap:12px;width:100%}.od-benefit-group[aria-hidden],.od-benefit-pause,.od-benefit-item i{display:none}}
+/* Bônus: composição editorial, sem novo card de preço ou CTA concorrente. */
+.od-minisite-bonus{background:#f4f8f5;border-top:1px solid #e2ebe5;padding:clamp(38px,5.4vw,70px) 0}
+.od-bonus-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,68px);align-items:center}
+.od-bonus-visual{margin:0;min-width:0}
+.od-bonus-visual img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #d7e7df;box-shadow:0 20px 44px -28px #174c3c65}
+.od-bonus-visual figcaption{text-align:center;font-size:11px;color:#637d72;margin:10px 0 0}
+.od-bonus-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#117c70;letter-spacing:.075em}
+.od-bonus-kicker .icon{width:17px;height:17px}
+.od-bonus-copy h2{font-size:clamp(29px,3.25vw,43px);line-height:1.13;margin:13px 0 16px;letter-spacing:-.045em}
+.od-bonus-copy>p{color:#486960;font-size:15px;line-height:1.6;margin:0 0 18px}
+.od-bonus-copy ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:10px}
+.od-bonus-copy li{display:flex;gap:9px;align-items:flex-start;color:#214c42;font-size:14px;font-weight:600;line-height:1.45}
+.od-bonus-copy li .icon{color:#13806b;width:18px;height:18px;flex:none;margin-top:1px}
+.od-bonus-copy .od-bonus-included{font-size:13px;color:#316655;border-top:1px solid #d5e5db;padding-top:14px;margin-bottom:0}
+@media(max-width:760px){.od-bonus-layout{grid-template-columns:1fr;gap:20px}.od-bonus-copy{grid-row:1}.od-bonus-visual{grid-row:2}.od-benefit-ribbon{padding-block:12px}.od-benefit-item{font-size:12px}.od-benefit-item i{margin-inline:20px}}
+
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -420,6 +452,7 @@
 </figure>
 </div>
 </div></section>
+<section class="od-benefit-ribbon" aria-label="Recursos incluídos no kit"><div class="od-benefit-viewport"><div class="od-benefit-track"><div class="od-benefit-group"><span class="od-benefit-item"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Videoaulas passo a passo</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('monitor')?><span>Até 2 consultórios</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('file')?><span>30 modelos editáveis</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('search')?><span>Análise documental</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('clipboard')?><span>Pasta A4 personalizada</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('spark')?><span>Mini site de bônus</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('book')?><span>Trilha guiada</span><i aria-hidden="true"></i></span></div><div class="od-benefit-group" aria-hidden="true"><span class="od-benefit-item"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Videoaulas passo a passo</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('monitor')?><span>Até 2 consultórios</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('file')?><span>30 modelos editáveis</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('search')?><span>Análise documental</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('clipboard')?><span>Pasta A4 personalizada</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('spark')?><span>Mini site de bônus</span><i aria-hidden="true"></i></span><span class="od-benefit-item"><?=si('book')?><span>Trilha guiada</span><i aria-hidden="true"></i></span></div></div></div><button class="od-benefit-pause" type="button" aria-label="Pausar faixa de benefícios" aria-pressed="false" title="Pausar faixa"><span aria-hidden="true"></span></button></section>
 <section class="space od-compare-v1" id="comparativo-rdc" aria-labelledby="od-compare-title"><div class="wrap">
 <div class="section-heading centered"><span class="sec-label">COMPARE A ENTREGA</span><h2 id="od-compare-title">Antes de comprar seu kit RDC, <em>entenda a diferença.</em></h2><p>Receber modelos separados exige que você cuide da edição e da organização. No Odonto em Dia, essas etapas ficam reunidas na mesma plataforma.</p></div>
 <div class="od-compare-shell"><table class="od-compare-table"><thead><tr><th scope="col">O que você recebe</th><th scope="col">Kits de arquivos avulsos</th><th scope="col">Odonto em Dia</th></tr></thead><tbody>
@@ -489,8 +522,13 @@
 <div class="section-heading centered"><span class="sec-label">O QUE VOCÊ RECEBE</span><h2>30 materiais editáveis <em>em um só acesso.</em></h2></div>
 <div class="deliver-grid"><article class="deliver-highlight"><span class="mini-label"><?=si('monitor')?> INCLUÍDO NOS R$ 67</span><h3>Seu ambiente de trabalho documental</h3><div class="deliver-highlight-list"><span><?=si('check')?> Editor online com preenchimento guiado</span><span><?=si('check')?> Histórico de versões e análise de preenchimento</span><span><?=si('check')?> 17 frentes de acompanhamento, com responsáveis e prazos</span><span><?=si('check')?> Autoavaliação inicial de 15 pontos e videoaulas</span><span><?=si('check')?> Exportação para Word e impressão em PDF</span></div><a href="?page=amostra" class="inline-link">Ver uma amostra real de documento <?=si('arrow')?></a></article>
 <div class="deliver-side"><article><span class="small-icon"><?=si('file')?></span><div><strong>18 POPs</strong><p>Higienização, esterilização, processamento de produtos, resíduos e segurança.</p></div></article><article><span class="small-icon"><?=si('clipboard')?></span><div><strong>7 planos estruturados</strong><p>PSP, PP-IRAS, PGRSS, PGTS, água, educação permanente e manutenção.</p></div></article><article><span class="small-icon"><?=si('book')?></span><div><strong>2 materiais de SDBPF</strong><p>Mapa de requisitos do artigo 113 e modelo de manual-mestre.</p></div></article><article><span class="small-icon"><?=si('list')?></span><div><strong>2 materiais de formulários e 1 guia</strong><p>Controles, termo de ciência e roteiro de implantação.</p></div></article></div></div>
-<div id="bonus-minisite" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f4f9f6;border:1px solid #d8e8df;border-radius:16px;margin:22px 0 0;padding:16px 20px"><span class="small-icon"><?=si('monitor')?></span><div style="flex:1;min-width:180px"><strong>Bônus: mini site profissional para sua clínica</strong><p style="margin:4px 0 0;font-size:14px;color:#54736b">Personalize sua página com tratamentos, galeria, localização e contato pelo WhatsApp. Editor incluído na área de membros.</p></div></div>
 </div></section>
+<section class="od-minisite-bonus space" id="bonus-minisite" aria-labelledby="bonus-minisite-title">
+ <div class="wrap od-bonus-layout">
+  <figure class="od-bonus-visual"><img src="/assets/minisite-preview.webp" alt="Prévia do modelo de mini site odontológico para personalizar com os dados da clínica" loading="lazy" decoding="async"><figcaption>Modelo ilustrativo, personalizável no editor.</figcaption></figure>
+  <div class="od-bonus-copy"><span class="od-bonus-kicker"><?=si('spark')?> BÔNUS INCLUÍDO SEM CUSTO EXTRA</span><h2 id="bonus-minisite-title">Seu consultório também ganha <em>um mini site profissional.</em></h2><p>Divulgue seus tratamentos e facilite o contato de novos pacientes com uma página própria, personalizável na área de membros.</p><ul><li><?=si('check')?> Visual adaptado ao celular</li><li><?=si('check')?> Sua identidade visual, tratamentos e galeria</li><li><?=si('check')?> Localização e contato pelo WhatsApp</li></ul><p class="od-bonus-included">Incluído no Kit RDC. Não precisa comprar o editor de mini sites separadamente.</p></div>
+ </div>
+</section>
 <section class="offer-section od-offer-final" id="oferta" aria-labelledby="od-offer-title">
  <div class="wrap od-offer-wrap">
   <header class="od-offer-heading">
@@ -557,5 +595,6 @@
  document.addEventListener('visibilitychange',sync);
  if(motion.addEventListener)motion.addEventListener('change',function(){if(motion.matches&&!v.paused){observerPause=true;v.pause();}else sync();});
 })();</script>
+<script>(function(){var r=document.querySelector('.od-benefit-ribbon');if(!r)return;var b=r.querySelector('.od-benefit-pause'),t=r.querySelector('.od-benefit-track');if(!b||!t)return;var paused=false,visible=true;function sync(){t.style.animationPlayState=paused||!visible||document.hidden?'paused':''}b.addEventListener('click',function(){paused=!paused;b.setAttribute('aria-pressed',String(paused));b.setAttribute('aria-label',paused?'Retomar faixa de benefícios':'Pausar faixa de benefícios');b.title=paused?'Retomar faixa':'Pausar faixa';r.classList.toggle('od-benefits-paused',paused);sync()});if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;sync()},{threshold:0}).observe(r);document.addEventListener('visibilitychange',sync);sync()})();</script>
 </body>
 </html>
