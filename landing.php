@@ -396,9 +396,8 @@
 .od-testimonial-proof{margin:0;min-width:0;padding:12px;border:1px solid #d6e5dd;border-radius:21px;background:#f5f9f6;box-shadow:0 16px 42px -30px #254b3f70}
 .od-testimonial-proof-head{display:flex;gap:8px;align-items:center;padding:5px 5px 13px;color:#34594e;font-weight:650;font-size:12px}
 .od-testimonial-proof-head svg{color:#117c70;flex:none}
-.od-testimonial-print-crop{position:relative;width:100%;aspect-ratio:572/365;overflow:hidden;border-radius:13px;background:#000}
-.od-testimonial-print-crop img{position:absolute;display:block;width:120.8042%;max-width:none;height:auto;left:-2.0979%;top:-178.0822%;border-radius:0;margin:0}
-.od-testimonial-proof figcaption{margin:10px 3px 2px;text-align:center;color:#61796e;font-size:10.5px;line-height:1.45}
+.od-testimonial-print-crop{width:100%;overflow:hidden;border-radius:13px;background:#000}
+.od-testimonial-print-crop img{position:static;display:block;width:100%;max-width:100%;height:auto;border-radius:0;margin:0}
 @media(max-width:850px){.od-testimonial-layout{grid-template-columns:1fr;gap:16px;max-width:630px}.od-testimonial-proof{width:100%;max-width:490px;margin-inline:auto}}
 @media(max-width:600px){.od-testimonial-layout .od-testimonial-card{padding:22px}.od-testimonial-proof{padding:9px;border-radius:17px}.od-testimonial-proof-head{font-size:11px;padding-bottom:10px}.od-testimonial-print-crop{border-radius:10px}}
 
@@ -572,8 +571,7 @@
  </article>
  <figure class="od-testimonial-proof">
    <div class="od-testimonial-proof-head"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor"/></svg><span>Mensagem recebida no Instagram</span></div>
-   <div class="od-testimonial-print-crop"><img src="assets/cliente-depoimento-print.webp" width="691" height="1536" alt="Recorte da conversa original com o depoimento espontâneo da cliente, enviado às 17:53." loading="lazy" decoding="async"></div>
-   <figcaption>Recorte do print original, sem alteração da mensagem.</figcaption>
+   <div class="od-testimonial-print-crop"><img src="assets/cliente-depoimento-print.webp?v=2" width="572" height="344" alt="Mensagem de depoimento da cliente no Instagram, com foto de perfil." loading="lazy" decoding="async"></div>
  </figure>
  </div>
 </div></section>
