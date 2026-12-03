@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 function od_profile_extra_fields():array {
     return [
-        'razao_social'=>['Razão social','Nome jurídico conforme o CNPJ',180],
+        'razao_social'=>['Nome legal ou razão social','Nome do profissional ou nome jurídico',180],
+        'cpf'=>['CPF (pessoa física)','000.000.000-00',14],
         'endereco'=>['Endereço completo','Rua, número, complemento e bairro',255],
         'contato_institucional'=>['Contato institucional','Telefone ou e-mail da clínica, não de pacientes',180],
         'licenca_numero'=>['Número da licença sanitária','Preencha conforme o documento real',100],
@@ -54,7 +55,7 @@ function od_profile_context(array $clinic,array $extra):array {
 function od_profile_count(array $ctx):array {
     $keys=['name','cnpj','razao_social','endereco','city','state','rt_name','rt_cro','contato_institucional','licenca_numero','licenca_validade','licenca_orgao','responsavel_legal'];
     $filled=0;
-    foreach($keys as $key)if(trim((string)($ctx[$key]??''))!=='')$filled++;
+    foreach($keys as $key)if(trim((string)($ctx[$key]??''))!==''||($key==='cnpj'&&trim((string)($ctx['cpf']??''))!==''))$filled++;
     return [$filled,count($keys)];
 }
 
@@ -64,7 +65,10 @@ function od_profile_count(array $ctx):array {
  * $html já deve vir da fonte oficial ou do sanitizador do editor.
  */
 function od_profile_apply_document(string $html,array $ctx,array $fields=[]):string {
+    $cpf=trim((string)($ctx['cpf']??''));
+    if($cpf!==''&&trim((string)($ctx['cnpj']??''))==='')$html=preg_replace('~CNPJ:\\s*\\[\\s*\\]~iu','CPF: [ ]',$html)??$html;
     $labels=[
+        'cpf'=>['~(CPF:\\s*)\\[\\s*\\]~iu'],
         'razao_social'=>['~(Razão social:\s*)\[\s*\]~iu'],
         'cnpj'=>['~(CNPJ:\s*)\[\s*\]~iu'],
         'endereco'=>['~(endereço:\s*)\[\s*\]~iu'],
@@ -97,7 +101,7 @@ function od_profile_apply_document(string $html,array $ctx,array $fields=[]):str
     // Campos de identificação repetidos nas tabelas de controle de versão.
     $name=trim((string)($ctx['name']??''));
     $cnpj=trim((string)($ctx['cnpj']??''));
-    if($name!=='' && $cnpj!=='')$html=str_replace('[NOME / CNPJ]',esc($name.' / '.$cnpj),$html);
+    if($name!=='' && ($cnpj!==''||$cpf!==''))$html=str_replace('[NOME / CNPJ]',esc($name.' / '.($cnpj!==''?$cnpj:'CPF: '.$cpf)),$html);
     $rt=trim((string)($ctx['rt_name']??''));
     $cro=trim((string)($ctx['rt_cro']??''));
     if($rt!==''&&$cro!=='') {
@@ -151,12 +155,13 @@ function od_profile_post():never {
     }
     $extra=[];
     foreach(od_profile_extra_fields() as $key=>$spec){
-        $v=$_POST[$key]??null;
+        $v=$_POST[$key]??($key==='cpf'?($clinic['cpf']??''):null);
         if(!is_string($v)){http_response_code(400);exit('Dados inválidos');}
         $v=trim(strip_tags($v));
         if(mb_strlen($v)>$spec[2]){flash('Um campo ultrapassou o tamanho permitido.');redirect('?page=dados-compartilhados');}
         $extra[$key]=$v;
     }
+    if(!od_units_valid_cpf($extra['cpf'])||($extra['cpf']!==''&&$base['cnpj']!=='')){flash('Informe CPF válido ou CNPJ, sem preencher ambos.');redirect('?page=dados-compartilhados');}
     $db=od_profile_schema();
     try{
         $db->beginTransaction();
@@ -186,11 +191,12 @@ function od_profile_page():never {
     h('Cadastro da clínica',false);
     echo '<div class="od-profile-page"><div class="od-profile-intro"><a href="?page='.($back?'editar&amp;id='.$back:'clinica').'" class="od-profile-back">← Voltar</a><span class="odx-eyebrow">PREENCHA UMA VEZ, REUTILIZE NOS DOCUMENTOS</span><h1>Dados da clínica</h1><p>As informações desta página são usadas na identificação dos documentos. Preencha apenas o que já foi conferido; os campos vazios ficam pendentes.</p><div class="od-profile-count"><strong>'.$done.' de '.$total.'</strong> dados cadastrais informados</div></div>';
     echo '<form method="post" class="od-profile-form">'.token().'<input type="hidden" name="act" value="profile_shared_save"><input type="hidden" name="return_id" value="'.$back.'">';
-    echo '<section class="od-profile-panel"><div class="od-profile-section-head"><h2>Identificação</h2><p>Os dados que você já cadastrou em Minha clínica aparecem aqui automaticamente.</p></div><div class="od-profile-grid">';
+    echo '<section class="od-profile-panel"><div class="od-profile-section-head"><h2>Identificação</h2><p>Os dados da unidade atual aparecem aqui automaticamente. Informe CPF ou CNPJ, sem preencher ambos.</p></div><div class="od-profile-grid">';
     foreach([
         ['name','Nome da clínica','Como a unidade é conhecida',180],
-        ['razao_social','Razão social','Como consta no CNPJ',180],
-        ['cnpj','CNPJ','00.000.000/0000-00',18],
+        ['razao_social','Nome legal ou razão social','Nome do profissional ou razão social',180],
+        ['cpf','CPF (pessoa física)','000.000.000-00',14],
+        ['cnpj','CNPJ (pessoa jurídica)','00.000.000/0000-00',18],
         ['endereco','Endereço completo','Rua, número, complemento e bairro',255],
         ['city','Cidade','Município',120],
         ['state','UF','Ex.: RJ',2],

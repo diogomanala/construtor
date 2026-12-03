@@ -217,13 +217,13 @@ function odx_page():never {
     if(!$historical)$html=od_profile_apply_document($html,$profileContext,$displayData);
     $brand=od_brand_current($c);
     $paperClinic=$c;
-    $brandLogoUrl='?page=logo-clinica';
+    $brandLogoUrl='?page=logo-clinica&unit='.(int)$c['id'];
     if($historical){
         $brandAtVersion=od_brand_historical((int)$c['id'],(int)$id,(int)$requestedVersion);
         if($brandAtVersion){
             $brand=$brandAtVersion;
-            $paperClinic=array_merge($c,$brandAtVersion['clinic_info']);
-            $brandLogoUrl='?page=logo-clinica&template_id='.(int)$id.'&version='.(int)$requestedVersion;
+            $paperClinic=array_merge($c,['cpf'=>''],$brandAtVersion['clinic_info']);
+            $brandLogoUrl='?page=logo-clinica&unit='.(int)$c['id'].'&template_id='.(int)$id.'&version='.(int)$requestedVersion;
         }
     }
     // Documentos existentes exibem a arte gravada na própria versão.
@@ -275,7 +275,7 @@ function odx_page():never {
     echo '<div class="odx-review-control"><label for="odx-status">Situação da minuta</label><select name="stage" id="odx-status"><option value="rascunho">Em elaboração</option><option value="revisao_rt" '.(($saved['stage']??'')==='revisao_rt'?'selected':'').'>Aguardando revisão do RT</option></select><p>O status é interno e não representa aprovação sanitária.</p></div>'.od_legal_review_panel((int)$id,$c,$historical!==null).'<button class="odx-save" type="submit">Salvar versão da minuta <span>↗</span></button><p class="odx-safe">Os dados pertencem somente à sua clínica. Nenhuma informação de paciente é necessária para preencher este modelo.</p></aside>';
     echo '<section class="odx-document-area" aria-label="Visualização e conteúdo da minuta"><div class="odx-toolbar"><div><span class="odx-live"></span> PRÉVIA DO DOCUMENTO <span class="odx-subline">atualizada enquanto você preenche</span></div><div class="odx-tools"><button type="button" id="odx-edit-toggle" aria-pressed="false" title="Edição avançada para alterar parágrafos e seções completos">Editar texto completo</button><button type="button" id="odx-sections-toggle">Ver seções</button></div></div>';
     $brandMark=$brand['logo_mime']?'<img class="odx-brand-logo" src="'.esc($brandLogoUrl).'" alt="Logo da clínica">':'<div class="odx-seal"><span>'.esc(mb_strtoupper(mb_substr((string)$paperClinic['name'],0,1))).'</span></div>';
-    echo '<article class="odx-paper odx-accent-'.esc($meta['accent']).' odx-branded" style="--odx-brand-cover:'.esc($brand['accent']).'" aria-label="Documento da clínica"><div class="odx-paper-top">'.$brandMark.'<div><strong>'.esc($paperClinic['name']).'</strong><small>'.esc($paperClinic['city']).($paperClinic['state']?' · '.esc($paperClinic['state']):'').' &nbsp;·&nbsp; '.esc($paperClinic['cnpj']).'</small></div><div class="odx-paper-code">'.esc($meta['number']).'</div></div>';
+    echo '<article class="odx-paper odx-accent-'.esc($meta['accent']).' odx-branded" style="--odx-brand-cover:'.esc($brand['accent']).'" aria-label="Documento da clínica"><div class="odx-paper-top">'.$brandMark.'<div><strong>'.esc($paperClinic['name']).'</strong><small>'.esc($paperClinic['city']).($paperClinic['state']?' · '.esc($paperClinic['state']):'').' &nbsp;·&nbsp; '.esc($paperClinic['cnpj']?:($paperClinic['cpf']??'')).'</small></div><div class="odx-paper-code">'.esc($meta['number']).'</div></div>';
     echo '<div class="odx-cover'.($visual?' odx-cover--with-art':'').'"><div class="odx-cover-lines"><span></span><span></span><span></span></div><span class="odx-cover-kicker">'.esc($meta['eyebrow']).'</span><h2>'.esc($meta['name']).'</h2><p>'.esc($doc['title']).'</p><div class="odx-cover-meta"><span>DOCUMENTO DE TRABALHO</span><strong>'.($historical?'VERSÃO '.(int)$historical['version']:($saved?'VERSÃO '.(int)$saved['version'] :'VERSÃO INICIAL')).'</strong></div>'.od_visual_cover_markup($visual).'</div>';
     echo '<div class="odx-paper-inside"><div class="odx-facts"><div><small>Estabelecimento</small><strong>'.esc($paperClinic['name']).'</strong></div><div><small>Responsável técnico</small><strong>'.esc($paperClinic['rt_name']).($paperClinic['rt_cro']?' · '.esc($paperClinic['rt_cro']):'').'</strong></div><div><small>Status</small><strong>'.esc(odx_stage($historical?:($saved??[]))).'</strong></div></div>';
     if((int)$id===11 && !$historical)echo od_steril_inline_html();

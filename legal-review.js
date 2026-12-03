@@ -34,7 +34,8 @@
     const rt = (panel.dataset.odRtname || '').trim();
     const cro = (panel.dataset.odCro || '').trim();
     const replaces = [];
-    if(name && cnpj)replaces.push(['[NOME / CNPJ]', name+' / '+cnpj]);
+    const cpf = (panel.dataset.odCpf || '').trim();
+    if(name && (cnpj||cpf))replaces.push(['[NOME / CNPJ]', name+' / '+(cnpj||('CPF: '+cpf))]);
     if(rt && cro){
       replaces.push(['[NOME / CRO-UF]',rt+' / '+cro]);
       replaces.push(['[NOME / CRO]',rt+' / '+cro]);
