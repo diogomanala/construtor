@@ -284,6 +284,21 @@
 @keyframes od-device-transform{0%,48%,100%{opacity:1;transform:translateY(0) scale(1)}58%,93%{opacity:0;transform:translateY(2.5cqw) scale(.86)}}
 @media(prefers-reduced-motion:reduce){.od-product-device.od-product-tablet{transform:none!important}.od-tablet-camera{transform:translateX(-50%)!important}}
 
+
+/* Frente e verso reais da capa; apenas uma face visível em cada ângulo. */
+.od-binder-cover{overflow:visible;background:none;box-shadow:none;transform-style:preserve-3d;border-radius:inherit}
+.od-binder-cover-front,.od-binder-cover-inner{position:absolute;inset:0;border-radius:.9cqw 1.4cqw 1.4cqw .7cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.od-binder-cover-front{background:linear-gradient(125deg,#226b53 0,#104c3a 45%,#0b362b 100%);box-shadow:inset 0 0 0 1px #a2ccae33,3px 2px 0 #0c3428,5px 6px 12px #1b433b44;transform:translateZ(.13cqw)}
+.od-binder-cover-inner{transform:rotateY(180deg) translateZ(.13cqw);background:linear-gradient(135deg,#477961,#244f3e 55%,#315e49);box-shadow:inset 0 0 0 .45cqw #173e30,inset 0 0 1.4cqw #102e2566,0 2px 4px #143b3033;color:#d5e7db}
+.od-binder-cover-inner:before{content:"";position:absolute;inset:0;opacity:.4;background:repeating-linear-gradient(98deg,transparent 0 2px,#ffffff0d 2px 3px);pointer-events:none}
+.od-inner-stitch{position:absolute;inset:1.1cqw;border:1px dashed #a7c7af66;border-radius:.7cqw}
+.od-inner-sheet{position:absolute;left:15%;right:13%;bottom:24%;height:42%;padding:2cqw 1.7cqw;background:linear-gradient(135deg,#fff,#f1f6f0);border-radius:.4cqw;box-shadow:0 4px 8px #092c2440;transform:rotate(-3deg);color:#315b4d}
+.od-inner-sheet small{display:block;color:#28745b;font-weight:750;font-size:1.05cqw;letter-spacing:.12cqw}
+.od-inner-sheet strong{display:block;font-size:1.65cqw;margin:1.1cqw 0}
+.od-inner-sheet i{display:block;height:.55cqw;border-radius:1cqw;margin:.9cqw 0;background:#d0dfd5}
+.od-inner-pocket{position:absolute;left:7%;right:7%;bottom:6%;height:30%;clip-path:polygon(0 20%,100% 0,100% 100%,0 100%);background:linear-gradient(145deg,#225a44,#153f30);box-shadow:inset 0 0 0 1px #66917b88;display:flex;align-items:flex-end;padding:2.5cqw 2cqw;color:#bdd6c4}
+.od-inner-pocket span{font-size:1.05cqw;letter-spacing:.12cqw;font-weight:600}
+
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -354,7 +369,7 @@
      <div class="od-binder-tab od-tab-a">POPs</div><div class="od-binder-tab od-tab-b">Planos</div><div class="od-binder-tab od-tab-c">SDBPF</div><div class="od-binder-tab od-tab-d">Registros</div>
      <i class="od-binder-ring od-ring-a"></i><i class="od-binder-ring od-ring-b"></i><i class="od-binder-ring od-ring-c"></i>
     </div>
-    <div class="od-binder-cover"><div class="od-binder-foil"></div><div class="od-binder-brand"><img src="assets/favicon.svg?v=9" width="32" height="32" alt=""><span>odonto<b>emdia</b><small>GESTÃO DOCUMENTAL</small></span></div><div class="od-binder-cover-title"><span>RDC ANVISA 1.002/2025</span><strong>Pasta<br>documental</strong><small>Documentos da sua clínica</small></div><div class="od-binder-cover-foot"><span>POPs · Planos · SDBPF</span><b>A4</b></div></div>
+    <div class="od-binder-cover"><div class="od-binder-cover-front"><div class="od-binder-foil"></div><div class="od-binder-brand"><img src="assets/favicon.svg?v=9" width="32" height="32" alt=""><span>odonto<b>emdia</b><small>GESTÃO DOCUMENTAL</small></span></div><div class="od-binder-cover-title"><span>RDC ANVISA 1.002/2025</span><strong>Pasta<br>documental</strong><small>Documentos da sua clínica</small></div><div class="od-binder-cover-foot"><span>POPs · Planos · SDBPF</span><b>A4</b></div></div><div class="od-binder-cover-inner"><div class="od-inner-stitch"></div><div class="od-inner-sheet"><small>ODONTO EM DIA</small><strong>Identificação da clínica</strong><i></i><i></i><i></i></div><div class="od-inner-pocket"><span>DOCUMENTAÇÃO INTERNA</span></div></div></div>
    </div>
   </div>
   <div class="od-motion-phase" aria-hidden="true"><span class="od-phase-one">01 · Análise automática</span><span class="od-phase-two">02 · Pendências e referências</span><span class="od-phase-three">03 · Sua pasta para revisão e impressão</span></div>
