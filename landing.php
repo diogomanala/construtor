@@ -401,6 +401,15 @@
 @media(max-width:850px){.od-testimonial-layout{grid-template-columns:1fr;gap:16px;max-width:630px}.od-testimonial-proof{width:100%;max-width:490px;margin-inline:auto}}
 @media(max-width:600px){.od-testimonial-layout .od-testimonial-card{padding:22px}.od-testimonial-proof{padding:9px;border-radius:17px}.od-testimonial-proof-head{font-size:11px;padding-bottom:10px}.od-testimonial-print-crop{border-radius:10px}}
 
+
+/* Depoimento original em moldura única, sem transcrição duplicada. */
+.od-testimonial-section .od-testimonial-heading{margin-bottom:20px}
+.od-testimonial-section .od-testimonial-heading h2{margin:0;font-size:clamp(26px,3vw,36px)}
+.od-testimonial-section .od-testimonial-natural{width:100%;max-width:602px;margin:0 auto;padding:15px;border-radius:22px;background:#fff;border:1px solid #d6e5dd;box-shadow:0 18px 44px -30px #254b3f55}
+.od-testimonial-natural .od-testimonial-stars{justify-content:center;gap:5px;margin:0 0 13px;color:#d6a043}
+.od-testimonial-natural .od-testimonial-print-crop{border-radius:13px}
+@media(max-width:600px){.od-testimonial-section .od-testimonial-natural{padding:10px;border-radius:18px}.od-testimonial-natural .od-testimonial-stars{margin-bottom:10px}.od-testimonial-natural .od-testimonial-stars svg{width:18px;height:18px}.od-testimonial-natural .od-testimonial-print-crop{border-radius:10px}}
+
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -561,19 +570,11 @@
  </div>
 </section>
 <section class="od-testimonial-section space" id="depoimento-amanda" aria-labelledby="od-testimonial-title"><div class="wrap">
- <div class="od-testimonial-heading"><span class="sec-label">DEPOIMENTO DE CLIENTE</span><h2 id="od-testimonial-title">A diferença de ter <em>tudo organizado.</em></h2></div>
- <div class="od-testimonial-layout">
- <article class="od-testimonial-card">
-  <div class="od-testimonial-top"><div class="od-testimonial-stars" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="od-testimonial-origin"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor"/></svg> Depoimento recebido pelo Instagram</span></div>
-  <div class="od-testimonial-quote-mark" aria-hidden="true">“</div>
-  <blockquote>Faço questão de deixar meu depoimento... Tinha comprado um que era um amontoado de links bagunçados. Essa plataforma é perfeita. <strong>Me ajudou muito a organizar, centraliza tudo ali com total suporte.</strong> Vale muito mais! ❤️</blockquote>
-  <div class="od-testimonial-author"><img src="assets/cliente-depoimento.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><strong>Dra. Amanda Novaes</strong><span>@dra.amanda.novaes</span></div></div>
- </article>
- <figure class="od-testimonial-proof">
-   <div class="od-testimonial-proof-head"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor"/></svg><span>Mensagem recebida no Instagram</span></div>
+ <div class="od-testimonial-heading"><h2 id="od-testimonial-title">Depoimento de cliente</h2></div>
+ <figure class="od-testimonial-proof od-testimonial-natural">
+   <div class="od-testimonial-stars" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
    <div class="od-testimonial-print-crop"><img src="assets/cliente-depoimento-print.webp?v=2" width="572" height="344" alt="Mensagem de depoimento da cliente no Instagram, com foto de perfil." loading="lazy" decoding="async"></div>
  </figure>
- </div>
 </div></section>
 <section class="offer-section od-offer-final" id="oferta" aria-labelledby="od-offer-title">
  <div class="wrap od-offer-wrap">
