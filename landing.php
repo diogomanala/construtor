@@ -308,6 +308,36 @@
 .od-motion-icon-toggle:focus-visible{outline:2px solid #168269;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.od-hero-product .od-motion-icon-toggle{display:none!important}}
 
+
+/* Oferta final: um único cartão, preço legível e uma ação de compra. */
+.offer-section.od-offer-final{position:relative;isolation:isolate;overflow:hidden;padding:clamp(48px,6.4vw,82px) 0;background:radial-gradient(ellipse at 50% -8%,#245b55 0,#163d3d 37%,#102f35 76%);border-top:1px solid #ffffff15}
+.od-offer-final .od-offer-wrap{display:flex;flex-direction:column;align-items:center;gap:26px}
+.od-offer-heading{text-align:center;max-width:760px;margin:0 auto}
+.od-offer-heading h2{margin:0;color:#fff;font-size:clamp(30px,3.8vw,45px);font-weight:760;line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
+.od-offer-heading p{font-size:clamp(14px,1.3vw,16px);color:#c6ddd4;margin:12px 0 0;line-height:1.55}
+.od-offer-final .od-final-price-card{width:100%;max-width:560px;margin:0 auto;background:#fff;color:#153536;text-align:center;border:1px solid #c8e1d7;border-radius:25px;padding:clamp(24px,4.1vw,38px);box-shadow:0 22px 64px #061c2050,0 0 0 5px #c2efdb0c}
+.od-offer-brand{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:750;letter-spacing:-1.2px;line-height:1;margin-bottom:14px;color:#193d35}
+.od-offer-brand img{display:block;width:30px;height:30px;object-fit:contain}
+.od-offer-brand b{color:#117c70}
+.od-final-price-card h3{font-size:17px;color:#49665c;font-weight:650;letter-spacing:-.02em;margin:0 0 9px}
+.od-final-price{display:flex;align-items:baseline;justify-content:center;gap:4px;color:#103c35;line-height:1.05;font-variant-numeric:tabular-nums}
+.od-final-price strong{font-size:clamp(76px,9vw,98px);font-weight:810;letter-spacing:-.085em}
+.od-final-price .od-currency{font-size:24px;font-weight:700;margin-right:5px}
+.od-final-price .od-cents{font-size:28px;font-weight:750;margin-left:3px}
+.od-offer-final .od-final-price-card .od-offer-billing{font-size:14px;font-weight:600;color:#486960;margin:4px 0 20px}
+.od-offer-included{border-top:1px solid #e1ebe5;padding:20px 0 0;margin-top:0;text-align:left}
+.od-offer-included ul{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+.od-offer-included li{display:flex;align-items:flex-start;gap:11px;color:#28483f;font-size:14px;line-height:1.4;font-weight:550}
+.od-offer-included li .icon{color:#158272;width:19px;height:19px;flex:none;margin-top:1px;stroke-width:2.3}
+.od-offer-included li.od-offer-bonus{color:#215a4a}
+.od-offer-final .od-final-price-card .od-final-buy{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;width:100%;margin:24px 0 16px;padding:15px 12px;background:#087b69;color:#fff;box-shadow:0 5px 12px #087b6929;border-radius:11px;font-size:15px;font-weight:800;letter-spacing:.01em;text-align:center}
+.od-offer-final .od-final-buy:hover{background:#08695a}
+.od-offer-final .od-final-buy:focus-visible{outline:3px solid #60c9ac;outline-offset:3px}
+.od-final-trust{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;font-size:12px;line-height:1.5;color:#486960}
+.od-final-trust .icon{width:17px;height:17px;color:#137b69}
+.od-offer-final .od-final-price-card .od-final-optional{font-size:11px;color:#546d63;line-height:1.4;margin:16px 0 0}
+@media(max-width:600px){.od-offer-final .od-offer-wrap{gap:20px;width:calc(100% - 32px)}.od-offer-final .od-final-price-card{padding:24px 20px;border-radius:21px}.od-offer-heading h2{font-size:30px}.od-offer-break{display:none}.od-offer-included li{font-size:13.5px}.od-offer-final .od-final-price-card .od-final-buy{font-size:14px}.od-offer-heading p{max-width:340px;margin:10px auto 0}}
+
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -461,8 +491,32 @@
 <div class="deliver-side"><article><span class="small-icon"><?=si('file')?></span><div><strong>18 POPs</strong><p>Higienização, esterilização, processamento de produtos, resíduos e segurança.</p></div></article><article><span class="small-icon"><?=si('clipboard')?></span><div><strong>7 planos estruturados</strong><p>PSP, PP-IRAS, PGRSS, PGTS, água, educação permanente e manutenção.</p></div></article><article><span class="small-icon"><?=si('book')?></span><div><strong>2 materiais de SDBPF</strong><p>Mapa de requisitos do artigo 113 e modelo de manual-mestre.</p></div></article><article><span class="small-icon"><?=si('list')?></span><div><strong>2 materiais de formulários e 1 guia</strong><p>Controles, termo de ciência e roteiro de implantação.</p></div></article></div></div>
 <div id="bonus-minisite" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f4f9f6;border:1px solid #d8e8df;border-radius:16px;margin:22px 0 0;padding:16px 20px"><span class="small-icon"><?=si('monitor')?></span><div style="flex:1;min-width:180px"><strong>Bônus: mini site profissional para sua clínica</strong><p style="margin:4px 0 0;font-size:14px;color:#54736b">Personalize sua página com tratamentos, galeria, localização e contato pelo WhatsApp. Editor incluído na área de membros.</p></div></div>
 </div></section>
-<section class="offer-section" id="oferta"><div class="wrap"><div class="offer-layout"><div class="offer-copy"><span class="sec-label light-label">Sua área de trabalho documental</span><h2>Sua plataforma documental por R$ 67.</h2><p>Acesso ao kit principal, com editor, análise documental e montagem da pasta A4.</p>
-<ul><li><?=si('check')?> 30 materiais de referência</li><li><?=si('check')?> Editor online e videoaulas passo a passo</li><li><?=si('check')?> Pasta A4 premium com sua identidade visual, pronta para imprimir após revisão</li><li><?=si('check')?> Bônus: mini site profissional para sua clínica</li><li><?=si('check')?> Pagamento único, sem mensalidade</li></ul></div><div class="pricing"><div class="pricing-top"><span>ODONTO EM DIA</span><span class="price-label">KIT PRINCIPAL</span></div><div class="price-main"><small>R$</small> 67<sup>,00</sup></div><p>Pagamento único · sem mensalidade.</p><p style="font-size:12px">Autoinspeção 360 ampliada disponível como adicional opcional.</p><a class="btn btn-large btn-block" href="?page=checkout">QUERO ADEQUAR MEU CONSULTÓRIO <?=si('arrow')?></a><div class="pricing-note"><?=si('lock')?> Pagamento seguro pelo Mercado Pago. Acesso após confirmação.</div></div></div></div></section>
+<section class="offer-section od-offer-final" id="oferta" aria-labelledby="od-offer-title">
+ <div class="wrap od-offer-wrap">
+  <header class="od-offer-heading">
+   <h2 id="od-offer-title">Comece a organizar<br class="od-offer-break"> a documentação da sua clínica.</h2>
+   <p>Economize o trabalho de criar e organizar cada documento do zero.</p>
+  </header>
+  <div class="pricing od-final-price-card">
+   <div class="od-offer-brand"><img src="assets/favicon.svg?v=9" width="30" height="30" alt=""><span>odonto<b>emdia</b></span></div>
+   <h3>Kit RDC 1.002</h3>
+   <div class="od-final-price" aria-label="67 reais"><span class="od-currency">R$</span><strong>67</strong><span class="od-cents">,00</span></div>
+   <p class="od-offer-billing">Pagamento único. Sem mensalidade.</p>
+   <div class="od-offer-included">
+    <ul>
+     <li><?=si('check')?> <span>30 modelos com editor online</span></li>
+     <li><?=si('check')?> <span>Análise automática de preenchimento e referências normativas</span></li>
+     <li><?=si('check')?> <span>Pasta A4 personalizada para revisão e impressão</span></li>
+     <li><?=si('check')?> <span>Trilha guiada e videoaulas</span></li>
+     <li class="od-offer-bonus"><?=si('check')?> <span><b>Bônus:</b> mini site profissional da clínica</span></li>
+    </ul>
+   </div>
+   <a class="btn btn-large btn-block od-final-buy" href="?page=checkout">QUERO MEU ACESSO <?=si('arrow')?></a>
+   <div class="od-final-trust"><?=si('lock')?> <span>Pagamento seguro pelo Mercado Pago<br>Acesso após a confirmação do pagamento</span></div>
+   <p class="od-final-optional">Autoinspeção 360 ampliada: adicional opcional.</p>
+  </div>
+ </div>
+</section>
 <section class="space faq" id="duvidas"><div class="wrap"><div class="section-heading centered"><span class="sec-label">PERGUNTAS FREQUENTES</span><h2>O que saber antes de comprar.</h2></div><div class="faq-list">
 <details><summary>Como acesso a plataforma?</summary><p>Você acessa pelo navegador, inclusive no celular, sem instalar programas. O editor, os documentos e o acompanhamento ficam no mesmo ambiente. <?=od_mp_ready()?'O acesso é liberado após a confirmação do pagamento pelo Mercado Pago.':'A etapa de pagamento está em configuração; o checkout informa a disponibilidade.'?></p></details>
 <details><summary>Vou receber arquivos Word, links do Canva ou uma pasta física?</summary><p>Não. Você recebe acesso à plataforma online. Pode exportar os documentos para Word (DOCX) ou montar a pasta A4 com capa, índice e divisórias, para imprimir ou salvar em PDF após a revisão. Não há envio de pasta física.</p></details>
