@@ -389,6 +389,19 @@
 .od-testimonial-author span{font-size:12px;color:#60776c}
 @media(max-width:600px){.od-testimonial-section .wrap{width:calc(100% - 32px)}.od-testimonial-card{border-radius:20px;padding:22px}.od-testimonial-top{gap:10px;margin-bottom:17px}.od-testimonial-origin{font-size:10px}.od-testimonial-stars svg{width:16px;height:16px}.od-testimonial-card blockquote{font-size:17px;line-height:1.58;margin-bottom:19px}.od-testimonial-quote-mark{font-size:80px;right:13px;top:52px}.od-testimonial-author img{width:56px;height:56px}}
 
+
+/* Prova social: card editorial e recorte autentico da mensagem. */
+.od-testimonial-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;max-width:1080px;margin:0 auto}
+.od-testimonial-layout .od-testimonial-card{width:100%;max-width:none;margin:0;min-width:0;padding:clamp(24px,3.1vw,36px)}
+.od-testimonial-proof{margin:0;min-width:0;padding:12px;border:1px solid #d6e5dd;border-radius:21px;background:#f5f9f6;box-shadow:0 16px 42px -30px #254b3f70}
+.od-testimonial-proof-head{display:flex;gap:8px;align-items:center;padding:5px 5px 13px;color:#34594e;font-weight:650;font-size:12px}
+.od-testimonial-proof-head svg{color:#117c70;flex:none}
+.od-testimonial-print-crop{position:relative;width:100%;aspect-ratio:572/365;overflow:hidden;border-radius:13px;background:#000}
+.od-testimonial-print-crop img{position:absolute;display:block;width:120.8042%;max-width:none;height:auto;left:-2.0979%;top:-178.0822%;border-radius:0;margin:0}
+.od-testimonial-proof figcaption{margin:10px 3px 2px;text-align:center;color:#61796e;font-size:10.5px;line-height:1.45}
+@media(max-width:850px){.od-testimonial-layout{grid-template-columns:1fr;gap:16px;max-width:630px}.od-testimonial-proof{width:100%;max-width:490px;margin-inline:auto}}
+@media(max-width:600px){.od-testimonial-layout .od-testimonial-card{padding:22px}.od-testimonial-proof{padding:9px;border-radius:17px}.od-testimonial-proof-head{font-size:11px;padding-bottom:10px}.od-testimonial-print-crop{border-radius:10px}}
+
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -550,12 +563,19 @@
 </section>
 <section class="od-testimonial-section space" id="depoimento-amanda" aria-labelledby="od-testimonial-title"><div class="wrap">
  <div class="od-testimonial-heading"><span class="sec-label">DEPOIMENTO DE CLIENTE</span><h2 id="od-testimonial-title">A diferença de ter <em>tudo organizado.</em></h2></div>
+ <div class="od-testimonial-layout">
  <article class="od-testimonial-card">
   <div class="od-testimonial-top"><div class="od-testimonial-stars" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="od-testimonial-origin"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor"/></svg> Depoimento recebido pelo Instagram</span></div>
   <div class="od-testimonial-quote-mark" aria-hidden="true">“</div>
   <blockquote>Faço questão de deixar meu depoimento... Tinha comprado um que era um amontoado de links bagunçados. Essa plataforma é perfeita. <strong>Me ajudou muito a organizar, centraliza tudo ali com total suporte.</strong> Vale muito mais! ❤️</blockquote>
   <div class="od-testimonial-author"><img src="assets/cliente-depoimento.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><strong>Dra. Amanda Novaes</strong><span>@dra.amanda.novaes</span></div></div>
  </article>
+ <figure class="od-testimonial-proof">
+   <div class="od-testimonial-proof-head"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".8" fill="currentColor"/></svg><span>Mensagem recebida no Instagram</span></div>
+   <div class="od-testimonial-print-crop"><img src="assets/cliente-depoimento-print.webp" width="691" height="1536" alt="Recorte da conversa original com o depoimento espontâneo da cliente, enviado às 17:53." loading="lazy" decoding="async"></div>
+   <figcaption>Recorte do print original, sem alteração da mensagem.</figcaption>
+ </figure>
+ </div>
 </div></section>
 <section class="offer-section od-offer-final" id="oferta" aria-labelledby="od-offer-title">
  <div class="wrap od-offer-wrap">
