@@ -306,13 +306,7 @@
  <div class="od-hero-price">Toda a plataforma por <strong>R$ 67</strong>. Sem mensalidade.</div>
  <p class="tiny">Modelos de referência para adaptar e revisar com o responsável técnico. A plataforma não certifica conformidade sanitária.</p>
 </div>
-<div class="hero-media<?=is_file(__DIR__ . '/assets/odonto-motion-provisorio.gif')?' od-hero-gif-active':''?>">
-<?php if (is_file(__DIR__ . '/assets/odonto-motion-provisorio.gif')): ?>
-<figure class="od-hero-gif">
- <div class="od-hero-gif-stage"><img src="assets/odonto-motion-provisorio.gif?v=1" width="543" height="457" alt="Ilustração animada: documentos no sistema, conferência de preenchimento e montagem da pasta sanitária." decoding="async" fetchpriority="high"><canvas width="543" height="457" hidden aria-hidden="true"></canvas></div>
- <figcaption>Simulação visual ilustrativa. Consulte as referências normativas na plataforma e revise com o responsável técnico. <button type="button" class="od-gif-toggle" aria-pressed="false">Pausar animação</button></figcaption>
-</figure>
-<?php endif; ?>
+<div class="hero-media">
 <figure class="od-hero-product" aria-label="Ilustração do editor documental, da conferência de preenchimento, das referências normativas da Anvisa e da organização da pasta A4">
  <div class="od-product-scene">
   <div class="od-product-halo"></div><div class="od-stage-floor" aria-hidden="true"></div>
@@ -442,7 +436,7 @@
 <div class="mobile-sticky"><span><small>Pagamento único</small><b>R$ 67</b></span><a href="?page=checkout" class="btn">QUERO ACESSAR A PLATAFORMA <?=si('arrow')?></a></div>
 <script>(function(){var s=document.getElementById('comparativo-rdc');if(!s||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){s.classList.add('od-compare-active');o.disconnect()}},{threshold:0.12});o.observe(s)})();</script>
 <script>(function(){var figure=document.querySelector('.od-hero-product');if(!figure)return;var button=figure.querySelector('.od-scan-toggle');if(!button)return;var paused=false,visible=true;function sync(){figure.classList.toggle('od-motion-paused',paused||!visible||document.hidden)}button.addEventListener('click',function(){paused=!paused;button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Retomar animação':'Pausar animação';button.setAttribute('aria-label',paused?'Retomar animação da demonstração':'Pausar animação da demonstração');sync()});if('IntersectionObserver' in window){new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:0.05}).observe(figure)}document.addEventListener('visibilitychange',sync);sync()})();</script>
-<script>(function(){var f=document.querySelector('.od-hero-gif');if(!f)return;var i=f.querySelector('img'),c=f.querySelector('canvas'),b=f.querySelector('button'),src=i.getAttribute('src'),paused=false;b.addEventListener('click',function(){if(!paused){if(!i.complete||!i.naturalWidth)return;try{c.getContext('2d').drawImage(i,0,0,c.width,c.height)}catch(e){return}c.hidden=false;i.hidden=true;i.removeAttribute('src')}else{i.setAttribute('src',src);i.hidden=false;c.hidden=true}paused=!paused;b.setAttribute('aria-pressed',String(paused));b.textContent=paused?'Retomar animação':'Pausar animação'});i.addEventListener('error',function(){if(paused||!i.getAttribute('src'))return;var p=f.closest('.hero-media');p.classList.remove('od-hero-gif-active');f.hidden=true;f.style.display='none'})})();</script>
+
 <script>(function(){var d=document.getElementById('base-legal');if(!d)return;function openLegal(){if(location.hash==='#base-legal')d.open=true}document.querySelectorAll('a[href="#base-legal"]').forEach(function(a){a.addEventListener('click',function(){d.open=true})});window.addEventListener('hashchange',openLegal);openLegal()})();</script>
 </body>
 </html>
