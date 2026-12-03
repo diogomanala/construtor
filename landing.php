@@ -13,6 +13,37 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/hero-motion-v1.css?v=20261109-ray1">
 <link rel="stylesheet" href="assets/hero-mobile-v2.css?v=20261108b">
+<style>
+.hero .od-rdc-benefits{display:grid;grid-template-columns:1fr;gap:9px;margin-top:20px;justify-content:start}
+.hero .od-rdc-benefits span{font-size:13px;line-height:1.45;align-items:flex-start;text-align:left}
+.hero .od-rdc-benefits .icon{width:16px;height:16px;margin-top:1px;flex:none}
+.od-compare-v1{background:#f7faf8}
+.od-compare-v1 .section-heading{max-width:760px;margin-inline:auto}
+.od-compare-shell{max-width:900px;margin:auto;border:1px solid #dce8e3;background:#fff;border-radius:20px;overflow:hidden}
+.od-compare-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+.od-compare-table th,.od-compare-table td{padding:15px 16px;border-bottom:1px solid #e5eeea;vertical-align:middle}
+.od-compare-table th:first-child{width:48%;text-align:left}
+.od-compare-table th:not(:first-child),.od-compare-table td{text-align:center}
+.od-compare-table thead th{font-weight:750;color:#425f5a;background:#f4f7f5}
+.od-compare-table th:last-child,.od-compare-table td:last-child{background:#eaf6ef;color:#146b50}
+.od-compare-table tbody th{font-weight:600;color:#25453f;line-height:1.4}
+.od-compare-table tbody tr:last-child>*{border-bottom:0}
+.od-compare-check{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#d3eddf;color:#117c55}
+.od-compare-check .icon{width:17px;height:17px;stroke-width:2.6}
+.od-compare-no,.od-compare-neutral,.od-compare-varies{color:#647b75;font-weight:600}
+.od-compare-note{font-size:12px;color:#647b75;max-width:900px;margin:12px auto 0;text-align:center}
+.od-compare-ray{max-width:900px;margin:26px auto 0;padding:clamp(20px,4vw,34px);display:flex;gap:18px;align-items:flex-start;border:1px solid #d4e8dd;border-radius:20px;background:#fff}
+.od-ray-symbol{width:46px;height:46px;display:grid;place-items:center;flex:none;border-radius:14px;background:#e4f3e9;color:#117c55}
+.od-ray-symbol .icon{width:25px;height:25px}
+.od-compare-ray h3{font-size:clamp(22px,3vw,29px);margin:8px 0 12px;color:#183e34}
+.od-compare-ray p{margin:0 0 8px;color:#43665e}
+.od-compare-ray small{color:#647b75;line-height:1.5}
+.od-compare-cta{text-align:center;margin-top:25px}
+.od-compare-v1.od-compare-active .od-compare-check{animation:od-compare-pop .5s cubic-bezier(.2,.75,.3,1) both;animation-delay:var(--od-delay)}
+@keyframes od-compare-pop{0%{opacity:.35;transform:translateY(4px) scale(.82)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:640px){.hero .od-rdc-benefits{gap:7px;margin-top:16px;justify-content:start}.hero .od-rdc-benefits span{font-size:12px}.od-compare-table{font-size:12px}.od-compare-table th,.od-compare-table td{padding:12px 6px;overflow-wrap:anywhere}.od-compare-table th:first-child{width:47%}.od-compare-check{width:24px;height:24px}.od-compare-check .icon{width:15px;height:15px}.od-compare-ray{gap:11px}.od-ray-symbol{width:34px;height:34px}.od-ray-symbol .icon{width:20px;height:20px}.od-compare-cta .btn{width:100%;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.od-compare-v1.od-compare-active .od-compare-check{animation:none}}
+</style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
 <body class="sales">
@@ -41,11 +72,11 @@
 <main>
 <section class="hero"><div class="wrap hero-layout">
 <div class="hero-copy">
- <div class="pill-label"><?=si('shield')?> TRILHA DOCUMENTAL GUIADA · RDC 1.002/2025</div>
- <h1>Organize os documentos da sua clínica <span>passo a passo.</span></h1>
- <p>Comece pela autoavaliação, siga uma trilha simples e prepare os 30 modelos no <strong>editor interativo da plataforma</strong>. Acompanhe pendências e monte sua pasta A4 com capa, índice e divisórias para imprimir após revisão técnica.</p>
+ <div class="pill-label"><?=si('shield')?> ODONTO EM DIA · RDC 1.002/2025</div>
+ <h1>Toda a documentação do seu consultório <span>em uma única plataforma.</span></h1>
+ <p>Sem depender de links do Canva ou editar dezenas de arquivos separadamente. Personalize seus documentos, identifique pendências com o <strong>Raio-X de análise automática integrado às referências da RDC 1.002</strong> e monte sua pasta sanitária para impressão.</p>
  <div class="hero-buttons"><a class="btn btn-large" href="?page=checkout">QUERO ORGANIZAR MEU CONSULTÓRIO <?=si('arrow')?></a><a class="btn btn-outline btn-large" href="#entrega">Ver tudo que está incluído <?=si('book')?></a></div>
- <div class="hero-footline"><span><?=si('check')?> Trilha guiada</span><span><?=si('check')?> Editor com versões salvas</span><span><?=si('check')?> Pasta A4 para impressão</span></div>
+ <div class="hero-footline od-rdc-benefits"><span><?=si('check')?> 30 materiais editáveis: POPs, planos e formulários</span><span><?=si('check')?> Preenchimento guiado com dados da clínica</span><span><?=si('check')?> Raio-X: análise automática com referências normativas integradas</span><span><?=si('check')?> Trilha guiada de implementação</span><span><?=si('check')?> Pasta A4 personalizada para impressão</span><span><?=si('check')?> Videoaula passo a passo</span></div>
  <p class="tiny">Modelos de referência para adaptar e revisar com o responsável técnico. A plataforma não certifica conformidade sanitária.</p>
 </div>
 <div class="hero-media">
@@ -219,6 +250,21 @@
     <p>Personalize os documentos, revise com o responsável técnico e organize sua pasta A4 para imprimir.</p>
   </div>
 </section>
+<section class="space od-compare-v1" id="comparativo-rdc" aria-labelledby="od-compare-title"><div class="wrap">
+<div class="section-heading centered"><span class="sec-label">COMPARE A ENTREGA</span><h2 id="od-compare-title">Antes de comprar seu kit RDC, <em>entenda a diferença.</em></h2><p>Receber modelos separados exige que você cuide da edição e da organização. No Odonto em Dia, essas etapas ficam reunidas na mesma plataforma.</p></div>
+<div class="od-compare-shell"><table class="od-compare-table"><thead><tr><th scope="col">O que você recebe</th><th scope="col">Kits de arquivos avulsos</th><th scope="col">Odonto em Dia</th></tr></thead><tbody>
+<tr><th scope="row">Documentos editáveis</th><td><span class="od-compare-neutral" aria-label="Sim">✓</span></td><td><span class="od-compare-check" style="--od-delay:0ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
+<tr><th scope="row">Editor em uma plataforma integrada</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:85ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
+<tr><th scope="row">Preenchimento guiado com dados da clínica</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:170ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
+<tr><th scope="row">Histórico de versões</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:255ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
+<tr><th scope="row">Trilha de implementação</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:340ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
+<tr><th scope="row">Raio-X com análise automática e referências normativas</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:425ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
+<tr><th scope="row">Montagem integrada da pasta A4</th><td><span class="od-compare-no" aria-label="Não incluído">−</span></td><td><span class="od-compare-check" style="--od-delay:510ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
+<tr><th scope="row">Videoaula passo a passo</th><td><span class="od-compare-varies">Varia</span></td><td><span class="od-compare-check" style="--od-delay:595ms" aria-label="Incluído"><?=si('check')?></span></td></tr>
+</tbody></table></div><p class="od-compare-note">Comparação com kits que entregam apenas arquivos avulsos. As funcionalidades de outras soluções podem variar.</p>
+<div class="od-compare-ray"><span class="od-ray-symbol"><?=si('search')?></span><div><span class="sec-label">RAIO-X DOCUMENTAL INTEGRADO</span><h3>Saiba o que precisa revisar antes de imprimir.</h3><p>O Raio-X realiza uma checagem automática do preenchimento e dos dados declarados, identifica possíveis pendências e apresenta as referências normativas relacionadas à RDC 1.002. Tudo dentro da plataforma, para orientar a revisão do responsável técnico.</p><small>Não substitui a revisão técnica nem certifica a conformidade sanitária.</small></div></div>
+<div class="od-compare-cta"><a class="btn btn-large" href="?page=checkout">QUERO ORGANIZAR MEU CONSULTÓRIO <?=si('arrow')?></a></div>
+</div></section>
 <section class="kit-clarity" aria-label="Entenda exatamente o produto"><div class="wrap"><div class="kit-clarity-head"><span class="sec-label">Trilha Documental Guiada</span><h2>Saiba por onde começar. <em>Prepare e acompanhe cada etapa.</em></h2><p>Uma sequência de uso com autoavaliação, modelos editáveis e acompanhamento. Prepare os documentos na plataforma, consulte as referências oficiais e reúna uma pasta A4 organizada para imprimir após a revisão do responsável técnico.</p></div><div class="kit-clarity-grid">
 <article class="kit-clarity-card"><div class="kit-clarity-icon"><?=si('book')?></div><div><h3>1. Veja por onde começar</h3><p>Faça a <strong>autoavaliação inicial de 15 pontos</strong> e siga a trilha de primeiros passos para organizar a documentação da clínica.</p></div></article>
 <article class="kit-clarity-card"><div class="kit-clarity-icon"><?=si('file')?></div><div><h3>2. Edite dentro da plataforma</h3><p>Escolha entre <strong>30 materiais de referência</strong>, preencha os dados guiados e salve versões para revisão técnica.</p></div></article>
@@ -380,5 +426,6 @@
 <footer class="site-footer"><div class="wrap footer-flex"><div><a href="?page=inicio" class="footer-brand"><img class="footer-mark" src="assets/favicon.svg?v=9" width="26" height="26" alt=""> odonto<span>emdia</span></a><p>Ferramenta auxiliar de organização documental odontológica.<br>Sem vínculo, endosso ou certificação da Anvisa, CRO ou órgãos fiscalizadores.</p><p>Já é cliente? O suporte está disponível na sua área de membros.</p></div><div class="footer-links"><a href="#entrega">Ver materiais</a><a href="?page=entrar">Entrar</a><a href="mailto:contato@odontonegocios.com">Contato: contato@odontonegocios.com</a><a href="#base-legal">Base normativa</a><a href="?page=termos">Termos de uso</a><a href="?page=politica-privacidade">Privacidade</a><span>© 2026 Odonto em Dia</span></div></div></footer>
 <div class="mobile-sticky"><span><small>Pagamento único</small><b>R$ 67</b></span><a href="?page=checkout" class="btn">QUERO MEU KIT <?=si('arrow')?></a></div>
 <script src="assets/hero-motion-v1.js?v=20261109-ray1" defer></script>
+<script>(function(){var s=document.getElementById('comparativo-rdc');if(!s||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){s.classList.add('od-compare-active');o.disconnect()}},{threshold:0.12});o.observe(s)})();</script>
 </body>
 </html>
