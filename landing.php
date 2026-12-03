@@ -73,6 +73,63 @@
  .hero.od-hero-static .hero-media{order:7;margin:18px auto 0}
  .hero.od-hero-static .hero-copy>p.tiny{order:8;margin:12px 0 0}
 }
+
+/* Hero: interface ilustrativa fiel ao fluxo documental, sem vídeo ou links. */
+.od-hero-product{margin:0;container-type:inline-size;width:100%}
+.od-product-scene{position:relative;isolation:isolate;aspect-ratio:1.16;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 70% 30%,#f9fffc 0,#e6f2ed 48%,#c5ddd4 100%);border:1px solid #d5e5de;box-shadow:0 22px 48px -30px #16443455}
+.od-product-halo{position:absolute;inset:10% 8% 7%;background:radial-gradient(ellipse,#88c6b43b,transparent 66%);filter:blur(8px);pointer-events:none}
+.od-product-device{position:absolute;left:4%;top:13%;width:89%;filter:drop-shadow(0 15px 12px #163c3740);transform:perspective(850px) rotateY(-5deg) rotateX(2deg)}
+.od-product-screen{padding:1.7%;border:1px solid #879a96;border-radius:3% 3% 1.3% 1.3%;background:linear-gradient(130deg,#6d7d7c,#132728 28%,#223b3b 80%,#8b9c99);overflow:hidden}
+.od-product-browser{display:flex;align-items:center;gap:1cqw;height:4.1cqw;padding:0 2cqw;background:#f0f4f2;border-radius:5px 5px 0 0}
+.od-product-browser i{width:.8cqw;height:.8cqw;border-radius:50%;background:#b8c8c2}
+.od-product-browser span{display:flex;align-items:center;justify-content:center;gap:1cqw;flex:1;font-size:1.25cqw;color:#6f817b}
+.od-product-browser .icon{width:1.5cqw;height:1.5cqw}
+.od-product-app{display:grid;grid-template-columns:27% 73%;background:#f8fbf9;min-height:48cqw;color:#234740;text-align:left}
+.od-product-side{background:#edf4ef;border-right:1px solid #dfeae3;padding:2.2cqw 1.25cqw}
+.od-product-brand{display:flex;align-items:center;gap:.65cqw;margin-bottom:1cqw;white-space:nowrap}
+.od-product-brand img{width:3.4cqw;height:3.4cqw;flex:none}
+.od-product-brand b{font-size:2.15cqw;letter-spacing:-.1cqw;color:#132e31}
+.od-product-brand b span{color:#11786d}
+.od-product-side>small{display:block;font-size:1.2cqw;letter-spacing:.06cqw;color:#6b8078;margin:0 0 2.6cqw}
+.od-product-side>div:not(.od-product-brand){display:flex;align-items:center;gap:.9cqw;padding:1.5cqw .7cqw;font-size:1.65cqw;font-weight:600;line-height:1.25;color:#4c6a61}
+.od-product-side .icon{width:2cqw;height:2cqw;flex:none}
+.od-product-side>.od-product-selected{background:#d7eee3;border-radius:5px;color:#0b705c!important}
+.od-product-main{padding:2.3cqw 2cqw;min-width:0}
+.od-product-kicker{font-size:1.25cqw;letter-spacing:.08cqw;font-weight:750;color:#739187}
+.od-product-main h3{font-family:inherit;font-size:3.3cqw;letter-spacing:-.12cqw;line-height:1.2;color:#163c35;margin:1cqw 0}
+.od-product-meta{display:flex;gap:1cqw;align-items:center;margin:0 0 2cqw}
+.od-product-meta span{font-size:1.35cqw;background:#e5f0e9;color:#3e7666;border-radius:20px;padding:.55cqw 1cqw}
+.od-product-workspace{display:grid;grid-template-columns:1.08fr .92fr;gap:1.2cqw}
+.od-product-paper{position:relative;overflow:hidden;background:#fff;border:1px solid #dbe5e0;border-radius:4px;min-height:31cqw;padding:2cqw 1.7cqw;box-shadow:0 3px 8px #153a3510}
+.od-product-paperhead{display:flex;justify-content:space-between;gap:1cqw;font-size:1.25cqw;color:#147b64;border-bottom:1px solid #e2ebe6;padding-bottom:1cqw;margin-bottom:1.4cqw}
+.od-product-paper>strong{display:block;font-size:2cqw;line-height:1.2;color:#183c35;margin-bottom:.8cqw}
+.od-product-paper>small{display:block;font-size:1.2cqw;color:#6a857a;margin-bottom:2cqw}
+.od-product-paper h4{margin:1.5cqw 0 .8cqw;font-size:1.55cqw;line-height:1.2;color:#315b4d;font-family:inherit}
+.od-product-line{height:.65cqw;border-radius:2px;background:#d9e6e0;margin:.95cqw 0;width:100%}
+.od-product-line.short{width:70%}
+.od-product-scan{position:absolute;left:0;right:0;top:45%;height:25%;background:linear-gradient(180deg,transparent,#41dbad30 80%,#27cda055);border-bottom:1px solid #43d6ac;box-shadow:0 7px 19px -9px #23b98c;pointer-events:none}
+.od-product-review{background:#f0f8f3;border:1px solid #dbece1;border-radius:6px;padding:1.3cqw;min-width:0}
+.od-product-review-title{display:flex;align-items:center;gap:.6cqw;font-size:1.75cqw;font-weight:800;color:#14644e;line-height:1.2}
+.od-product-review-title .icon{width:2.3cqw;height:2.3cqw;flex:none}
+.od-product-review p{font-size:1.45cqw;line-height:1.3;color:#5a766c;margin:1.1cqw 0 1.5cqw}
+.od-product-alert,.od-product-ref{display:flex;align-items:flex-start;gap:.7cqw;border:1px solid #deebe2;background:#fff;padding:1cqw;border-radius:5px;margin:1.2cqw 0;font-weight:700;font-size:1.5cqw;line-height:1.25;color:#346458}
+.od-product-alert{color:#896b30;background:#fff9ed;border-color:#f0e4c9}
+.od-product-alert .icon,.od-product-ref .icon{width:2cqw;height:2cqw;flex:none}
+.od-product-ref b,.od-product-ref small,.od-product-alert small{display:block;margin-top:.6cqw;font-size:1.2cqw;font-weight:500;line-height:1.3}
+.od-product-ref b{color:#13765f;font-weight:750;font-size:1.45cqw}
+.od-product-review-note{font-size:1.25cqw;color:#547468;padding-top:.4cqw}
+.od-product-base{height:3.1cqw;margin:0 -4%;border-radius:0 0 50% 50%;background:linear-gradient(#dbe2e2 0,#aab7b9 22%,#7d9292 70%,#b1c3c1 100%);border-top:1px solid #f0f4f2}
+.od-product-card{position:absolute;z-index:2;display:flex;align-items:center;gap:2cqw;padding:2.1cqw 2.5cqw;background:#fff;border:1px solid #e1ebe5;border-radius:2.8cqw;box-shadow:0 9px 23px #183d3723,0 2px 4px #183d370d;max-width:62%;line-height:1.2;animation:od-product-float 5.5s ease-in-out infinite;will-change:transform}
+.od-product-card>.icon{width:5cqw;height:5cqw;flex:none;color:#11786d;stroke-width:1.7}
+.od-product-card strong{display:block;font-size:2.8cqw;letter-spacing:-.06cqw;color:#153d34;font-weight:800}
+.od-product-card small{display:block;font-size:2.1cqw;color:#567168;margin-top:.6cqw;line-height:1.25}
+.od-product-card-one{top:3.5%;right:3%;animation-delay:-1.1s}
+.od-product-card-two{top:45%;right:2%;animation-delay:-2.8s}
+.od-product-card-three{bottom:3.7%;left:5%;animation-delay:-4.1s}
+.od-hero-product figcaption{font-size:10px;line-height:1.4;color:#647b75;text-align:center;margin:9px 0 0}
+@keyframes od-product-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.od-product-card{animation:none;will-change:auto}}
+@media(max-width:760px){.od-product-scene{border-radius:18px}.od-product-card{box-shadow:0 5px 16px #183d3726}.od-hero-product figcaption{font-size:10px}}
 </style>
 <?=od_meta_pixel_head('inicio')?>
 </head>
@@ -111,14 +168,29 @@
  <p class="tiny">Modelos de referência para adaptar e revisar com o responsável técnico. A plataforma não certifica conformidade sanitária.</p>
 </div>
 <div class="hero-media">
- <figure class="od-hero-preview">
- <?php if (is_file(__DIR__ . '/assets/rdc-hero-poster.webp')): ?>
-  <img src="assets/rdc-hero-poster.webp" width="960" height="540" alt="Prévia da demonstração do Odonto em Dia" fetchpriority="high" decoding="async">
- <?php else: ?>
-  <img src="assets/materiais-plataforma.webp" width="980" height="980" alt="Prévia ilustrativa da biblioteca de documentos e materiais do Odonto em Dia" fetchpriority="high" decoding="async">
- <?php endif; ?>
- <figcaption>Prévia da plataforma e dos materiais digitais.</figcaption>
- </figure>
+<figure class="od-hero-product" aria-label="Ilustração do editor documental, da conferência de preenchimento e das referências normativas da Anvisa">
+ <div class="od-product-scene">
+  <div class="od-product-halo"></div>
+  <div class="od-product-device" aria-hidden="true">
+   <div class="od-product-screen">
+    <div class="od-product-browser"><i></i><i></i><i></i><span><?=si('lock')?> odontonegocios.com/rdc</span></div>
+    <div class="od-product-app">
+     <div class="od-product-side"><div class="od-product-brand"><img src="assets/favicon.svg?v=9" alt="" width="24" height="24"><b>odonto<span>emdia</span></b></div><small>GESTÃO DOCUMENTAL</small><div><?=si('monitor')?> Visão geral</div><div class="od-product-selected"><?=si('book')?> Biblioteca documental</div><div><?=si('file')?> Meus documentos</div><div><?=si('clipboard')?> Pasta documental</div><div><?=si('user')?> Minha clínica</div></div>
+     <div class="od-product-main"><div class="od-product-kicker">BIBLIOTECA / EDITOR</div><h3>POP de esterilização</h3><div class="od-product-meta"><span>Minuta em elaboração</span><span>Versão 1</span></div>
+      <div class="od-product-workspace">
+       <div class="od-product-paper"><div class="od-product-paperhead"><span>ODONTO EM DIA</span><b>POP</b></div><strong>Processamento de produtos para saúde</strong><small>Procedimento operacional padrão</small><div class="od-product-line"></div><div class="od-product-line"></div><div class="od-product-line short"></div><h4>Dados da clínica</h4><div class="od-product-line"></div><div class="od-product-line short"></div><h4>Responsável técnico</h4><div class="od-product-line"></div><div class="od-product-scan"></div></div>
+       <div class="od-product-review"><div class="od-product-review-title"><?=si('search')?> Conferência de preenchimento</div><p>Confira sua minuta antes de enviar ao RT.</p><div class="od-product-alert"><?=si('clipboard')?> <span>Possíveis pendências<br><small>Confira os dados informados</small></span></div><div class="od-product-ref"><?=si('book')?> <span>Referências oficiais<br><b>RDC 1.002/2025</b><small>Normas relacionadas ao modelo</small></span></div><div class="od-product-review-note">Revisão técnica necessária</div></div>
+      </div>
+     </div>
+    </div>
+   </div><div class="od-product-base"></div>
+  </div>
+  <div class="od-product-card od-product-card-one"><?=si('file')?><div><strong>Sem arquivos soltos</strong><small>Word e Canva não são necessários</small></div></div>
+  <div class="od-product-card od-product-card-two"><?=si('search')?><div><strong>Análise automática</strong><small>Referências normativas da Anvisa</small></div></div>
+  <div class="od-product-card od-product-card-three"><?=si('clipboard')?><div><strong>Pasta sanitária personalizada</strong><small>Organize, revise e imprima</small></div></div>
+ </div>
+ <figcaption>Ilustração da plataforma e da conferência documental. A revisão técnica é feita pelo responsável técnico.</figcaption>
+</figure>
 </div>
 </div></section>
 <section class="od-pasta-banner" aria-labelledby="od-pasta-banner-title">
