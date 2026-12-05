@@ -46,12 +46,14 @@ function od_order_sync(array $order):array{
        $db->prepare('UPDATE od_orders SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')->execute([$status,$order['id']]);
        if($status==='canceled' && $order['activated_user_id'])$db->prepare('UPDATE od_entitlements SET status=\'revoked\' WHERE user_id=? AND order_id=?')->execute([$order['activated_user_id'],$order['id']]);
     }
+    $newlyPaid=$status==='paid'&&$order['status']!=='paid';
     $order['status']=$status;
+    if($newlyPaid){try{od_capi_enqueue($db,(string)$order['id'],time());}catch(Throwable $e){error_log('[Odonto CAPI] queue unavailable');}}
     // Somente a consulta autenticada a API de pagamentos libera entrega.
     if($status==='paid' && function_exists('od_access_deliver')){
         od_access_deliver($order);
     }
-    if($status==='paid')od_meta_capi_purchase($order);
+    if($status==='paid')od_meta_capi_purchase($order,$newlyPaid);
     return $order;
 }
 function od_mp_start():never{

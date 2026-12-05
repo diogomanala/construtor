@@ -1,0 +1,25 @@
+name: Odonto CAPI QA
+on:
+  push:
+    branches:
+      - feat/odonto-capi-20261205
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install official packages
+        run: |
+          composer install --working-dir=tracking --no-dev --no-interaction --prefer-dist --no-scripts --no-plugins
+      - name: Validate application
+        run: |
+          find . -name '*.php' -not -path './.git/*' -not -path './tracking/vendor/*' -print0 | xargs -0 -n1 php -l
+          php tests/capi-regression.php
+          php tests/tenant-regression.php
+          php tests/ops-smoke.php
+          php tests/plan-config-regression.php
