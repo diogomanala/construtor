@@ -412,8 +412,16 @@
 
 </style>
 <?=od_meta_pixel_head('inicio')?>
+<!-- Start of Clickmax SDK Code -->
+<script>
+(()=>{let e="diogo-project-32188320",c="/d9kV8_kTPVQCLA3ps5ysL",t=window;if(!t.cxs){function s(e,...c){t._cx?t._cx.callMethod.apply(t._cx,[e,...c]):t.cxs.queue.push([e,...c])}s.queue=[],t.cxs=s;{let t=encodeURIComponent,s=document,n=`https://api.clickmax.io/sdk/script.js?ps=${t(e)}&pg=${t(c)}`,p="script",i=s.createElement(p);i.async=!0,i.src=n;let a=s.getElementsByTagName(p)[0];a.parentNode.insertBefore(i,a)}}cxs("init",e,c)})();
+
+cxs('track', 'page_view');
+</script>
 </head>
 <body class="sales">
+<noscript><img height="1" width="1" style="display: none" src="https://api.clickmax.io/tr/diogo-project-32188320?ty=page_view&pg=%2Fd9kV8_kTPVQCLA3ps5ysL&pl=%7B%22noscript%22%3A1%7D"/></noscript>
+<!-- End of Clickmax SDK Code -->
 <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
 <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
