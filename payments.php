@@ -39,6 +39,10 @@ function od_order_sync(array $order):array{
     $result=od_mp_api('GET','/v1/orders/'.rawurlencode($order['provider_order_id']));if(!$result['ok'])return $order;
     $d=$result['data'];
     if((string)($d['id']??'')!==$order['provider_order_id']||(string)($d['external_reference']??'')!==$order['id']||!((isset($d['currency'])&&(string)$d['currency']==='BRL')||(!isset($d['currency'])&&(string)($d['country_code']??'')==='BRA'))||od_decimal_cents((string)($d['total_amount']??''))!==(int)$order['amount_cents'])return $order;
+    if(!filter_var($order['buyer_email']??'',FILTER_VALIDATE_EMAIL)){
+        $pe='';foreach([$d['payer']['email']??null,$d['transactions']['payments'][0]['payer']['email']??null] as $c){$c=strtolower(trim((string)$c));if(filter_var($c,FILTER_VALIDATE_EMAIL)&&strlen($c)<=180){$pe=$c;break;}}
+        if($pe!==''){od_orders_db()->prepare("UPDATE od_orders SET buyer_email=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND buyer_email=''")->execute([$pe,$order['id']]);$order['buyer_email']=$pe;}
+    }
     $state=(string)($d['status']??'');$paid=od_decimal_cents((string)($d['total_paid_amount']??'0'));
     $status=($state==='processed' && $paid>=(int)$order['amount_cents'])?'paid':(in_array($state,['cancelled','canceled','refunded','charged_back','failed','expired'],true)?'canceled':'pending');
     $db=od_orders_db();
@@ -51,6 +55,7 @@ function od_order_sync(array $order):array{
     if($newlyPaid){try{od_capi_enqueue($db,(string)$order['id'],time());}catch(Throwable $e){error_log('[Odonto CAPI] queue unavailable');}}
     // Somente a consulta autenticada a API de pagamentos libera entrega.
     if($status==='paid' && function_exists('od_access_deliver')){
+        if(!filter_var($order['buyer_email']??'',FILTER_VALIDATE_EMAIL))error_log('[Odonto] Pedido pago sem e-mail do comprador: '.$order['id']);
         od_access_deliver($order);
     }
     if($status==='paid')od_meta_capi_purchase($order,$newlyPaid);
@@ -61,7 +66,8 @@ function od_mp_start():never{
     if(!empty($_SESSION['od_last_checkout']) && time()-(int)$_SESSION['od_last_checkout']<30){flash('Aguarde alguns segundos antes de tentar novamente.');redirect('?page=checkout');}
     $_SESSION['od_last_checkout']=time();
     $email=strtolower(trim((string)($_POST['email']??'')));
-    if(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>180){flash('Informe um e-mail válido para receber o acesso.');redirect('?page=checkout');}
+    // E-mail opcional no botão da conta Mercado Pago: sem ele, usamos o e-mail do pagador devolvido pelo Mercado Pago.
+    if($email!==''&&(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>180)){flash('Informe um e-mail válido para receber o acesso.');redirect('?page=checkout');}
     $addon=isset($_POST['addon'])?1:0;$amount=6700+($addon?3700:0);
     $id=od_order_code();$code=bin2hex(random_bytes(24));$uuid=sprintf('%s-%s-%s-%s-%s',bin2hex(random_bytes(4)),bin2hex(random_bytes(2)),bin2hex(random_bytes(2)),bin2hex(random_bytes(2)),bin2hex(random_bytes(6)));
     $p=od_orders_db();$p->prepare('INSERT INTO od_orders(id,public_code,buyer_email,addon,amount_cents) VALUES(?,?,?,?,?)')->execute([$id,$code,$email,$addon,$amount]);
@@ -72,7 +78,8 @@ function od_mp_start():never{
     $return='https://odontonegocios.com/rdc/?page=pedido&code='.$code;
     $items=[['title'=>'Odonto em Dia - kit documental e plataforma','unit_price'=>'67.00','quantity'=>1]];
     if($addon)$items[]=['title'=>'Autoinspecao 360 - modulo complementar','unit_price'=>'37.00','quantity'=>1];
-    $payload=['type'=>'online','processing_mode'=>'manual','capture_mode'=>'automatic_async','total_amount'=>number_format($amount/100,2,'.',''),'external_reference'=>$id,'description'=>'Odonto em Dia','payer'=>['email'=>$email],'items'=>$items,'config'=>['online'=>['success_url'=>$return,'failure_url'=>$return,'pending_url'=>$return,'auto_return'=>'approved']]];
+    $payload=['type'=>'online','processing_mode'=>'manual','capture_mode'=>'automatic_async','total_amount'=>number_format($amount/100,2,'.',''),'external_reference'=>$id,'description'=>'Odonto em Dia','items'=>$items,'config'=>['online'=>['success_url'=>$return,'failure_url'=>$return,'pending_url'=>$return,'auto_return'=>'approved']]];
+    if($email!=='')$payload['payer']=['email'=>$email];
     $result=od_mp_api('POST','/v1/orders',$payload,$uuid);
     $d=$result['data']??[];$url=(string)($d['checkout_url']??'');$host=strtolower((string)parse_url($url,PHP_URL_HOST));
     if(!$result['ok']||!in_array($host,['www.mercadopago.com.br','www.mercadopago.com'],true)||parse_url($url,PHP_URL_SCHEME)!=='https'||empty($d['id'])){
@@ -103,6 +110,17 @@ function od_mp_checkout_page():never{
     echo '<p class="pay-note" style="margin:15px 0 0">Ao continuar, você concorda com os <a href="?page=termos" target="_blank" rel="noopener">Termos de uso</a> e declara ter lido a <a href="?page=politica-privacidade" target="_blank" rel="noopener">Política de privacidade</a>. Sua compra é única e não há renovação automática.</p></form><aside class="pay-box"><h2>Resumo do pedido</h2><div class="pay-line"><span>Kit documental e plataforma</span><b>R$ 67,00</b></div><div class="pay-line" id="odAddonLine" style="display:none"><span>Autoinspeção 360</span><b>R$ 37,00</b></div><div class="pay-line total"><span>Total</span><span id="odTotal">R$ 67,00</span></div><p class="pay-note">Compra única. Acesso online por 12 meses. Documentos já baixados podem continuar sendo utilizados após o período, sujeitos à validação técnica.</p><p class="pay-note">O kit não emite licenças, selos de conformidade ou certificados de órgãos públicos.</p></aside></div><script>let cb=document.getElementById("odAddon");cb.addEventListener("change",()=>{document.getElementById("odAddonLine").style.display=cb.checked?"flex":"none";document.getElementById("odTotal").textContent=cb.checked?"R$ 104,00":"R$ 67,00"})</script>';
     foot();exit;
 }
+function od_mp_order_email():never{
+    $code=(string)($_POST['code']??'');$proof=(string)($_SESSION['od_checkout_proof']??'');
+    $order=od_order_by_code($code);
+    if(!$order||$proof===''||!hash_equals((string)$order['public_code'],$proof)){http_response_code(403);exit('Pedido indisponível.');}
+    $email=strtolower(trim((string)($_POST['email']??'')));
+    if(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>180){flash('Informe um e-mail válido.');redirect('?page=pedido&code='.$order['public_code']);}
+    // Só preenche quando o pedido ainda não tem e-mail; nunca substitui um e-mail existente.
+    od_orders_db()->prepare("UPDATE od_orders SET buyer_email=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND buyer_email=''")->execute([$email,$order['id']]);
+    $order=od_order_by_code($code);if($order)od_order_sync($order);
+    redirect('?page=pedido&code='.$order['public_code']);
+}
 function od_mp_order_page():never{
     $order=od_order_by_code((string)($_GET['code']??''));if(!$order){http_response_code(404);exit('Pedido não encontrado.');}
     $order=od_order_sync($order);
@@ -123,6 +141,10 @@ function od_mp_order_page():never{
     }
     if($order['status']==='paid' && $proof!=='' && hash_equals((string)$order['public_code'],$proof))$GLOBALS['od_meta_verified_order']=$order;
     h('Acompanhar meu pedido');
+    $owner=$proof!=='' && hash_equals((string)$order['public_code'],$proof);
+    if($owner&&!filter_var($order['buyer_email'],FILTER_VALIDATE_EMAIL)&&$order['status']!=='canceled'){
+        echo '<div class="card" style="max-width:670px;margin:25px auto;padding:26px"><h2>Para onde enviamos seu acesso?</h2><p>Informe o e-mail em que você quer receber o acesso à plataforma.</p><form method="post">'.token().'<input type="hidden" name="act" value="order_email"><input type="hidden" name="code" value="'.esc($order['public_code']).'"><label>E-mail<input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="180"></label><button class="btn">Enviar meu acesso</button></form></div>';foot();exit;
+    }
     echo '<div class="card" style="max-width:670px;margin:25px auto;padding:26px"><p>Pedido <b>'.esc($order['id']).'</b> • '.esc($order['buyer_email']).'</p>';
     if($order['status']==='paid'){
         if($order['activated_user_id'])echo '<h2>Pagamento confirmado</h2><p>Seu acesso já foi ativado. Entre com seu e-mail e senha.</p><a class="btn" href="?page=entrar">Entrar na plataforma</a>';
