@@ -65,6 +65,8 @@ function od_mp_start():never{
     $addon=isset($_POST['addon'])?1:0;$amount=6700+($addon?3700:0);
     $id=od_order_code();$code=bin2hex(random_bytes(24));$uuid=sprintf('%s-%s-%s-%s-%s',bin2hex(random_bytes(4)),bin2hex(random_bytes(2)),bin2hex(random_bytes(2)),bin2hex(random_bytes(2)),bin2hex(random_bytes(6)));
     $p=od_orders_db();$p->prepare('INSERT INTO od_orders(id,public_code,buyer_email,addon,amount_cents) VALUES(?,?,?,?,?)')->execute([$id,$code,$email,$addon,$amount]);
+    try{$bn=trim(preg_replace('/\s+/u',' ',(string)($_POST['buyer_name']??''))??'');$bp=preg_replace('/\D/','',(string)($_POST['buyer_phone']??''));if(strlen($bp)>=12&&str_starts_with($bp,'55'))$bp=substr($bp,2);
+        if($bn!==''&&strlen($bn)<=180&&preg_match('/^[1-9][0-9][2-9][0-9]{7,8}$/',$bp)){$p->exec('CREATE TABLE IF NOT EXISTS od_order_contacts (order_id TEXT PRIMARY KEY, buyer_name TEXT NOT NULL, buyer_phone TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)');$p->prepare('INSERT OR IGNORE INTO od_order_contacts(order_id,buyer_name,buyer_phone) VALUES(?,?,?)')->execute([$id,$bn,$bp]);}}catch(Throwable $e){}
     od_meta_capture_checkout($id);
     if(function_exists('od_attr_attach_order'))od_attr_attach_order($id);
     $return='https://odontonegocios.com/rdc/?page=pedido&code='.$code;

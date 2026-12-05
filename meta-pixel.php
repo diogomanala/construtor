@@ -9,6 +9,8 @@ function od_meta_purchase_id(string $id): string {
 
 /** Pixel on public commercial pages for every visitor, with matching IDs for CAPI dedup. */
 function od_meta_pixel_head(string $page):string {
+    // After payment the buyer is logged in and redirected to the member area: the pending Purchase must still fire there.
+    if(!in_array($page,['inicio','checkout','pedido'],true)&&is_array($_SESSION['od_meta_pending_purchase']??null))$page='pedido';
     if(!in_array($page,['inicio','checkout','pedido'],true)||($_SERVER['REQUEST_METHOD']??'GET')!=='GET')return '';
     try{
         $config=od_funnel_page($page);$config['pixel']=OD_META_PIXEL_ID;
