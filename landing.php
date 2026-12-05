@@ -410,7 +410,7 @@
 .od-testimonial-natural .od-testimonial-print-crop{border-radius:13px}
 @media(max-width:600px){.od-testimonial-section .od-testimonial-natural{padding:10px;border-radius:18px}.od-testimonial-natural .od-testimonial-stars{margin-bottom:10px}.od-testimonial-natural .od-testimonial-stars svg{width:18px;height:18px}.od-testimonial-natural .od-testimonial-print-crop{border-radius:10px}}
 
-.od-hero-image{margin:0;width:100%}.od-hero-image img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 16px 34px -24px #214a3b66}
+.sales a.btn-large[href="?page=checkout"]{min-height:62px;padding:19px 28px;font-size:16px;font-weight:800;letter-spacing:.02em;box-shadow:0 12px 26px -12px #12776ecc}.hero.od-hero-static .hero-buttons>.od-hero-primary{min-height:62px;font-size:16px;padding:18px 16px}.od-hero-image{margin:0;width:100%}.od-hero-image img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 16px 34px -24px #214a3b66}
 </style>
 <?=od_meta_pixel_head('inicio')?>
 <!-- Start of Clickmax SDK Code -->
