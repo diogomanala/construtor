@@ -1,11 +1,7 @@
 <?php
 declare(strict_types=1);
-/** Optional measurement, separate from payment and clinical data. */
-function od_funnel_choice():string{
-    $v=$_COOKIE['od_meta_choice']??'';
-    return is_string($v)&&preg_match('/^(?:no|yes\.[a-f0-9]{32})$/D',$v)?$v:'';
-}
-function od_funnel_opted_in():bool{return str_starts_with(od_funnel_choice(),'yes.');}
+/** Meta measurement for every visitor (no consent banner), separate from payment and clinical data. */
+const OD_FUNNEL_REF='all';
 function od_funnel_phone_hash(string $phone):string{
     $p=preg_replace('/\D/','',$phone);
     if(strlen($p)===10||strlen($p)===11)$p='55'.$p;
@@ -19,14 +15,6 @@ function od_funnel_schema(PDO $db):void{
 function od_funnel_authorized_phone(PDO $db,string $id):string{
     $q=$db->prepare("SELECT buyer_phone FROM od_order_contacts c JOIN od_meta_order_authorizations a ON a.order_id=c.order_id JOIN od_meta_checkout_tracking m ON m.order_id=c.order_id WHERE c.order_id=? AND m.consent=1");
     $q->execute([$id]);return (string)($q->fetchColumn()?:'');
-}
-function od_funnel_revoke(PDO $db,string $choice):void{
-    if(!str_starts_with($choice,'yes.'))return;
-    od_funnel_schema($db);$ref=hash('sha256',$choice);
-    $db->prepare("UPDATE od_meta_funnel_queue SET state='revoked',payload='' WHERE choice_ref=? AND state='pending'")->execute([$ref]);
-    $exists=$db->query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='od_meta_checkout_tracking'")->fetchColumn();
-    if($exists)$db->prepare("UPDATE od_meta_checkout_tracking SET consent=0,fbp='',fbc='',user_agent='',ip='' WHERE sent_at IS NULL AND order_id IN (SELECT order_id FROM od_meta_order_authorizations WHERE choice_ref=?)")->execute([$ref]);
-    $db->prepare("DELETE FROM od_meta_order_authorizations WHERE choice_ref=?")->execute([$ref]);
 }
 function od_funnel_page(string $page):array{
     $now=time();$tickets=$_SESSION['od_meta_tickets']??[];
@@ -47,10 +35,10 @@ function od_funnel_user():array{
     if($fbp!=='')$u['fbp']=$fbp;if($fbc!=='')$u['fbc']=$fbc;
     return $u;
 }
-function od_funnel_events(PDO $db,array $ticket,string $choice,array $user,int $now):int{
-    if(!preg_match('/^yes\.[a-f0-9]{32}$/D',$choice)||empty($user)||$now-(int)$ticket['at']>1800)return 0;
+function od_funnel_events(PDO $db,array $ticket,array $user,int $now):int{
+    if(empty($user)||$now-(int)$ticket['at']>1800)return 0;
     $page=$ticket['page'];if(!in_array($page,['inicio','checkout','pedido'],true))return 0;
-    od_funnel_schema($db);$ref=hash('sha256',$choice);
+    od_funnel_schema($db);$ref=OD_FUNNEL_REF;
     $q=$db->prepare("INSERT OR IGNORE INTO od_meta_funnel_queue(event_id,event_name,event_time,choice_ref,payload,next_at) VALUES(?,?,?,?,?,?)");$n=0;
     foreach($ticket['events'] as $name=>$id){
         if(!in_array($name,['PageView','ViewContent','InitiateCheckout'],true)||!preg_match('/^od_(?:page|view|checkout)_[a-f0-9]{32}$/D',$id))continue;
@@ -67,19 +55,9 @@ function od_funnel_endpoint():never{
     $ticket=is_string($key)?($_SESSION['od_meta_tickets'][$key]??null):null;
     if(!is_array($ticket)||time()-(int)$ticket['at']>1800){http_response_code(403);echo '{"ok":false}';exit;}
     try{
-        if($action==='accept'||$action==='decline'){
-            $old=od_funnel_choice();$choice=$action==='accept'?(od_funnel_opted_in()?$old:'yes.'.bin2hex(random_bytes(16))):'no';
-            if($action==='accept'&&!empty($ticket['click'])){
-                $click=$ticket['click'];$fbc='fb.1.'.(string)((int)$ticket['at']*1000).'.'.$click;
-                $_SESSION['od_capi_click']=['click'=>$click,'fbc'=>$fbc,'seen'=>(int)$ticket['at']];
-            }
-            if($action==='decline'){od_funnel_revoke(od_orders_db(),$old);unset($_SESSION['od_capi_click'],$_SESSION['od_order_attribution']);}
-            setcookie('od_meta_choice',$choice,['expires'=>time()+180*86400,'path'=>'/rdc','secure'=>true,'httponly'=>true,'samesite'=>'Lax']);
-            echo '{"ok":true}';exit;
-        }
-        if($action!=='events'||!od_funnel_opted_in()){http_response_code(403);echo '{"ok":false}';exit;}
+        if($action!=='events'){http_response_code(403);echo '{"ok":false}';exit;}
         if(empty($ticket['used'])){
-            od_funnel_events(od_orders_db(),$ticket,od_funnel_choice(),od_funnel_user(),time());
+            od_funnel_events(od_orders_db(),$ticket,od_funnel_user(),time());
             $_SESSION['od_meta_tickets'][$key]['used']=true;
         }
         echo '{"ok":true}';exit;

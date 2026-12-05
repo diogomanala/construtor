@@ -1,18 +1,13 @@
 (()=>{'use strict';const c=window.odMetaConfig;if(!c||!c.ticket)return;
-let fired=false,choice=c.choice,busy=false,serverQueued=false;
+let fired=false,serverQueued=false;
 const request=async action=>{const body=new URLSearchParams({ticket:c.ticket,action});const r=await fetch('/rdc/?page=meta-measurement',{method:'POST',body,credentials:'same-origin',keepalive:true});if(!r.ok)throw Error('measurement');return r.json()};
-const queue=async()=>{if(choice!=='yes'||serverQueued)return;try{const r=await request('events');serverQueued=r.ok===true}catch(e){setTimeout(()=>{if(choice==='yes'&&!serverQueued)request('events').then(r=>serverQueued=r.ok===true).catch(()=>{})},1500)}};
-function track(){if(fired||choice!=='yes')return;fired=true;
+const queue=async()=>{if(serverQueued)return;try{const r=await request('events');serverQueued=r.ok===true}catch(e){setTimeout(()=>{if(!serverQueued)request('events').then(r=>serverQueued=r.ok===true).catch(()=>{})},1500)}};
+function track(){if(fired)return;fired=true;
 if(!window.fbq){const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!window._fbq)window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s)}
-fbq('consent','grant');fbq('init',c.pixel);
+fbq('init',c.pixel);
 for(const [name,id] of Object.entries(c.events)){const data=name==='PageView'?{}:{value:67,currency:'BRL',content_type:'product',content_ids:['kit-rdc']};fbq('track',name,data,{eventID:id})}
 if(c.purchase)fbq('track','Purchase',{value:c.purchase.value,currency:'BRL',content_type:'product',content_ids:['kit-rdc']},{eventID:c.purchase.id});
 setTimeout(queue,700);window.addEventListener('pagehide',queue,{once:true});
 }
-const root=document.createElement('div');root.id='od-measurement-choice';root.setAttribute('role','region');root.setAttribute('aria-label','Preferências de mensuração');
-const style=document.createElement('style');style.textContent='#od-measurement-choice{position:fixed;z-index:9999;bottom:12px;left:12px;max-width:min(390px,calc(100vw - 24px));font:13px/1.4 system-ui;color:#173d30}#od-measurement-choice .odmc-panel{background:#fff;border:1px solid #bfd1c7;border-radius:14px;padding:14px;box-shadow:0 8px 28px #153b3022}#od-measurement-choice p{margin:0 0 8px}#od-measurement-choice button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:7px 10px;margin:2px;border:1px solid #17493b;background:white;color:#17493b}#od-measurement-choice .odmc-accept{background:#17493b;color:white}#od-measurement-choice .odmc-manage{font-size:11px;padding:4px 7px;opacity:.9}#od-measurement-choice a{color:#17493b;text-decoration:underline}';document.head.appendChild(style);document.body.appendChild(root);
-function render(open=false){root.replaceChildren();if(choice&&!open){const b=document.createElement('button');b.className='odmc-manage';b.textContent='Preferências de privacidade';b.onclick=()=>render(true);root.appendChild(b);return}
-const panel=document.createElement('div');panel.className='odmc-panel';panel.innerHTML='<p><strong>Mensuração de anúncios</strong></p><p>Você permite que a Meta receba eventos de visita e compra para medir anúncios? É opcional e não altera seu acesso. <a href="/rdc/?page=privacidade" target="_blank" rel="noopener">Privacidade</a></p>';
-for(const [action,label] of [['accept','Permitir'],['decline','Recusar']]){const b=document.createElement('button');b.type='button';b.textContent=label;if(action==='accept')b.className='odmc-accept';b.onclick=async()=>{if(busy)return;busy=true;try{await request(action);choice=action==='accept'?'yes':'no';if(choice==='yes')track();else if(window.fbq)fbq('consent','revoke');render()}catch(e){const p=document.createElement('p');p.textContent='Não foi possível salvar. Tente novamente.';panel.appendChild(p)}finally{busy=false}};panel.appendChild(b)}root.appendChild(panel)}
-render();track();
+track();
 })();

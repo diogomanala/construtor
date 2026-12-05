@@ -7,12 +7,11 @@ function od_meta_purchase_id(string $id): string {
     return 'od_purchase_'.substr(hash('sha256', $id), 0, 32);
 }
 
-/** Pixel only on public commercial pages, with matching IDs and visitor choice. */
+/** Pixel on public commercial pages for every visitor, with matching IDs for CAPI dedup. */
 function od_meta_pixel_head(string $page):string {
     if(!in_array($page,['inicio','checkout','pedido'],true)||($_SERVER['REQUEST_METHOD']??'GET')!=='GET')return '';
     try{
         $config=od_funnel_page($page);$config['pixel']=OD_META_PIXEL_ID;
-        $config['choice']=od_funnel_opted_in()?'yes':(od_funnel_choice()==='no'?'no':'');
         $config['purchase']=null;
         $purchase=$GLOBALS['od_meta_verified_order']??$_SESSION['od_meta_pending_purchase']??null;
         if($page==='pedido'&&is_array($purchase)&&!empty($purchase['id'])&&!empty($purchase['amount_cents'])){
@@ -20,7 +19,7 @@ function od_meta_pixel_head(string $page):string {
             unset($_SESSION['od_meta_pending_purchase']);
         }
         $json=json_encode($config,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
-        return '<script>window.odMetaConfig='.$json.';</script><script src="/rdc/assets/meta-funnel.js?v=1" defer></script>';
+        return '<script>window.odMetaConfig='.$json.';</script><script src="/rdc/assets/meta-funnel.js?v=2" defer></script>';
     }catch(Throwable $e){error_log('[Odonto Meta] render unavailable');return '';}
 }
 
@@ -38,7 +37,7 @@ function od_meta_capture_checkout(string $orderId): void {
             sending_at TEXT,
             sent_at TEXT
         )');
-        $allowed=od_funnel_opted_in();
+        $allowed=true;
         $fbp = $allowed?substr((string)($_COOKIE['_fbp'] ?? ''),0,600):'';
         $fbc = $allowed?substr((string)($_COOKIE['_fbc'] ?? ''),0,600):'';
         if (!preg_match('/^fb\.[0-9]+\.[0-9]+\.[A-Za-z0-9._-]+$/', $fbp)) $fbp = '';
@@ -50,9 +49,9 @@ function od_meta_capture_checkout(string $orderId): void {
         $stmt = $db->prepare('INSERT OR IGNORE INTO od_meta_checkout_tracking
             (order_id,consent,fbp,fbc,user_agent,ip) VALUES (?,?,?,?,?,?)');
         $stmt->execute([$orderId,$allowed?1:0,$fbp,$fbc,$ua,$ip]);
-        if($allowed){od_funnel_schema($db);$db->prepare('INSERT OR IGNORE INTO od_meta_order_authorizations VALUES(?,?,?)')->execute([$orderId,hash('sha256',od_funnel_choice()),time()]);}
+        if($allowed){od_funnel_schema($db);$db->prepare('INSERT OR IGNORE INTO od_meta_order_authorizations VALUES(?,?,?)')->execute([$orderId,OD_FUNNEL_REF,time()]);}
     } catch (Throwable $e) {
-        error_log('[Odonto Meta] Falha ao guardar consentimento do pedido');
+        error_log('[Odonto Meta] Falha ao guardar dados de atribuicao do pedido');
     }
 }
 
