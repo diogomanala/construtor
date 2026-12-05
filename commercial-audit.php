@@ -46,6 +46,16 @@ function od_commercial_audit_page(): never {
     }
     echo '</tbody></table></div>';
   }catch(Throwable $e){echo '<p>Diagnóstico auxiliar temporariamente indisponível.</p>';error_log('[Odonto] Diagnóstico de atribuição indisponível');}
+  echo '</section><section class="od-launch-bottom" style="margin:20px 0"><h2>Saúde do rastreamento CAPI</h2><p>Diagnóstico restrito. Aceitação pela API não significa atribuição. Não são exibidos tokens ou dados pessoais.</p>';
+  try{
+    $health=od_capi_health(od_orders_db());
+    echo '<p>Token: '.($health['token']?'Presente (validade não confirmada)':'Ausente').' · SDK oficial: '.($health['sdk']?'Disponível':'Fallback HTTP').' · cURL: '.($health['curl']?'Disponível':'Ausente').'</p>';
+    $worker=$health['worker'];echo '<p>Última execução do worker (UTC): '.($worker?esc(gmdate('Y-m-d H:i:s',(int)$worker['checked_at'])):'Ainda não registrada').'</p>';
+    foreach($health['states'] as $s)echo '<p>'.esc($s['state']).': '.(int)$s['qty'].'</p>';
+    echo '<div style="overflow:auto"><table style="width:100%;font-size:12px"><thead><tr><th>Estado</th><th>Tentativas</th><th>Motivo</th><th>HTTP / código / subcódigo</th><th>Transporte</th></tr></thead><tbody>';
+    foreach($health['errors'] as $r)echo '<tr><td>'.esc($r['state']).'</td><td>'.(int)$r['attempts'].'</td><td>'.esc($r['last_reason']).'</td><td>'.(int)$r['last_http'].' / '.(int)$r['last_code'].' / '.(int)$r['last_subcode'].'</td><td>'.esc($r['transport']).'</td></tr>';
+    echo '</tbody></table></div>';
+  }catch(Throwable $e){echo '<p>Diagnóstico indisponível.</p>';}
   echo '</section>';
   foot();exit;
 }

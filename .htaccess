@@ -4,3 +4,4 @@ DirectoryIndex index.php
 Require all denied
 </FilesMatch>
 RedirectMatch 404 /rdc/\.git(/|$)
+RedirectMatch 404 /rdc/tracking(/|$)

@@ -25,6 +25,7 @@ function flash(string $s):void{$_SESSION['flash']=$s;}
 require_once __DIR__.'/meta-pixel.php';
 require_once __DIR__.'/order-attribution.php';
 od_attr_capture_landing();
+od_capi_capture_landing();
 function h(string $page,bool $showHeading=true):void {
  $active=(string)($_GET['page']??'painel');
  $authenticated=user()!==null;
