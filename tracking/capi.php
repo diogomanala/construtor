@@ -65,13 +65,17 @@ function od_capi_event(array $r):array{
     if(!empty($r['user_agent']))$user['client_user_agent']=(string)$r['user_agent'];
     if(filter_var($r['ip']??'',FILTER_VALIDATE_IP))$user['client_ip_address']=$r['ip'];
     foreach(['fbp','fbc'] as $key)if($v=od_capi_cookie($r[$key]??null))$user[$key]=$v;
+    if(!empty($r['buyer_phone'])&&($phone=od_funnel_phone_hash((string)$r['buyer_phone'])))$user['ph']=[$phone];
     return ['event_name'=>'Purchase','event_time'=>(int)$r['event_time'],'event_id'=>od_meta_purchase_id((string)$r['order_id']),
         'action_source'=>'website','event_source_url'=>'https://odontonegocios.com/rdc/?page=pedido',
         'user_data'=>$user,'custom_data'=>['currency'=>'BRL','value'=>(int)$r['amount_cents']/100,'content_type'=>'product','content_ids'=>['kit-rdc']]];
 }
 function od_capi_send(array $r,string $token):array{
     if($token==='')return ['ok'=>false,'reason'=>'token_missing'];
-    $event=od_capi_event($r);
+    return od_capi_send_event(od_capi_event($r),$token);
+}
+function od_capi_send_event(array $event,string $token):array{
+    if($token==='')return ['ok'=>false,'reason'=>'token_missing'];
     // Prefer SDK with bounded cURL timeout. Fallback only if SDK unavailable before sending.
     if(od_capi_sdk()){
         try{
@@ -81,11 +85,16 @@ function od_capi_send(array $r,string $token):array{
             $adapter=$api->getHttpClient()->getAdapter();
             $opts=$adapter->getOpts();$opts[CURLOPT_CONNECTTIMEOUT]=2;$opts[CURLOPT_TIMEOUT]=5;$opts[CURLOPT_SSL_VERIFYPEER]=true;
             $adapter->setOpts($opts);
-            $u=(new \FacebookAds\Object\ServerSide\UserData())->setEmail((string)$r['buyer_email']);
+            $u=new \FacebookAds\Object\ServerSide\UserData();
+            if(!empty($event['user_data']['em']))$u->setEmails($event['user_data']['em']);
+            if(!empty($event['user_data']['ph']))$u->setPhones($event['user_data']['ph']);
             foreach(['client_user_agent'=>'setClientUserAgent','client_ip_address'=>'setClientIpAddress','fbp'=>'setFbp','fbc'=>'setFbc'] as $key=>$method)
                 if(isset($event['user_data'][$key]))$u->$method($event['user_data'][$key]);
-            $c=(new \FacebookAds\Object\ServerSide\CustomData())->setCurrency('BRL')->setValue($event['custom_data']['value'])->setContentType('product')->setContentIds(['kit-rdc']);
-            $e=(new \FacebookAds\Object\ServerSide\Event())->setEventName('Purchase')->setEventTime($event['event_time'])->setEventId($event['event_id'])->setEventSourceUrl($event['event_source_url'])->setActionSource('website')->setUserData($u)->setCustomData($c);
+            $e=(new \FacebookAds\Object\ServerSide\Event())->setEventName($event['event_name'])->setEventTime($event['event_time'])->setEventId($event['event_id'])->setEventSourceUrl($event['event_source_url'])->setActionSource('website')->setUserData($u);
+            if(isset($event['custom_data'])){
+                $c=(new \FacebookAds\Object\ServerSide\CustomData())->setCurrency('BRL')->setValue($event['custom_data']['value'])->setContentType('product')->setContentIds(['kit-rdc']);
+                $e->setCustomData($c);
+            }
             $response=(new \FacebookAds\Object\ServerSide\EventRequest(OD_META_PIXEL_ID))->setEvents([$e])->execute();
             $ok=(int)$response->getEventsReceived()>0;
             return ['ok'=>$ok,'http'=>200,'reason'=>$ok?'accepted':'no_events','transport'=>'sdk'];
@@ -117,6 +126,7 @@ function od_capi_attempt(PDO $db,string $id,int $now,callable $send):bool{
     $q=$db->prepare("SELECT q.*,o.buyer_email,o.amount_cents,m.user_agent,m.ip,m.fbp,m.fbc FROM od_meta_delivery_queue q JOIN od_orders o ON o.id=q.order_id JOIN od_meta_checkout_tracking m ON m.order_id=q.order_id WHERE q.order_id=? AND q.lease_token=? AND o.status='paid' AND m.consent=1 AND m.sent_at IS NULL");
     $q->execute([$id,$lease]);$row=$q->fetch(PDO::FETCH_ASSOC);
     if(!$row){$db->prepare("UPDATE od_meta_delivery_queue SET state='skipped',lease_until=0,lease_token='',last_reason='no_longer_eligible' WHERE order_id=? AND lease_token=?")->execute([$id,$lease]);return false;}
+    try{$row['buyer_phone']=od_funnel_authorized_phone($db,$id);}catch(Throwable $e){}
     try{$result=$send($row);}catch(Throwable $e){$result=['ok'=>false,'reason'=>'transport_exception'];}
     $ok=($result['ok']??false)===true;
     $reason=(string)($result['reason']??'unknown');if(!preg_match('/^[a-z_]{1,40}$/D',$reason))$reason='unknown';
@@ -134,7 +144,7 @@ function od_capi_attempt(PDO $db,string $id,int $now,callable $send):bool{
 function od_capi_tick(PDO $db,int $now,callable $send,int $limit=5):array{
     od_capi_schema($db);
     $db->prepare("UPDATE od_meta_delivery_queue SET state='expired',last_reason='retry_window_elapsed' WHERE state='pending' AND event_time<? AND lease_until<=?")->execute([$now-86400,$now]);
-    $db->exec("UPDATE od_meta_delivery_queue SET state='skipped',last_reason='no_longer_eligible' WHERE state='pending' AND NOT EXISTS(SELECT 1 FROM od_orders o WHERE o.id=order_id AND o.status='paid')");
+    $db->exec("UPDATE od_meta_delivery_queue SET state='skipped',last_reason='no_longer_eligible' WHERE state='pending' AND lease_until<=strftime('%s','now') AND (NOT EXISTS(SELECT 1 FROM od_orders o WHERE o.id=od_meta_delivery_queue.order_id AND o.status='paid') OR NOT EXISTS(SELECT 1 FROM od_meta_checkout_tracking m WHERE m.order_id=od_meta_delivery_queue.order_id AND m.consent=1 AND m.sent_at IS NULL))");
     $q=$db->prepare("SELECT order_id FROM od_meta_delivery_queue WHERE state='pending' AND next_at<=? AND lease_until<=? ORDER BY next_at LIMIT ".max(1,min(10,$limit)));
     $q->execute([$now,$now]);$ids=$q->fetchAll(PDO::FETCH_COLUMN);
     $sent=0;foreach($ids as $id)if(od_capi_attempt($db,(string)$id,$now,$send))$sent++;

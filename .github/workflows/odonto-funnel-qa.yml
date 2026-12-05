@@ -1,0 +1,23 @@
+name: Odonto full funnel QA
+on:
+  push:
+    branches:
+      - feat/odonto-full-funnel-20261205
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: composer install --working-dir=tracking --no-dev --no-interaction --no-scripts --no-plugins --prefer-dist
+      - run: |
+          find . -name '*.php' -not -path './tracking/vendor/*' -print0 | xargs -0 -n1 php -l
+          node --check assets/meta-funnel.js
+          php tests/funnel-capi-regression.php
+          php tests/tenant-regression.php
+          php tests/ops-smoke.php
+          php tests/plan-config-regression.php

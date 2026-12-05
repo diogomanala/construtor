@@ -50,6 +50,8 @@ function od_commercial_audit_page(): never {
   try{
     $health=od_capi_health(od_orders_db());
     echo '<p>Token: '.($health['token']?'Presente (validade não confirmada)':'Ausente').' · SDK oficial: '.($health['sdk']?'Disponível':'Fallback HTTP').' · cURL: '.($health['curl']?'Disponível':'Ausente').'</p>';
+    echo '<p>Funil CAPI (fila local, não equivale à cobertura oficial):</p>';
+    foreach(od_funnel_health(od_orders_db()) as $row)echo '<p>'.esc($row['event_name']).' · '.esc($row['state']).': '.(int)$row['qty'].' · HTTP '.(int)$row['last_http'].' / '.(int)$row['last_code'].'</p>';
     $worker=$health['worker'];echo '<p>Última execução do worker (UTC): '.($worker?esc(gmdate('Y-m-d H:i:s',(int)$worker['checked_at'])):'Ainda não registrada').'</p>';
     foreach($health['states'] as $s)echo '<p>'.esc($s['state']).': '.(int)$s['qty'].'</p>';
     echo '<div style="overflow:auto"><table style="width:100%;font-size:12px"><thead><tr><th>Estado</th><th>Tentativas</th><th>Motivo</th><th>HTTP / código / subcódigo</th><th>Transporte</th></tr></thead><tbody>';
