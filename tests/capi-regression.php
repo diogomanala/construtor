@@ -32,7 +32,7 @@ $e=od_meta_pixel_head('inicio');ok(str_contains($e,'ViewContent')&&str_contains(
 if(od_capi_sdk()){
     $u=(new \FacebookAds\Object\ServerSide\UserData())->setEmail('test@example.test')->setFbc('fb.1.1234.actualclick');
     $normalized=$u->normalize();ok(str_contains(json_encode($normalized),hash('sha256','test@example.test')),'real SDK normalizes email');
-    $b=new \FacebookAds\ParamBuilder(['odontonegocios.com']);$b->processRequest('odontonegocios.com',['fbclid'=>'actualclick'],[],null,null,'127.0.0.1');ok(str_ends_with((string)$b->getFbc(),'.actualclick'),'real Parameter Builder captures click');
+    $b=new \FacebookAds\ParamBuilder(['odontonegocios.com']);$b->processRequest('odontonegocios.com',['fbclid'=>'actualclick'],[],null,null,'127.0.0.1');ok((explode('.',(string)$b->getFbc())[3]??'')==='actualclick','real Parameter Builder captures click');
     \FacebookAds\Api::init(null,null,'not-a-real-token',false);
     $adapter=\FacebookAds\Api::instance()->getHttpClient()->getAdapter();$opts=$adapter->getOpts();$opts[CURLOPT_TIMEOUT]=5;$adapter->setOpts($opts);
     ok(true,'SDK timeout adapter available (no network)');

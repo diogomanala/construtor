@@ -26,12 +26,12 @@ function od_capi_capture_landing():void{
         $old=$_SESSION['od_capi_click']??[];
         if(is_array($old)&&($old['click']??'')===$click&&time()-(int)($old['seen']??0)<604800)return;
         $fbc='';$existing=od_capi_cookie($_COOKIE['_fbc']??null);
-        if($existing!==''&&str_ends_with($existing,'.'.$click))$fbc=$existing;
+        if($existing!==''&&(explode('.',$existing)[3]??'')===$click)$fbc=$existing;
         if(!$fbc&&od_capi_sdk()){
             $builder=new \FacebookAds\ParamBuilder(['odontonegocios.com']);
             $builder->processRequest('odontonegocios.com',['fbclid'=>$click],['_fbc'=>$existing],null,null,$_SERVER['REMOTE_ADDR']??null);
             $candidate=od_capi_cookie($builder->getFbc());
-            if($candidate!==''&&str_ends_with($candidate,'.'.$click))$fbc=$candidate;
+            if($candidate!==''&&(explode('.',$candidate)[3]??'')===$click)$fbc=$candidate;
         }
         if(!$fbc)$fbc='fb.1.'.(string)(int)floor(microtime(true)*1000).'.'.$click;
         $_SESSION['od_capi_click']=['click'=>$click,'fbc'=>$fbc,'seen'=>time()];
