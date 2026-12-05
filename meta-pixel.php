@@ -64,6 +64,6 @@ function od_meta_capi_purchase(array $order,bool $newlyPaid=false):void{
     try{
         $db=od_orders_db();od_capi_schema($db);
         if($newlyPaid)od_capi_enqueue($db,(string)$order['id'],time());
-        od_capi_attempt($db,(string)$order['id'],time(),static fn(array $row)=>od_capi_send($row,od_capi_token()));
+        // The worker sends independently of checkout latency and payment delivery.
     }catch(Throwable $e){error_log('[Odonto CAPI] isolated delivery failure');}
 }

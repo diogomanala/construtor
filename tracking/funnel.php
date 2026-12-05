@@ -23,7 +23,7 @@ function od_funnel_authorized_phone(PDO $db,string $id):string{
 function od_funnel_revoke(PDO $db,string $choice):void{
     if(!str_starts_with($choice,'yes.'))return;
     od_funnel_schema($db);$ref=hash('sha256',$choice);
-    $db->prepare("UPDATE od_meta_funnel_queue SET state='revoked',payload='' WHERE choice_ref=? AND state='pending' AND lease_until<=?")->execute([$ref,time()]);
+    $db->prepare("UPDATE od_meta_funnel_queue SET state='revoked',payload='' WHERE choice_ref=? AND state='pending'")->execute([$ref]);
     $exists=$db->query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='od_meta_checkout_tracking'")->fetchColumn();
     if($exists)$db->prepare("UPDATE od_meta_checkout_tracking SET consent=0,fbp='',fbc='',user_agent='',ip='' WHERE sent_at IS NULL AND order_id IN (SELECT order_id FROM od_meta_order_authorizations WHERE choice_ref=?)")->execute([$ref]);
     $db->prepare("DELETE FROM od_meta_order_authorizations WHERE choice_ref=?")->execute([$ref]);
@@ -99,7 +99,7 @@ function od_funnel_tick(PDO $db,int $now,callable $send,int $limit=30):array{
         $checked++;
         try{$ev=json_decode($r['payload'],true,512,JSON_THROW_ON_ERROR);$result=$send($ev);}catch(Throwable $e){$result=['ok'=>false,'reason'=>'transport_exception'];}
         $ok=($result['ok']??false)===true;$reason=(string)($result['reason']??'unknown');if(!preg_match('/^[a-z_]{1,40}$/D',$reason))$reason='unknown';
-        $q=$db->prepare("UPDATE od_meta_funnel_queue SET state=?,payload=CASE WHEN ?=1 THEN '' ELSE payload END,next_at=?,lease_until=0,lease_token='',last_http=?,last_code=?,last_reason=?,sent_at=? WHERE event_id=? AND lease_token=?");
+        $q=$db->prepare("UPDATE od_meta_funnel_queue SET state=?,payload=CASE WHEN CAST(? AS INTEGER)=1 THEN '' ELSE payload END,next_at=?,lease_until=0,lease_token='',last_http=?,last_code=?,last_reason=?,sent_at=? WHERE event_id=? AND lease_token=? AND state='pending'");
         $q->execute([$ok?'sent':'pending',$ok?1:0,$ts+min(3600,60*(2**min(6,(int)$r['attempts']))),(int)($result['http']??0),(int)($result['code']??0),$reason,$ok?$ts:null,$id,$lease]);
         if($ok)$sent++;
     }
