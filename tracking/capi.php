@@ -61,7 +61,7 @@ function od_capi_enqueue(PDO $db,string $id,int $now):void{
     $q->execute([$now,$now,$id]);
 }
 function od_capi_event(array $r):array{
-    $user=[];$em=strtolower(trim((string)$r['buyer_email']));if(filter_var($em,FILTER_VALIDATE_EMAIL))$user['em']=[hash('sha256',$em)];
+    $user=['em'=>[hash('sha256',strtolower(trim((string)$r['buyer_email'])))]];
     if(!empty($r['user_agent']))$user['client_user_agent']=(string)$r['user_agent'];
     if(filter_var($r['ip']??'',FILTER_VALIDATE_IP))$user['client_ip_address']=$r['ip'];
     foreach(['fbp','fbc'] as $key)if($v=od_capi_cookie($r[$key]??null))$user[$key]=$v;

@@ -90,7 +90,6 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  if($act==='transparent_submit')od_transparent_submit();
  if($act==='checkout_start')od_mp_start();
   if($act==='order_activate')od_mp_activate();
-  if($act==='order_email')od_mp_order_email();
   if($act==='access_activate')od_access_activate();
   if($act==='access_login')od_access_login();
   if($act==='access_resend')od_access_resend();
