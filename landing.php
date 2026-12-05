@@ -423,6 +423,7 @@ cxs('track', 'page_view');
 <body class="sales">
 <noscript><img height="1" width="1" style="display: none" src="https://api.clickmax.io/tr/diogo-project-32188320?ty=page_view&pg=%2Fd9kV8_kTPVQCLA3ps5ysL&pl=%7B%22noscript%22%3A1%7D"/></noscript>
 <!-- End of Clickmax SDK Code -->
+<div class="od-deadline-strip" role="note" style="background:#0c705f;color:#fff;text-align:center;font:600 13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:8px 14px;letter-spacing:.01em">Prazo de adequação à RDC 1.002 termina em dezembro de 2026</div>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
 <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
