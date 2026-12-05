@@ -410,6 +410,7 @@
 .od-testimonial-natural .od-testimonial-print-crop{border-radius:13px}
 @media(max-width:600px){.od-testimonial-section .od-testimonial-natural{padding:10px;border-radius:18px}.od-testimonial-natural .od-testimonial-stars{margin-bottom:10px}.od-testimonial-natural .od-testimonial-stars svg{width:18px;height:18px}.od-testimonial-natural .od-testimonial-print-crop{border-radius:10px}}
 
+.od-hero-image{margin:0;width:100%}.od-hero-image img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 16px 34px -24px #214a3b66}
 </style>
 <?=od_meta_pixel_head('inicio')?>
 <!-- Start of Clickmax SDK Code -->
@@ -456,47 +457,8 @@ cxs('track', 'page_view');
  <p class="tiny">Modelos de referência para adaptar e revisar com o responsável técnico. A plataforma não certifica conformidade sanitária.</p>
 </div>
 <div class="hero-media">
-<figure class="od-hero-product" aria-label="Ilustração do editor documental, da conferência de preenchimento, das referências normativas da Anvisa e da organização da pasta A4">
- <div class="od-product-scene">
-  <div class="od-product-halo"></div><div class="od-stage-floor" aria-hidden="true"></div>
-  <div class="od-product-device od-product-tablet" aria-hidden="true">
-   <div class="od-product-screen">
-    <div class="od-product-browser od-tablet-statusbar"><span><?=si('lock')?> odontonegocios.com/rdc</span></div>
-    <div class="od-product-app">
-     <div class="od-product-side"><div class="od-product-brand"><img src="assets/favicon.svg?v=9" alt="" width="24" height="24"><b>odonto<span>emdia</span></b></div><small>GESTÃO DOCUMENTAL</small><div><?=si('monitor')?> Visão geral</div><div class="od-product-selected"><?=si('book')?> Biblioteca documental</div><div><?=si('file')?> Meus documentos</div><div><?=si('clipboard')?> Pasta documental</div><div><?=si('user')?> Minha clínica</div></div>
-     <div class="od-product-main"><div class="od-product-kicker">BIBLIOTECA / EDITOR</div><h3>POP de esterilização</h3><div class="od-product-meta"><span>Minuta em elaboração</span><span>Versão 1</span></div>
-      <div class="od-product-workspace">
-       <div class="od-product-paper"><div class="od-product-paperhead"><span>ODONTO EM DIA</span><b>POP</b></div><strong>Processamento de produtos para saúde</strong><small>Procedimento operacional padrão</small><div class="od-product-line"></div><div class="od-product-line"></div><div class="od-product-line short"></div><div class="od-scan-field od-scan-field-ok"><h4>Dados da clínica <span class="od-scan-tick"><?=si('check')?></span></h4><div class="od-product-line"></div><div class="od-product-line short"></div></div><div class="od-scan-field od-scan-field-pending"><h4>Responsável técnico</h4><div class="od-scan-empty"><span>CRO não preenchido</span><b>!</b></div></div><div class="od-product-scan"><i></i></div></div>
-       <div class="od-product-review"><div class="od-product-review-title"><?=si('search')?> Conferência de preenchimento</div><div class="od-scan-status"><span class="od-scan-status-run"><i></i> Analisando preenchimento</span><span class="od-scan-status-done"><?=si('check')?> Conferência concluída</span></div><div class="od-scan-progress"><i></i></div><div class="od-product-alert"><?=si('clipboard')?> <span>1 pendência de exemplo<br><small>Informe nome e CRO do responsável técnico.</small></span></div><div class="od-product-ref"><?=si('book')?> <span>Referências oficiais<br><b>RDC 1.002/2025</b><small>Consulte as normas relacionadas</small></span></div><div class="od-product-review-note">Revisão técnica necessária</div></div>
-      </div>
-     </div>
-    </div>
-   </div><span class="od-tablet-camera"></span><span class="od-tablet-button od-tablet-power"></span><span class="od-tablet-button od-tablet-volume"></span><span class="od-tablet-home"></span>
-  </div>
-  <div class="od-transform-sheets" aria-hidden="true">
-   <div class="od-fly-sheet od-fly-sheet-a"><small>ODONTO EM DIA · POP</small><strong>Processamento de produtos para saúde</strong><i></i><i></i><i></i><em>Minuta para revisão</em></div>
-   <div class="od-fly-sheet od-fly-sheet-b"><small>ODONTO EM DIA · PLANO</small><strong>Gerenciamento de resíduos</strong><i></i><i></i><i></i><em>Minuta para revisão</em></div>
-   <div class="od-fly-sheet od-fly-sheet-c"><small>ODONTO EM DIA · SDBPF</small><strong>Documentação da clínica</strong><i></i><i></i><i></i><em>Minuta para revisão</em></div>
-  </div>
-  <div class="od-binder-stage" aria-hidden="true">
-   <div class="od-binder-shadow"></div>
-   <div class="od-binder">
-    <div class="od-binder-back"></div>
-    <div class="od-binder-spine"><b>ODONTO EM DIA</b><span>RDC 1.002/2025</span><i></i></div>
-    <div class="od-binder-pages">
-     <div class="od-binder-index"><small>GESTÃO DOCUMENTAL</small><strong>Índice</strong><span><b>01</b> POPs</span><span><b>02</b> Planos</span><span><b>03</b> SDBPF</span><span><b>04</b> Formulários</span><em>Revisão pelo responsável técnico</em></div>
-     <div class="od-binder-tab od-tab-a">POPs</div><div class="od-binder-tab od-tab-b">Planos</div><div class="od-binder-tab od-tab-c">SDBPF</div><div class="od-binder-tab od-tab-d">Registros</div>
-     <i class="od-binder-ring od-ring-a"></i><i class="od-binder-ring od-ring-b"></i><i class="od-binder-ring od-ring-c"></i>
-    </div>
-    <div class="od-binder-cover"><div class="od-binder-cover-front"><div class="od-binder-foil"></div><div class="od-binder-brand"><img src="assets/favicon.svg?v=9" width="32" height="32" alt=""><span>odonto<b>emdia</b><small>GESTÃO DOCUMENTAL</small></span></div><div class="od-binder-cover-title"><span>RDC ANVISA 1.002/2025</span><strong>Pasta<br>documental</strong><small>Documentos da sua clínica</small></div><div class="od-binder-cover-foot"><span>POPs · Planos · SDBPF</span><b>A4</b></div></div><div class="od-binder-cover-inner"><div class="od-inner-stitch"></div><div class="od-inner-sheet"><small>ODONTO EM DIA</small><strong>Identificação da clínica</strong><i></i><i></i><i></i></div><div class="od-inner-pocket"><span>DOCUMENTAÇÃO INTERNA</span></div></div></div>
-   </div>
-  </div>
-  <div class="od-motion-phase" aria-hidden="true"><span class="od-phase-one">01 · Análise automática</span><span class="od-phase-two">02 · Pendências e referências</span><span class="od-phase-three">03 · Sua pasta para revisão e impressão</span></div>
-  <div class="od-product-card od-product-card-one"><?=si('file')?><div><strong>Sem arquivos soltos</strong><small>Word e Canva não são necessários</small></div></div>
-  <div class="od-product-card od-product-card-two"><?=si('search')?><div><strong>Análise automática</strong><small>Referências normativas da Anvisa</small></div></div>
-  <div class="od-product-card od-product-card-three"><?=si('clipboard')?><div><strong>Pasta sanitária personalizada</strong><small>Organize, revise e imprima</small></div></div>
- </div>
- <button type="button" class="od-scan-toggle od-motion-icon-toggle" aria-pressed="false" aria-label="Pausar animação da demonstração" title="Pausar animação" aria-describedby="od-motion-desc"><span aria-hidden="true"></span></button><span id="od-motion-desc" class="od-motion-sr">Demonstração ilustrativa. Pasta digital para revisão e impressão pelo usuário.</span>
+<figure class="od-hero-image">
+ <picture><source type="image/avif" srcset="assets/conformidade-hero-800.avif?v=1 800w, assets/conformidade-hero-1200.avif?v=1 1200w, assets/conformidade-hero-1672.avif?v=1 1672w" sizes="(max-width: 760px) 92vw, 600px"><source type="image/webp" srcset="assets/conformidade-hero-800.webp?v=1 800w, assets/conformidade-hero-1200.webp?v=1 1200w, assets/conformidade-hero-1672.webp?v=1 1672w" sizes="(max-width: 760px) 92vw, 600px"><img src="assets/conformidade-hero-1200.jpg?v=1" srcset="assets/conformidade-hero-800.jpg?v=1 800w, assets/conformidade-hero-1200.jpg?v=1 1200w, assets/conformidade-hero-1672.jpg?v=1 1672w" sizes="(max-width: 760px) 92vw, 600px" width="1672" height="941" alt="Plataforma Odonto em Dia: painel de conformidade, plano de prevenção e controle de infecção e pasta documental RDC 1.002/2025" fetchpriority="high" decoding="async"></picture>
 </figure>
 </div>
 </div></section>
