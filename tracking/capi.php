@@ -77,7 +77,7 @@ function od_capi_send(array $r,string $token):array{
         try{
             \FacebookAds\Api::init(null,null,$token,false);
             $api=\FacebookAds\Api::instance();
-            $api->setDefaultGraphVersion('v25.0');
+            $api->setDefaultGraphVersion('25.0');
             $adapter=$api->getHttpClient()->getAdapter();
             $opts=$adapter->getOpts();$opts[CURLOPT_CONNECTTIMEOUT]=2;$opts[CURLOPT_TIMEOUT]=5;$opts[CURLOPT_SSL_VERIFYPEER]=true;
             $adapter->setOpts($opts);
