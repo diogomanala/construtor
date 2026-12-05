@@ -6,7 +6,7 @@ header('X-Content-Type-Options: nosniff');
 header('Cache-Control: private, no-store');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('X-Frame-Options: DENY');
-header('Content-Security-Policy: default-src \'self\'; style-src \'self\' \'unsafe-inline\'; script-src \'self\' \'unsafe-inline\' https://connect.facebook.net; img-src \'self\' data: blob: https://images.unsplash.com https://www.facebook.com; connect-src \'self\' https://www.facebook.com https://connect.facebook.net; frame-src https://www.youtube-nocookie.com; base-uri \'self\'; form-action \'self\'');
+header('Content-Security-Policy: default-src \'self\'; style-src \'self\' \'unsafe-inline\'; script-src \'self\' \'unsafe-inline\' https://connect.facebook.net; img-src \'self\' data: blob: https://images.unsplash.com https://www.facebook.com; connect-src \'self\' https://www.facebook.com https://connect.facebook.net; frame-src https://www.youtube-nocookie.com; base-uri \'self\'; form-action \'self\' https://www.mercadopago.com.br https://www.mercadopago.com');
 $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 ini_set('session.use_strict_mode','1');
 session_set_cookie_params(['httponly'=>true,'secure'=>$secure,'samesite'=>'Lax','path'=>'/rdc']);
