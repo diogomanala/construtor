@@ -14,5 +14,14 @@ try{
     $db->prepare("INSERT INTO od_meta_worker_health(id,checked_at,token_present,sdk_present,curl_present) VALUES(1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET checked_at=excluded.checked_at,token_present=excluded.token_present,sdk_present=excluded.sdk_present,curl_present=excluded.curl_present")->execute([time(),$token!==''?1:0,od_capi_sdk()?1:0,function_exists('curl_init')?1:0]);
     $result=['checked'=>0,'sent'=>0];
     if(!in_array('--health-only',$argv,true)&&$token!=='')$result=od_capi_tick($db,time(),static fn(array $row)=>od_capi_send($row,$token));
-    echo json_encode(['utc'=>gmdate('c'),'php'=>PHP_VERSION,'token_present'=>$token!=='','sdk_present'=>od_capi_sdk(),'curl_present'=>function_exists('curl_init'),'queue'=>$result],JSON_THROW_ON_ERROR).PHP_EOL;
+    // Operational summary only: never log credentials, raw click identifiers or buyer data.
+    $health=od_capi_health($db);
+    $recent=[];
+    try{
+        require_once __DIR__.'/order-attribution.php';
+        foreach(array_slice(od_attr_audit($db),0,3) as $row){
+            $recent[]=['updated_at'=>$row['updated_at'],'campaign_id'=>$row['campaign_id'],'adset_id'=>$row['adset_id'],'ad_id'=>$row['ad_id'],'source'=>$row['source'],'capi'=>$row['capi'],'click_signal'=>!empty($row['meta_click'])||!empty($row['click_cookie'])];
+        }
+    }catch(Throwable $e){$recent=[];}
+    echo json_encode(['utc'=>gmdate('c'),'php'=>PHP_VERSION,'token_present'=>$token!=='','sdk_present'=>od_capi_sdk(),'curl_present'=>function_exists('curl_init'),'queue'=>$result,'queue_states'=>$health['states'],'queue_diagnostics'=>$health['errors'],'recent_paid'=>$recent],JSON_THROW_ON_ERROR).PHP_EOL;
 }catch(Throwable $e){fwrite(STDERR,"Odonto CAPI worker unavailable\n");exit(1);}
