@@ -7,57 +7,21 @@ function od_meta_purchase_id(string $id): string {
     return 'od_purchase_'.substr(hash('sha256', $id), 0, 32);
 }
 
-/** Insere o pixel apenas nas páginas comerciais e no retorno de uma compra confirmada. */
-function od_meta_pixel_head(string $page): string {
-    $event = '';
-    $amount = 67.00;
-    $eventId = '';
-    $purchase = $GLOBALS['od_meta_verified_order'] ?? null;
-    if (!is_array($purchase)) {
-        $purchase = $_SESSION['od_meta_pending_purchase'] ?? null;
-    }
-    if (is_array($purchase) && !empty($purchase['id']) && !empty($purchase['amount_cents'])) {
-        $event = 'Purchase';
-        $amount = (int)$purchase['amount_cents'] / 100;
-        $eventId = od_meta_purchase_id((string)$purchase['id']);
-        unset($_SESSION['od_meta_pending_purchase']);
-    } elseif ($page === 'inicio') {
-        $event = 'ViewContent';
-    } elseif ($page === 'checkout') {
-        $event = 'InitiateCheckout';
-    } elseif ($page !== 'pedido') {
-        return '';
-    }
-    $extra = '';
-    if ($event !== '') {
-        $data = json_encode([
-            'value' => $amount,
-            'currency' => 'BRL',
-            'content_type' => 'product',
-            'content_ids' => ['kit-rdc']
-        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-        if (!is_string($data)) return '';
-        $extra = "fbq('track', '".$event."', ".$data;
-        if ($event === 'Purchase') {
-            $id = json_encode($eventId, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-            $extra .= ", {eventID: ".$id."}";
+/** Pixel only on public commercial pages, with matching IDs and visitor choice. */
+function od_meta_pixel_head(string $page):string {
+    if(!in_array($page,['inicio','checkout','pedido'],true)||($_SERVER['REQUEST_METHOD']??'GET')!=='GET')return '';
+    try{
+        $config=od_funnel_page($page);$config['pixel']=OD_META_PIXEL_ID;
+        $config['choice']=od_funnel_opted_in()?'yes':(od_funnel_choice()==='no'?'no':'');
+        $config['purchase']=null;
+        $purchase=$GLOBALS['od_meta_verified_order']??$_SESSION['od_meta_pending_purchase']??null;
+        if($page==='pedido'&&is_array($purchase)&&!empty($purchase['id'])&&!empty($purchase['amount_cents'])){
+            $config['purchase']=['id'=>od_meta_purchase_id((string)$purchase['id']),'value'=>(int)$purchase['amount_cents']/100];
+            unset($_SESSION['od_meta_pending_purchase']);
         }
-        $extra .= ");";
-    }
-    // Trecho padrão da Meta, executado diretamente no HEAD. Sem script de controle de cookies.
-    return '<!-- Meta Pixel Code -->'
-        .'<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?'
-        .'n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;'
-        .'n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);'
-        .'t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)'
-        .'}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");'
-        ."fbq('init', '".OD_META_PIXEL_ID."');"
-        ."fbq('track', 'PageView');"
-        .$extra
-        .'</script>'
-        .'<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id='
-        .OD_META_PIXEL_ID.'&amp;ev=PageView&amp;noscript=1"></noscript>'
-        .'<!-- End Meta Pixel Code -->';
+        $json=json_encode($config,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
+        return '<script>window.odMetaConfig='.$json.';</script><script src="/rdc/assets/meta-funnel.js?v=1" defer></script>';
+    }catch(Throwable $e){error_log('[Odonto Meta] render unavailable');return '';}
 }
 
 /** Guarda somente informações necessárias à atribuição da compra na API de Conversões. */
@@ -74,29 +38,32 @@ function od_meta_capture_checkout(string $orderId): void {
             sending_at TEXT,
             sent_at TEXT
         )');
-        $fbp = substr((string)($_COOKIE['_fbp'] ?? ''), 0, 200);
-        $fbc = substr((string)($_COOKIE['_fbc'] ?? ''), 0, 200);
+        $allowed=od_funnel_opted_in();
+        $fbp = $allowed?substr((string)($_COOKIE['_fbp'] ?? ''),0,600):'';
+        $fbc = $allowed?substr((string)($_COOKIE['_fbc'] ?? ''),0,600):'';
         if (!preg_match('/^fb\.[0-9]+\.[0-9]+\.[A-Za-z0-9._-]+$/', $fbp)) $fbp = '';
         if (!preg_match('/^fb\.[0-9]+\.[0-9]+\.[A-Za-z0-9._-]+$/', $fbc)) $fbc = '';
-        $fbc=od_capi_session_fbc($fbc,time());
-        $ua = substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 400);
-        $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+        if($allowed)$fbc=od_capi_session_fbc($fbc,time());
+        $ua = $allowed?substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''),0,400):'';
+        $ip = $allowed?(string)($_SERVER['REMOTE_ADDR'] ?? ''):'';
         if (!filter_var($ip, FILTER_VALIDATE_IP)) $ip = '';
         $stmt = $db->prepare('INSERT OR IGNORE INTO od_meta_checkout_tracking
-            (order_id,consent,fbp,fbc,user_agent,ip) VALUES (?,1,?,?,?,?)');
-        $stmt->execute([$orderId, $fbp, $fbc, $ua, $ip]);
+            (order_id,consent,fbp,fbc,user_agent,ip) VALUES (?,?,?,?,?,?)');
+        $stmt->execute([$orderId,$allowed?1:0,$fbp,$fbc,$ua,$ip]);
+        if($allowed){od_funnel_schema($db);$db->prepare('INSERT OR IGNORE INTO od_meta_order_authorizations VALUES(?,?,?)')->execute([$orderId,hash('sha256',od_funnel_choice()),time()]);}
     } catch (Throwable $e) {
         error_log('[Odonto Meta] Falha ao guardar consentimento do pedido');
     }
 }
 
 require_once __DIR__.'/tracking/capi.php';
+require_once __DIR__.'/tracking/funnel.php';
 /** Queue on verified transition; immediate attempt is bounded and optional. */
 function od_meta_capi_purchase(array $order,bool $newlyPaid=false):void{
     if(($order['status']??'')!=='paid'||empty($order['id']))return;
     try{
         $db=od_orders_db();od_capi_schema($db);
         if($newlyPaid)od_capi_enqueue($db,(string)$order['id'],time());
-        od_capi_attempt($db,(string)$order['id'],time(),static fn(array $row)=>od_capi_send($row,od_capi_token()));
+        // The worker sends independently of checkout latency and payment delivery.
     }catch(Throwable $e){error_log('[Odonto CAPI] isolated delivery failure');}
 }
