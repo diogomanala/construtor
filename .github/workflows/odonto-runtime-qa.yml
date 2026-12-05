@@ -1,0 +1,38 @@
+name: Odonto worker runtime QA
+on:
+  push:
+    branches:
+      - feat/odonto-capi-runtime-20261205
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate private worker and shell
+        run: |
+          php -l capi-worker.php
+          sh -n tracking/run-capi.sh
+          test ! -e data/odonto_em_dia.sqlite
+          python3 - <<'PY'
+          import sqlite3
+          db=sqlite3.connect('data/odonto_em_dia.sqlite')
+          db.execute("CREATE TABLE od_orders (id TEXT PRIMARY KEY, public_code TEXT UNIQUE, buyer_email TEXT, addon INTEGER, amount_cents INTEGER, provider_order_id TEXT, checkout_url TEXT, status TEXT, activated_user_id INTEGER, created_at TEXT, updated_at TEXT)")
+          db.execute("INSERT INTO od_orders VALUES ('synthetic-order','synthetic-code','private@example.test',0,6700,'fake','', 'paid',NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)")
+          db.commit()
+          PY
+          php capi-worker.php --health-only > /tmp/odonto-worker-qa.json
+          python3 - <<'PY'
+          import json,pathlib
+          raw=pathlib.Path('/tmp/odonto-worker-qa.json').read_text()
+          data=json.loads(raw)
+          assert data['queue']=={'checked':0,'sent':0}
+          assert data['token_present'] is False
+          assert data['recent_paid'][0]['capi']=='Sem registro'
+          assert 'private@example.test' not in raw and 'synthetic-code' not in raw and 'synthetic-order' not in raw
+          print('Worker runtime and restricted diagnostics passed; no outbound events')
+          PY
