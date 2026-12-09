@@ -61,6 +61,7 @@ function foot():void {echo '<footer>Odonto em Dia · Modelos auxiliares. A avali
 require_once __DIR__.'/payments.php';
 require_once __DIR__.'/checkout-transparent.php';
 require_once __DIR__.'/access-delivery.php';
+require_once __DIR__.'/recovery.php';
 require_once __DIR__.'/support.php';
 require_once __DIR__.'/clinic-profile.php';
 require_once __DIR__.'/clinic-units.php';
@@ -163,6 +164,8 @@ if($page==='checkout' && isset($_GET['odtc_status']))od_transparent_status();
 if($page==='checkout' && ($_GET['legacy']??'')==='1')od_mp_checkout_page();
 if($page==='checkout')od_transparent_page();
 if($page==='pedido')od_mp_order_page();
+if($page==='retomar')od_recovery_resume_page();
+if($page==='parar-lembretes')od_recovery_stop_page();
 if($page==='ativar-acesso')od_access_page();
 if($page==='recuperar-acesso')od_access_recovery_page();
 if($page==='inicio'){require __DIR__.'/landing.php';exit;}

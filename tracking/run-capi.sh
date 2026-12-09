@@ -23,6 +23,8 @@ trap 'rm -f "$tmp"' EXIT
     fi
     "$PHP" ../capi-worker.php
     printf 'worker_exit=%s\n' "$?"
+    "$PHP" ../recovery-worker.php
+    printf 'recovery_exit=%s\n' "$?"
 } > "$tmp" 2>&1
 mv -f "$tmp" "$report"
 cat "$report"
