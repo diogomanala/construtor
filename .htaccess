@@ -5,3 +5,7 @@ Require all denied
 </FilesMatch>
 RedirectMatch 404 /rdc/\.git(/|$)
 RedirectMatch 404 /rdc/tracking(/|$)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^diagnostico/?$ index.php?page=diagnostico-gratis [QSA,L]
+</IfModule>

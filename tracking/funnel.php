@@ -37,12 +37,12 @@ function od_funnel_user():array{
 }
 function od_funnel_events(PDO $db,array $ticket,array $user,int $now):int{
     if(empty($user)||$now-(int)$ticket['at']>1800)return 0;
-    $page=$ticket['page'];if(!in_array($page,['inicio','checkout','pedido'],true))return 0;
+    $page=$ticket['page'];if(!in_array($page,['inicio','checkout','pedido','diagnostico-gratis'],true))return 0;
     od_funnel_schema($db);$ref=OD_FUNNEL_REF;
     $q=$db->prepare("INSERT OR IGNORE INTO od_meta_funnel_queue(event_id,event_name,event_time,choice_ref,payload,next_at) VALUES(?,?,?,?,?,?)");$n=0;
     foreach($ticket['events'] as $name=>$id){
         if(!in_array($name,['PageView','ViewContent','InitiateCheckout'],true)||!preg_match('/^od_(?:page|view|checkout)_[a-f0-9]{32}$/D',$id))continue;
-        $ev=['event_name'=>$name,'event_time'=>$now,'event_id'=>$id,'action_source'=>'website','event_source_url'=>'https://odontonegocios.com/rdc/?page='.$page,'user_data'=>$user];
+        $ev=['event_name'=>$name,'event_time'=>$now,'event_id'=>$id,'action_source'=>'website','event_source_url'=>$page==='diagnostico-gratis'?'https://odontonegocios.com/rdc/diagnostico':'https://odontonegocios.com/rdc/?page='.$page,'user_data'=>$user];
         if($name!=='PageView')$ev['custom_data']=['currency'=>'BRL','value'=>67.0,'content_type'=>'product','content_ids'=>['kit-rdc']];
         $q->execute([$id,$name,$now,$ref,json_encode($ev,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES),$now]);$n+=$q->rowCount();
     }

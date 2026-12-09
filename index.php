@@ -39,7 +39,7 @@ function h(string $page,bool $showHeading=true):void {
   'MINHA CLÍNICA'=>['unidades'=>'Meus consultórios','clinica'=>'Visão geral','dados-compartilhados'=>'Cadastro da clínica','perfil-operacional'=>'Atividades da clínica','identidade'=>'Identidade visual','boas-vindas'=>'Mapa da unidade','minisite'=>'Meu mini site (bônus)'],
   'CONTA'=>['minha-senha'=>'Minha senha','suporte'=>'Suporte','sair'=>'Sair']
  ];
- if((int)(user()??0)===1 && od_is_pilot((int)user()))$menu['GESTÃO']=['auditoria-comercial'=>'Auditoria comercial'];
+ if((int)(user()??0)===1 && od_is_pilot((int)user()))$menu['GESTÃO']=['auditoria-comercial'=>'Auditoria comercial','leads-diagnostico'=>'Leads do diagnóstico'];
  echo '<!doctype html><html lang="pt-BR"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=9"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.esc($page).' | Odonto em Dia</title><link rel="stylesheet" href="style.css?v=doc1"><link rel="stylesheet" href="document-engine.css?v=10"><link rel="stylesheet" href="member-shell.css?v=2"><link rel="stylesheet" href="member-training.css?v=1"><link rel="stylesheet" href="clinic-branding.css?v=2"><link rel="stylesheet" href="guided-ux.css?v=3"><link rel="stylesheet" href="legal-review.css?v=1"><link rel="stylesheet" href="steril-inline.css?v=5"><link rel="stylesheet" href="pasta-documental.css?v=1"><link rel="stylesheet" href="reference-gallery.css?v=1"><link rel="stylesheet" href="assets/auto360-premium.css?v=1"><link rel="stylesheet" href="assets/app-tour.css?v=1"><meta name="od-tour-user-id" content="'.(int)(user() ?? 0).'">'.od_meta_pixel_head($active).'</head><body>'.($active==='checkout'?'<div class="od-deadline-strip" role="note" style="background:#0c705f;color:#fff;text-align:center;font:600 13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:8px 14px;letter-spacing:.01em">Prazo de adequação à RDC 1.002 termina em dezembro de 2026</div>':'');
  echo '<header class="top member-header"><div class="member-header-inner"><a class="brand member-brand" href="?page='.($authenticated?'painel':'inicio').'" aria-label="Odonto em Dia, '.($authenticated?'painel':'início').'"><img class="member-brand-mark" src="assets/favicon.svg?v=9" width="38" height="38" alt=""><span class="member-brand-word">odonto<span>emdia</span><small>GESTÃO DOCUMENTAL</small></span></a>';
  if($authenticated){
@@ -62,6 +62,7 @@ require_once __DIR__.'/payments.php';
 require_once __DIR__.'/checkout-transparent.php';
 require_once __DIR__.'/access-delivery.php';
 require_once __DIR__.'/recovery.php';
+require_once __DIR__.'/diagnostico-gratis.php';
 require_once __DIR__.'/support.php';
 require_once __DIR__.'/clinic-profile.php';
 require_once __DIR__.'/clinic-units.php';
@@ -90,6 +91,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  $act=(string)($_POST['act']??'');
  if($act==='transparent_submit')od_transparent_submit();
  if($act==='checkout_start')od_mp_start();
+ if($act==='diag_lead')od_diag_submit();
   if($act==='order_activate')od_mp_activate();
   if($act==='order_email')od_mp_order_email();
   if($act==='access_activate')od_access_activate();
@@ -165,6 +167,7 @@ if($page==='checkout' && ($_GET['legacy']??'')==='1')od_mp_checkout_page();
 if($page==='checkout')od_transparent_page();
 if($page==='pedido')od_mp_order_page();
 if($page==='retomar')od_recovery_resume_page();
+if($page==='diagnostico-gratis')od_diag_page();
 if($page==='parar-lembretes')od_recovery_stop_page();
 if($page==='ativar-acesso')od_access_page();
 if($page==='recuperar-acesso')od_access_recovery_page();
@@ -185,6 +188,7 @@ if($page==='logo-clinica')od_brand_logo();
  if($page==='identidade')od_brand_page();
  if($page==='painel')od_guided_dashboard_page();
 if($page==='auditoria-comercial')od_commercial_audit_page();
+if($page==='leads-diagnostico')od_diag_admin_page();
  if($page==='trilha')od_guided_trail_page();
  if($page==='acervo-visual')od_reference_gallery_page();
   if($page==='kits-bancada'){flash('As bancadas ilustradas estão em revisão de qualidade visual.');redirect('?page=documentos');}
