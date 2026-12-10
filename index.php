@@ -80,6 +80,7 @@ require_once __DIR__.'/document-engine.php';
 require_once __DIR__.'/geracao-lote.php';
 require_once __DIR__.'/ia-refinar.php';
 require_once __DIR__.'/pendencias.php';
+require_once __DIR__.'/admin-pedidos.php';
 require_once __DIR__.'/steril-visual.php';
 require_once __DIR__.'/steril-inline.php';
 require_once __DIR__.'/illustrated-guides.php';
@@ -198,6 +199,7 @@ if($page==='logo-clinica')od_brand_logo();
  if($page==='painel')od_guided_dashboard_page();
 if($page==='auditoria-comercial')od_commercial_audit_page();
 if($page==='leads-diagnostico')od_diag_admin_page();
+if($page==='pedidos')od_adm_orders_page();
  if($page==='trilha')od_guided_trail_page();
  if($page==='acervo-visual')od_reference_gallery_page();
   if($page==='kits-bancada'){flash('As bancadas ilustradas estão em revisão de qualidade visual.');redirect('?page=documentos');}

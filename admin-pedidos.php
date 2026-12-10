@@ -1,0 +1,58 @@
+<?php
+/**
+ * Odonto em Dia | Pedidos (somente leitura, só o proprietário).
+ * Mostra status, valor, bumps, liberação do acesso, liberação da IA e envio do e-mail
+ * de acesso. Não altera nada. Na lista os e-mails aparecem mascarados; o e-mail
+ * completo só aparece quando o proprietário busca por ele.
+ */
+declare(strict_types=1);
+
+function od_adm_mask(string $email): string {
+    $p=explode('@',$email,2);if(count($p)<2)return '***';
+    return mb_substr($p[0],0,2).'***@'.$p[1];
+}
+
+function od_adm_brt(?string $utc): string {
+    if(!$utc)return '';
+    $t=strtotime($utc.' UTC');return $t?gmdate('d/m H:i',$t-3*3600):'';
+}
+
+function od_adm_orders_page(): never {
+    if(!user()){redirect('?page=entrar');}
+    if((int)user()!==1||!od_is_pilot((int)user())){http_response_code(403);exit('Acesso restrito.');}
+    $q=mb_strtolower(trim((string)($_GET['email']??'')));
+    if($q!==''&&!filter_var($q,FILTER_VALIDATE_EMAIL))$q='';
+    $db=od_orders_db();
+    try{od_access_db();}catch(Throwable $e){}
+    $sql="SELECT o.id,o.public_code,o.buyer_email,o.addon,o.addon_ia,o.amount_cents,o.status,o.activated_user_id,o.created_at,o.updated_at,
+            e.status AS ent_status,e.expires_at AS ent_expires,
+            d.status AS mail_status,d.sent_at AS mail_sent,d.attempts AS mail_attempts
+          FROM od_orders o
+          LEFT JOIN od_entitlements e ON e.order_id=o.id
+          LEFT JOIN od_access_delivery d ON d.order_id=o.id";
+    if($q!==''){$st=$db->prepare($sql.' WHERE lower(o.buyer_email)=? ORDER BY o.created_at DESC LIMIT 20');$st->execute([$q]);}
+    else{$st=$db->query($sql." WHERE o.status='paid' ORDER BY o.updated_at DESC LIMIT 40");}
+    $rows=$st->fetchAll(PDO::FETCH_ASSOC);
+    $upsell=[];
+    try{
+        $u=od_ai_schema()->query("SELECT user_id FROM od_upsell_orders WHERE product='ia_refinar' AND status='paid'");
+        foreach($u?:[] as $r)$upsell[(int)$r['user_id']]=true;
+    }catch(Throwable $e){}
+    h('Pedidos',false);
+    echo '<div class="od-launch od-adm"><a href="?page=painel">← Voltar ao painel</a><span class="od-launch-kicker">ACESSO RESTRITO AO PROPRIETÁRIO · SOMENTE LEITURA</span><h1>Pedidos</h1>';
+    echo '<p>'.($q!==''?'Pedidos do e-mail buscado.':'Últimas 40 vendas pagas. Os e-mails aparecem mascarados; busque pelo e-mail completo para ver um comprador.').' Horários em Brasília.</p>';
+    echo '<form method="get" class="od-adm-search"><input type="hidden" name="page" value="pedidos"><input type="email" name="email" placeholder="E-mail do comprador" value="'.esc($q).'" autocomplete="off"><button class="btn">Buscar</button>'.($q!==''?' <a href="?page=pedidos">Limpar</a>':'').'</form>';
+    if(!$rows){echo '<p><strong>Nenhum pedido encontrado.</strong></p></div>';foot();exit;}
+    echo '<div class="od-adm-wrap"><table class="od-adm-table"><thead><tr><th>Data</th><th>Comprador</th><th>Valor</th><th>Itens</th><th>Pagamento</th><th>Acesso ao kit</th><th>Refinar com IA</th><th>E-mail de acesso</th></tr></thead><tbody>';
+    foreach($rows as $r){
+        $paid=$r['status']==='paid';
+        $itens='Kit'.((int)$r['addon']?' + Autoinspeção':'').((int)$r['addon_ia']?' + IA':'');
+        $kit=$r['activated_user_id']?(($r['ent_status']??'')==='active'?'Liberado até '.esc(substr((string)$r['ent_expires'],0,10)):'Conta criada, acesso '.esc((string)($r['ent_status']??'sem registro'))):($paid?'Pago, conta ainda não ativada':'Aguardando pagamento');
+        $uid=(int)($r['activated_user_id']??0);
+        $ia=(int)$r['addon_ia']?($paid&&$uid&&($r['ent_status']??'')==='active'?'Liberada (bump)':'Comprada, aguardando ativação'):(isset($upsell[$uid])?'Liberada (compra na plataforma)':'Não comprou');
+        $mail=$r['mail_status']?esc((string)$r['mail_status']).($r['mail_sent']?' em '.od_adm_brt((string)$r['mail_sent']):'').' ('.(int)$r['mail_attempts'].' tentativa'.((int)$r['mail_attempts']===1?'':'s').')':'Sem registro';
+        echo '<tr><td>'.od_adm_brt((string)$r['created_at']).'</td><td>'.esc($q!==''?(string)$r['buyer_email']:od_adm_mask((string)$r['buyer_email'])).'</td><td>R$ '.number_format((int)$r['amount_cents']/100,2,',','.').'</td><td>'.esc($itens).'</td><td>'.($paid?'Pago':esc((string)$r['status'])).'</td><td>'.$kit.'</td><td>'.$ia.'</td><td>'.$mail.'</td></tr>';
+    }
+    echo '</tbody></table></div><style>.od-adm-search{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.od-adm-search input{flex:1;min-width:220px;padding:11px 12px;border:1.5px solid #d6e5e0;border-radius:10px;font:inherit}.od-adm-wrap{overflow-x:auto}.od-adm-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}.od-adm-table th,.od-adm-table td{padding:9px 10px;border-bottom:1px solid #e6eeeb;text-align:left;vertical-align:top}.od-adm-table th{font-size:12px;color:#5c7476;background:#f5f9f8;white-space:nowrap}</style></div>';
+    foot();exit;
+}
