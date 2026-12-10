@@ -149,10 +149,22 @@ function odx_post(): never {
     $reviewPost=$_POST['reviewed']??[];
     if(!is_array($reviewPost))$reviewPost=[];
     $reviewed=[];
-    foreach(odx_suggested_values((int)$id) as $key=>$suggestion){
+    // Campos gerados em lote (geracao-lote.php) também exigem conferência explícita.
+    $previous=odx_get_fields((int)$c['id'],(int)$id);
+    $auto=[];
+    foreach((is_array($previous['_auto']??null)?$previous['_auto']:[]) as $key=>$hash){
+        if(is_string($key) && isset($data[$key]) && $data[$key]!=='')$auto[$key]=(string)$hash;
+    }
+    foreach(array_merge(odx_suggested_values((int)$id),$auto) as $key=>$suggestion){
         if(isset($data[$key]) && $data[$key]!=='' && ($reviewPost[$key]??null)==='1')$reviewed[$key]=1;
     }
     $data['_reviewed']=$reviewed;
+    // Campos aplicados a partir do Refinar com IA voltam a exigir conferência.
+    $aiPost=$_POST['ai_refined']??[];
+    if(is_array($aiPost))foreach($aiPost as $key=>$flag){
+        if(is_string($key) && $flag==='1' && isset($data[$key]) && $data[$key]!=='' && !isset($reviewed[$key]))$auto[$key]=md5($data[$key]);
+    }
+    if($auto)$data['_auto']=$auto;
     $body=(string)($_POST['body_html']??'');
     $html=od_safe_document($body);
     if(strlen($html)<50){flash('O documento precisa ter conteúdo.');redirect('?page=editar&id='.$id);}
@@ -208,6 +220,8 @@ function odx_page():never {
         $snapshot=$q->fetchColumn();$data=is_string($snapshot)?(json_decode($snapshot,true)?:[]):[];
     }
     $suggestions=odx_suggested_values((int)$id);
+    $autoKeys=(!$historical && is_array($data['_auto']??null))?$data['_auto']:[];
+    $aiAllowed=od_ai_allowed();
     $displayData=$data;
     if(!$historical)foreach($suggestions as $key=>$suggestion){
         if(trim((string)($displayData[$key]??''))==='')$displayData[$key]=$suggestion;
@@ -234,7 +248,7 @@ function odx_page():never {
     $fields=odx_fields((int)$id);$meta=odx_spec((int)$id,(string)$doc['category']);
     [$done,$total]=odx_count($data,$fields);
     $suggestedPending=0;
-    if(!$historical)foreach($suggestions as $key=>$value){
+    if(!$historical)foreach(array_merge($suggestions,$autoKeys) as $key=>$value){
         if(!odx_suggestion_reviewed($data,$key))$suggestedPending++;
     }
     h('Documento da clínica',false);
@@ -243,6 +257,7 @@ function odx_page():never {
     [$profileDone,$profileTotal]=od_profile_count($profileContext);
     if(!$historical)echo '<div class="odx-shared-banner"><div><span>DADOS REUTILIZADOS</span><strong>'.(int)$profileDone.' de '.(int)$profileTotal.' dados cadastrais informados</strong><p>As informações salvas são inseridas nos campos correspondentes. Dados editados manualmente não são substituídos.</p></div><div class="odx-shared-actions"><a href="?page=dados-compartilhados&amp;return_id='.(int)$id.'">Completar cadastro ↗</a><a href="?page=identidade&amp;return_id='.(int)$id.'">Logo e cores ↗</a></div></div>';
     if($historical)echo '<div class="odx-history-banner"><strong>Visualizando versão '.(int)$historical['version'].'.</strong> Arquivo histórico somente para leitura. <a href="?page=editar&id='.(int)$id.'">Voltar à versão atual</a></div>';
+    if($autoKeys)echo '<div class="od-gl-editor-note">'.od_gl_badge().'<span><strong>Campos escritos pela geração automática.</strong> Confira cada um, complete os trechos [CONFIRMAR] e marque “Conferi”. <a href="?page=gerar-documentos">Alterar respostas</a></span></div>';
     echo '<form method="post" class="odx-workspace" id="odx-form"'.($historical?' data-odx-readonly="true"':'').'>'.token().'<input type="hidden" name="act" value="premium_save"><input type="hidden" name="id" value="'.(int)$id.'"><textarea hidden name="body_html" id="odx-body-html"></textarea>
       <div class="odx-quick-edit" id="odx-quick-edit" role="dialog" aria-modal="false" aria-labelledby="odx-quick-title" hidden>
         <div class="odx-quick-head"><span>EDITAR NA PRÉVIA</span><button type="button" data-odx-quick-close aria-label="Fechar editor">×</button></div>
@@ -254,12 +269,14 @@ function odx_page():never {
       </div>';
     echo '<aside class="odx-guided" aria-label="Personalização guiada"><div class="odx-side-intro"><span class="odx-side-kicker">PREENCHIMENTO DO DOCUMENTO</span><h3>Confira só o necessário</h3><p>Clique nos trechos amarelos da prévia para editar no próprio documento. Os mesmos campos também podem ser alterados aqui.</p></div><div class="odx-completion"><div><span>Informações conferidas</span><strong data-odx-progress-label>'.(int)$done.' de '.(int)$total.'</strong></div><div class="odx-track"><i data-odx-progress style="width:'.($total?round($done/$total*100):0).'%"></i></div></div>';
     foreach($fields as $i=>$f){$key=$f['key'];$value=(string)($displayData[$key]??'');$tag=$f['type']??'text';$idAttr='odx-f-'.$key;
-        $isSuggestion=!$historical && isset($suggestions[$key]);
+        $isAuto=!$historical && isset($autoKeys[$key]);
+        $isSuggestion=!$historical && (isset($suggestions[$key]) || $isAuto);
         $reviewed=odx_suggestion_reviewed($data,$key);
-        echo '<label class="odx-field'.($isSuggestion?' odx-field-suggested':'').'" for="'.esc($idAttr).'"><span><em>'.str_pad((string)($i+1),2,'0',STR_PAD_LEFT).'</em>'.esc($f['label']).'</span>'.($isSuggestion?'<small class="odx-field-source" data-odx-status="'.esc($key).'">'.($reviewed?'Conferido':'Sugestão. Confira e ajuste').'</small>':'');
+        echo '<label class="odx-field'.($isSuggestion?' odx-field-suggested':'').'" for="'.esc($idAttr).'"><span><em>'.str_pad((string)($i+1),2,'0',STR_PAD_LEFT).'</em>'.esc($f['label']).'</span>'.($isSuggestion?'<small class="odx-field-source" data-odx-status="'.esc($key).'">'.($reviewed?'Conferido':($isAuto?'Gerado pelas suas respostas. Confira e ajuste':'Sugestão. Confira e ajuste')).'</small>':'');
         if($tag==='textarea')echo '<textarea id="'.esc($idAttr).'" name="g['.esc($key).']" data-odx-field="'.esc($key).'" maxlength="1500" rows="3" placeholder="'.esc($f['hint']).'">'.esc($value).'</textarea>';
         else echo '<input id="'.esc($idAttr).'" name="g['.esc($key).']" data-odx-field="'.esc($key).'" maxlength="1500" value="'.esc($value).'" placeholder="'.esc($f['hint']).'">';
         echo '</label>';
+        if(!$historical && $tag==='textarea')echo od_ai_field_button($key,$aiAllowed);
         if($isSuggestion)echo '<label class="odx-field-confirm"><input type="checkbox" name="reviewed['.esc($key).']" value="1" data-odx-confirm="'.esc($key).'"'.($reviewed?' checked':'').'> Conferi e confirmei esta informação</label>';
         $suggestion=od_guided_field_suggestion($f,$c);
         if(!$historical && $value==='' && !$isSuggestion && $suggestion!=='')echo '<div class="odx-suggestion-control"><button type="button" data-odx-suggest="'.esc($idAttr).'" data-suggestion="'.esc($suggestion).'">Usar sugestão de texto</button><small>Rascunho administrativo. Confirme com o RT.</small></div>';
@@ -283,7 +300,7 @@ function odx_page():never {
     if(!$historical)echo od_illustrated_guide_html((int)$id);
     // O mapa ilustrativo repetia a trilha de preenchimento e aumentava desnecessariamente a prévia.
     echo '<section class="odx-field-preview"><div class="odx-field-preview-head"><div><span>DADOS ESPECÍFICOS</span><h3>Informações deste documento</h3></div><small>Atualização em tempo real</small></div><div class="odx-summary-grid">';
-    foreach($fields as $field){$key=$field['key'];$text=trim((string)($data[$key]??''));echo '<div class="odx-summary-item"><span>'.esc($field['label']).'</span><strong data-odx-display="'.esc($key).'" class="'.($text?'':'odx-empty').'">'.($text?nl2br(esc($text)):'A preencher').'</strong></div>';}
+    foreach($fields as $field){$key=$field['key'];$text=trim((string)($data[$key]??''));echo '<div class="odx-summary-item"><span>'.esc($field['label']).'</span><strong data-odx-display="'.esc($key).'" class="'.($text?'':'odx-empty').'">'.($text?od_gl_mark(nl2br(esc($text))):'A preencher').'</strong></div>';}
     echo '</div></section>';
     echo '<div class="odx-source-head"><div><span>MINUTA EM REVISÃO</span><h3>Texto completo do documento</h3></div><p>Clique em um destaque para preencher aqui mesmo. Para alterar parágrafos inteiros, use “Editar texto completo”.</p></div>';
     if(!$historical)echo '<p class="odx-inline-guide"><strong>Como editar:</strong> clique em qualquer texto amarelo para abrir um campo de edição. A lateral mostra os mesmos dados guiados.</p>';

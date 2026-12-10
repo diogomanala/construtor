@@ -25,5 +25,11 @@ if(!$valid){http_response_code(401);exit('Assinatura inválida.');}
 try{
     $record=od_order_by_mp($dataId);
     if($record)od_order_sync($record);
+    else {
+        // Compras dentro da plataforma (Refinar com IA) ficam em tabela própria.
+        require_once __DIR__.'/ia-refinar.php';
+        $upsell=od_ai_order_by_mp($dataId);
+        if($upsell)od_ai_order_sync($upsell);
+    }
     http_response_code(200);header('Content-Type: text/plain; charset=UTF-8');echo 'OK';
 }catch(Throwable $e){error_log('[Odonto] Erro no webhook Orders');http_response_code(500);echo 'Erro de processamento.';}

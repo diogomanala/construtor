@@ -27,3 +27,8 @@ QA
 
 OBSERVAÇÃO
 O preço anunciado é R$ 67, com acesso online de 12 meses; Autoinspeção 360 opcional R$ 37. Confirmar o estado comercial antes de mudar preços.
+
+GERAÇÃO EM LOTE E REFINAR COM IA (10/12/2026, branch geracao-lote-pendente)
+- ?page=gerar-documentos: entrevista de 12 perguntas; preenche só campos vazios dos 30 modelos com textos por cenário (geracao-lote-textos.php). Sem IA. Campos gerados ficam em fields_json._auto e exigem "Conferi". Demonstração pública sem gravação: ?page=demo-geracao.
+- Refinar com IA (ia-refinar.php): upsell de R$ 27 (od_upsell_orders, separado do pedido do kit; webhook.php sincroniza). Modelo gpt-6-luna, chave OPENAI_API_TOKEN (ou OD_OPENAI_KEY) em odonto-env.php. Identificadores removidos antes do envio; respostas com termos de aprovação ou números novos são bloqueadas. Limite 40/dia por clínica. Desligar: OD_AI_REFINE_ENABLED='0'. Status da chave (só proprietário): ?page=ia-status.
+- Teste: php tests/geracao-lote-regression.php
