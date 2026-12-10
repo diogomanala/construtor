@@ -16,6 +16,9 @@ function od_orders_db():PDO{
     $p=db();
     $p->exec('CREATE TABLE IF NOT EXISTS od_orders (id TEXT PRIMARY KEY, public_code TEXT UNIQUE NOT NULL, buyer_email TEXT NOT NULL, addon INTEGER NOT NULL DEFAULT 0, amount_cents INTEGER NOT NULL, provider_order_id TEXT UNIQUE, checkout_url TEXT DEFAULT \'\', status TEXT NOT NULL DEFAULT \'pending\', activated_user_id INTEGER, created_at TEXT DEFAULT CURRENT_TIMESTAMP, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)');
     $p->exec('CREATE TABLE IF NOT EXISTS od_entitlements (user_id INTEGER PRIMARY KEY, order_id TEXT NOT NULL, addon INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT \'active\', started_at TEXT DEFAULT CURRENT_TIMESTAMP, expires_at TEXT DEFAULT (datetime(\'now\',\'+365 days\')))');
+    // Order bump do Refinar com IA (R$ 27). Coluna adicionada em 10/12/2026.
+    static $iaCol=false;
+    if(!$iaCol){$cols=array_column($p->query('PRAGMA table_info(od_orders)')->fetchAll(PDO::FETCH_ASSOC),'name');if(!in_array('addon_ia',$cols,true))$p->exec('ALTER TABLE od_orders ADD COLUMN addon_ia INTEGER NOT NULL DEFAULT 0');$iaCol=true;}
     return $p;
 }
 function od_mp_api(string $method,string $path,?array $body=null,?string $idempotency=null):array{
@@ -68,9 +71,9 @@ function od_mp_start():never{
     $email=strtolower(trim((string)($_POST['email']??'')));
     // E-mail opcional no botão da conta Mercado Pago: sem ele, usamos o e-mail do pagador devolvido pelo Mercado Pago.
     if($email!==''&&(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>180)){flash('Informe um e-mail válido para receber o acesso.');redirect('?page=checkout');}
-    $addon=isset($_POST['addon'])?1:0;$amount=6700+($addon?3700:0);
+    $addon=isset($_POST['addon'])?1:0;$addonIa=isset($_POST['addon_ia'])?1:0;$amount=6700+($addon?3700:0)+($addonIa?2700:0);
     $id=od_order_code();$code=bin2hex(random_bytes(24));$uuid=sprintf('%s-%s-%s-%s-%s',bin2hex(random_bytes(4)),bin2hex(random_bytes(2)),bin2hex(random_bytes(2)),bin2hex(random_bytes(2)),bin2hex(random_bytes(6)));
-    $p=od_orders_db();$p->prepare('INSERT INTO od_orders(id,public_code,buyer_email,addon,amount_cents) VALUES(?,?,?,?,?)')->execute([$id,$code,$email,$addon,$amount]);
+    $p=od_orders_db();$p->prepare('INSERT INTO od_orders(id,public_code,buyer_email,addon,addon_ia,amount_cents) VALUES(?,?,?,?,?,?)')->execute([$id,$code,$email,$addon,$addonIa,$amount]);
     try{$bn=trim(preg_replace('/\s+/u',' ',(string)($_POST['buyer_name']??''))??'');$bp=preg_replace('/\D/','',(string)($_POST['buyer_phone']??''));if(strlen($bp)>=12&&str_starts_with($bp,'55'))$bp=substr($bp,2);
         if($bn!==''&&strlen($bn)<=180&&preg_match('/^[1-9][0-9][2-9][0-9]{7,8}$/',$bp)){$p->exec('CREATE TABLE IF NOT EXISTS od_order_contacts (order_id TEXT PRIMARY KEY, buyer_name TEXT NOT NULL, buyer_phone TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)');$p->prepare('INSERT OR IGNORE INTO od_order_contacts(order_id,buyer_name,buyer_phone) VALUES(?,?,?)')->execute([$id,$bn,$bp]);}}catch(Throwable $e){}
     od_meta_capture_checkout($id);
@@ -78,6 +81,7 @@ function od_mp_start():never{
     $return='https://odontonegocios.com/rdc/?page=pedido&code='.$code;
     $items=[['title'=>'Odonto em Dia - kit documental e plataforma','unit_price'=>'67.00','quantity'=>1]];
     if($addon)$items[]=['title'=>'Autoinspecao 360 - modulo complementar','unit_price'=>'37.00','quantity'=>1];
+    if($addonIa)$items[]=['title'=>'Refinar com IA - modulo complementar','unit_price'=>'27.00','quantity'=>1];
     $payload=['type'=>'online','processing_mode'=>'manual','capture_mode'=>'automatic_async','total_amount'=>number_format($amount/100,2,'.',''),'external_reference'=>$id,'description'=>'Odonto em Dia','items'=>$items,'config'=>['online'=>['success_url'=>$return,'failure_url'=>$return,'pending_url'=>$return,'auto_return'=>'approved']]];
     if($email!=='')$payload['payer']=['email'=>$email];
     $result=od_mp_api('POST','/v1/orders',$payload,$uuid);

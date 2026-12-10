@@ -36,7 +36,12 @@ function od_ai_allowed(): bool {
     if(!user())return false;
     if(od_is_pilot((int)user()))return true; // conta de teste do proprietário
     $q=od_ai_schema()->prepare("SELECT 1 FROM od_upsell_orders WHERE user_id=? AND product='ia_refinar' AND status='paid' LIMIT 1");
-    $q->execute([(int)user()]);return $q->fetchColumn()!==false;
+    $q->execute([(int)user()]);if($q->fetchColumn()!==false)return true;
+    // Comprado como order bump no checkout do kit (od_orders.addon_ia).
+    try{
+        $e=od_orders_db()->prepare("SELECT 1 FROM od_entitlements e JOIN od_orders o ON o.id=e.order_id WHERE e.user_id=? AND e.status='active' AND (e.expires_at IS NULL OR e.expires_at>=CURRENT_TIMESTAMP) AND o.status='paid' AND o.addon_ia=1 LIMIT 1");
+        $e->execute([(int)user()]);return $e->fetchColumn()!==false;
+    }catch(Throwable $ex){return false;}
 }
 function od_ai_price_label(): string {return 'R$ '.number_format(OD_AI_PRICE_CENTS/100,2,',','.');}
 
