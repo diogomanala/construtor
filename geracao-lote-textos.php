@@ -12,6 +12,8 @@ declare(strict_types=1);
 /** Valores derivados das respostas, usados como trechos de frase. */
 function od_gl_context(array $a, array $clinic, array $profile): array {
     $chairs=max(1,(int)($clinic['chairs']??1));
+    $ex=is_array($a['extra']??null)?$a['extra']:[];
+    $e=static fn(string $k):string=>trim((string)($ex[$k]??''));
     $equipeMap=['dentistas'=>'cirurgiões-dentistas','asb'=>'auxiliares de saúde bucal','tsb'=>'técnicos em saúde bucal','recepcao'=>'recepção','limpeza'=>'profissionais de limpeza'];
     $equipe=[];foreach((array)($a['equipe']??[]) as $k)if(isset($equipeMap[$k]))$equipe[]=$equipeMap[$k];
     if(!$equipe)$equipe=['cirurgiões-dentistas'];
@@ -41,22 +43,25 @@ function od_gl_context(array $a, array $clinic, array $profile): array {
     ][$ster]??'O processamento dos instrumentais é realizado na própria clínica.';
     $limpezaTerc=($a['limpeza']??'propria')==='terceirizada';
     $limpeza=$limpezaTerc
-        ?'pela empresa de limpeza contratada [CONFIRMAR: nome da empresa], com acompanhamento da clínica'
+        ?($e('emp_limpeza')!==''?'pela empresa de limpeza contratada ('.$e('emp_limpeza').'), com acompanhamento da clínica':'pela empresa de limpeza contratada [CONFIRMAR: nome da empresa], com acompanhamento da clínica')
         :'pela equipe da própria clínica designada para a limpeza';
     $residuos=[
         'empresa'=>'A coleta externa dos resíduos de serviço de saúde é feita por empresa contratada [CONFIRMAR: nome da empresa, licença ambiental e frequência da coleta].',
         'publica'=>'A coleta externa é feita pelo serviço público municipal [CONFIRMAR: como a coleta de resíduos de serviço de saúde é solicitada e comprovada no município].',
         'definir'=>'[CONFIRMAR: quem faz a coleta externa dos resíduos de serviço de saúde, contrato e licença ambiental do prestador].',
     ][$a['residuos']??'definir']??'';
+    if($e('emp_residuos')!=='' && ($a['residuos']??'definir')!=='publica')$residuos='A coleta externa dos resíduos de serviço de saúde é feita pela empresa contratada: '.$e('emp_residuos').'. O contrato e a licença ambiental do prestador ficam arquivados com os registros da clínica.';
     $agua=[
         'laboratorio'=>'As análises da água são feitas por laboratório contratado [CONFIRMAR: nome do laboratório, pontos coletados e frequência definida pelo RT].',
         'definir'=>'[CONFIRMAR: se a clínica contrata análise da água, qual laboratório e com que frequência, conforme definição do RT].',
     ][$a['agua']??'definir']??'';
+    if($e('lab_agua')!=='')$agua='As análises da água são feitas pelo laboratório contratado: '.$e('lab_agua').'. Os pontos coletados e a frequência seguem a definição do RT.';
     $manut=[
         'empresa'=>'As manutenções são feitas por empresa contratada [CONFIRMAR: nome da empresa e equipamentos cobertos pelo contrato].',
         'autonomo'=>'As manutenções são feitas por técnico contratado sob demanda [CONFIRMAR: nome do técnico e forma de comprovação dos serviços].',
         'definir'=>'[CONFIRMAR: quem realiza as manutenções dos equipamentos e como os serviços são comprovados].',
     ][$a['manutencao']??'definir']??'';
+    if($e('emp_manutencao')!=='')$manut='As manutenções dos equipamentos são feitas por: '.$e('emp_manutencao').'. Cada serviço é comprovado por ordem de serviço ou relatório.';
     $servicos=trim((string)($profile['servicos']??''));
     if($servicos===''){$sv=od_gl_services_text((array)($a['servicos']??[]));if($sv!=='')$servicos=$sv;}
     $xray=!empty($clinic['has_xray']);$sed=!empty($clinic['has_sedation']);
@@ -89,6 +94,14 @@ function od_gl_context(array $a, array $clinic, array $profile): array {
         'sed'=>$sed,
         'xraySent'=>$xray?' A clínica realiza radiologia odontológica, que entra no escopo deste documento [CONFIRMAR: tipo de equipamento e se o processamento das imagens é digital ou químico].':'',
         'sedSent'=>$sed?' A clínica realiza procedimentos com sedação, que exigem atenção específica neste documento [CONFIRMAR: tipo de sedação e profissionais habilitados].':'',
+        'autoclave'=>$e('autoclave'),
+        'emergencia'=>$e('emergencia'),
+        'prestadores'=>array_filter([
+            'coleta de resíduos'=>($a['residuos']??'')!=='publica'?$e('emp_residuos'):'',
+            'manutenção de equipamentos'=>$e('emp_manutencao'),
+            'análise de água'=>$e('lab_agua'),
+            'limpeza'=>$limpezaTerc?$e('emp_limpeza'):'',
+        ],static fn($v)=>$v!==''),
         'areas'=>($chairs===1?'consultório':'consultórios').', recepção, sanitários'.($ster!=='terceirizada'?', área de processamento de materiais':'').' e área de guarda de resíduos',
     ];
 }
@@ -185,7 +198,7 @@ function od_gl_bank(array $x): array {
         'embalagem_desvios'=>'Pacote com embalagem danificada, úmida ou sem identificação volta para reprocessamento, com registro da ocorrência.',
     ];
     $b[11]=$pop('Área de processamento de materiais.','Profissionais capacitados para operar o equipamento ('.$x['apoio'].'), com supervisão do RT.')+[
-        'equipamento'=>'[CONFIRMAR: marca, modelo e número de série da autoclave].',
+        'equipamento'=>$x['autoclave']!==''?'Autoclave: '.$x['autoclave'].'.':'[CONFIRMAR: marca, modelo e número de série da autoclave].',
         'processo'=>'O ciclo segue as instruções do fabricante do equipamento e a rotina definida pelo RT [CONFIRMAR: ciclos utilizados conforme o manual].',
         'monitoramento'=>'Cada ciclo é acompanhado pelos indicadores definidos pelo RT [CONFIRMAR: indicadores usados e frequência de cada um].',
         'registros'=>'Os ciclos são registrados no controle de esterilização da plataforma. A liberação do material é feita pelo profissional responsável pelo processamento, conforme os critérios definidos pelo RT.',
@@ -209,7 +222,7 @@ function od_gl_bank(array $x): array {
         'residuos_ocorrencias'=>'Comprovantes de coleta e destinação ficam '.$reg.'. Acidentes e vazamentos são registrados e comunicados '.$x['aCoord'].'.',
     ];
     $b[15]=$pop('Toda a clínica.','Profissional exposto e '.$coord.'.','Imediatamente após qualquer exposição. A rotina é revisada '.$rev.'.')+[
-        'exposicao_canais'=>'[CONFIRMAR: serviço de saúde de referência para atendimento após exposição e telefone de contato].',
+        'exposicao_canais'=>$x['emergencia']!==''?'Serviço de referência para atendimento após exposição: '.$x['emergencia'].'.':'[CONFIRMAR: serviço de saúde de referência para atendimento após exposição e telefone de contato].',
         'exposicao_papeis'=>'O profissional exposto comunica o ocorrido imediatamente '.$x['aCoord'].', que orienta o encaminhamento ao serviço de referência.',
         'exposicao_registro'=>'A ocorrência é registrada com data, atividade e encaminhamento, em registro de acesso restrito, sem expor dados de pacientes.',
         'exposicao_revisao'=>$Coord.' acompanha o encaminhamento até a conclusão e revisa a rotina quando necessário.',
@@ -217,7 +230,7 @@ function od_gl_bank(array $x): array {
     $b[16]=$pop('Toda a clínica, com atenção '.$x['aoCons'].'.','Toda a equipe, conforme atribuições definidas no plano.')+[
         'urgencia_cenarios'=>'Intercorrências compatíveis com os atendimentos realizados na clínica, conforme avaliação do RT.'.($x['sed']?' Inclui as situações ligadas aos procedimentos com sedação.':'').' [CONFIRMAR: cenários definidos pelo RT].',
         'urgencia_equipe'=>'O cirurgião-dentista conduz o primeiro atendimento. A equipe de apoio aciona o serviço de emergência e organiza o espaço.',
-        'urgencia_contatos'=>'[CONFIRMAR: local do kit de emergência, telefones do serviço de emergência e do hospital de referência].',
+        'urgencia_contatos'=>$x['emergencia']!==''?'Serviço de referência para emergências: '.$x['emergencia'].'. [CONFIRMAR: local do kit de emergência].':'[CONFIRMAR: local do kit de emergência, telefones do serviço de emergência e do hospital de referência].',
         'urgencia_evidencias'=>'Treinamentos e conferências do kit de emergência ficam registrados '.$reg.'.',
     ];
     $b[17]=$pop('Toda a clínica.','Toda a equipe comunica. A análise fica com '.$coord.'.')+[
@@ -232,12 +245,15 @@ function od_gl_bank(array $x): array {
         'agua_resultados_pop'=>'Os laudos ficam '.$reg.' e são conferidos '.$x['porCoord'].'.',
         'agua_desvios_pop'=>'Resultado fora do esperado é comunicado ao RT, que define as ações. As ações ficam registradas junto ao laudo.',
     ];
+    $svc=array_values(array_filter([
+        $x['ster']!=='interna'?'processamento de materiais':'',
+        $x['limpezaTerc']?'limpeza':'',
+        'coleta de resíduos','manutenção de equipamentos','análise de água',
+    ]));
+    $faltam=array_values(array_filter($svc,static fn($k)=>!isset($x['prestadores'][$k])));
+    $nomeados=array_map(static fn($k)=>$x['prestadores'][$k].' ('.$k.')',array_values(array_filter($svc,static fn($k)=>isset($x['prestadores'][$k]))));
     $b[19]=$pop('Gestão administrativa da clínica.',$Coord.'.')+[
-        'terceiros_servicos'=>'Serviços contratados, a confirmar: '.implode(' ',array_filter([
-            $x['ster']!=='interna'?'processamento de materiais;':'',
-            $x['limpezaTerc']?'limpeza;':'',
-            'coleta de resíduos;','manutenção de equipamentos;','análise de água;',
-        ])).' [CONFIRMAR: nomes dos prestadores].',
+        'terceiros_servicos'=>($nomeados?'Prestadores contratados: '.implode('; ',$nomeados).'.':'').($faltam?($nomeados?' ':'').'Serviços contratados, a confirmar: '.implode('; ',$faltam).'. [CONFIRMAR: '.($nomeados?'nome dos demais prestadores':'nomes dos prestadores').'].':''),
         'terceiros_requisitos'=>'Para cada prestador: contrato vigente e documentos exigidos para o serviço, como licenças e comprovantes [CONFIRMAR: documentos exigidos de cada prestador].',
         'terceiros_gestao'=>$Coord.' confere os contratos e solicita os comprovantes.',
         'terceiros_pendencias'=>'Os vencimentos de contratos e licenças são controlados em lista única, conferida '.$rev.'.',

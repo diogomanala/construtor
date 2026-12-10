@@ -188,10 +188,18 @@ function od_ai_refine(): never {
         ."4. Não cite artigos, normas ou resoluções. Não diga que a clínica está em conformidade, aprovada, regular ou certificada, nem garanta resultado.\n"
         ."5. Não prescreva conduta clínica. Quando a decisão técnica for do RT, diga que a definição é do RT ou segue as instruções do fabricante.\n"
         ."6. Use no máximo 900 caracteres. Não use travessão.";
-    $userMsg='Documento: '.$doc['title']."\nCampo: ".$field['label']."\nOrientação do campo: ".$field['hint']."\nPerfil de funcionamento (sem dados de identificação): ".implode('; ',$perfil)."\nPedido: ".$modes[$mode]."\nTexto atual do campo:\n".($current!==''?od_ai_strip($current,$c,$profile):'(vazio, escreva uma primeira versão)');
+    // Nomes de prestadores, equipamento e serviço de referência informados pela clínica
+    // não vão para a IA: viram marcadores e são devolvidos ao texto na resposta.
+    $ph=[];$currentAi=$current;
+    try{$ex=(array)(od_gl_saved_answers((int)$c['id'])['extra']??[]);}catch(Throwable $e){$ex=[];}
+    $ex=array_values(array_filter(array_map(static fn($v)=>trim((string)$v),$ex),static fn($v)=>mb_strlen($v)>=3));
+    usort($ex,static fn($a,$b)=>mb_strlen($b)<=>mb_strlen($a));
+    foreach($ex as $v){if(mb_stripos($currentAi,$v)===false)continue;$tok='[DADO '.chr(65+count($ph)).']';$currentAi=str_ireplace($v,$tok,$currentAi);$ph[$tok]=$v;}
+    $userMsg='Documento: '.$doc['title']."\nCampo: ".$field['label']."\nOrientação do campo: ".$field['hint']."\nPerfil de funcionamento (sem dados de identificação): ".implode('; ',$perfil)."\nPedido: ".$modes[$mode]."\nTexto atual do campo:\n".($current!==''?od_ai_strip($currentAi,$c,$profile):'(vazio, escreva uma primeira versão)');
     $r=od_ai_call($system,$userMsg);
     if(!$r['ok']||$r['text']===''){error_log('[Odonto IA] falha HTTP '.$r['status'].' '.$r['error']);$fail('A IA não respondeu agora. Seu texto não foi alterado. Tente de novo em instantes.',502);}
     $text=str_replace(["\u{2014}","\u{2013}"],[',','-'],$r['text']);
+    if($ph)$text=str_replace(array_keys($ph),array_values($ph),$text);
     $text=mb_substr($text,0,1500);
     if(preg_match('~(conformidade|aprovad|certificad|garant|homologad|\bart\.|artigo|resolução|\bRDC\b|\bNR-?\d)~iu',$text))$fail('A sugestão trouxe termos que a plataforma não permite (como aprovação ou citação de norma). Tente de novo ou ajuste o pedido.',422);
     preg_match_all('~\d+~',$text,$nums);preg_match_all('~\d+~',$current.' '.(int)$c['chairs'],$allowedNums);

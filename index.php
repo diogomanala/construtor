@@ -33,14 +33,14 @@ function h(string $page,bool $showHeading=true):void {
  $primary=['painel'=>'Início','documentos'=>'Documentos','rotinas'=>'Rotinas','clinica'=>'Minha clínica'];
  $menu=[
   'COMECE AQUI'=>['painel'=>'Início','treinamento'=>'Treinamento em vídeo','trilha'=>'Trilha de primeiros passos'],
-  'DOCUMENTOS'=>['gerar-documentos'=>'Gerar documentos (novo)','ia-refinar'=>'Refinar com IA','documentos'=>'Biblioteca completa','meus-documentos'=>'Minhas versões','pasta-documental'=>'Pasta para impressão','acervo-visual'=>'Materiais ilustrados'],
+  'DOCUMENTOS'=>['gerar-documentos'=>'Gerar documentos (novo)','pendencias'=>'Pendências para completar','ia-refinar'=>'Refinar com IA','documentos'=>'Biblioteca completa','meus-documentos'=>'Minhas versões','pasta-documental'=>'Pasta para impressão','acervo-visual'=>'Materiais ilustrados'],
   'ROTINAS'=>['registros-limpeza'=>'Limpeza','registros-esterilizacao'=>'Esterilização','registros-manutencao'=>'Manutenção','registros-epi'=>'EPIs'],
   'ACOMPANHAMENTO'=>['acompanhamento'=>'Temas e pendências','inspecao'=>'Autoavaliação','auto360'=>'Autoinspeção 360'],
   'MINHA CLÍNICA'=>['unidades'=>'Meus consultórios','clinica'=>'Visão geral','dados-compartilhados'=>'Cadastro da clínica','perfil-operacional'=>'Atividades da clínica','identidade'=>'Identidade visual','boas-vindas'=>'Mapa da unidade','minisite'=>'Meu mini site (bônus)'],
   'CONTA'=>['minha-senha'=>'Minha senha','suporte'=>'Suporte','sair'=>'Sair']
  ];
  if((int)(user()??0)===1 && od_is_pilot((int)user()))$menu['GESTÃO']=['auditoria-comercial'=>'Auditoria comercial','leads-diagnostico'=>'Leads do diagnóstico'];
- echo '<!doctype html><html lang="pt-BR"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=9"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.esc($page).' | Odonto em Dia</title><link rel="stylesheet" href="style.css?v=doc1"><link rel="stylesheet" href="document-engine.css?v=10"><link rel="stylesheet" href="member-shell.css?v=2"><link rel="stylesheet" href="member-training.css?v=1"><link rel="stylesheet" href="clinic-branding.css?v=2"><link rel="stylesheet" href="guided-ux.css?v=3"><link rel="stylesheet" href="legal-review.css?v=1"><link rel="stylesheet" href="steril-inline.css?v=5"><link rel="stylesheet" href="pasta-documental.css?v=1"><link rel="stylesheet" href="reference-gallery.css?v=1"><link rel="stylesheet" href="assets/auto360-premium.css?v=1"><link rel="stylesheet" href="assets/app-tour.css?v=1"><link rel="stylesheet" href="assets/geracao-lote.css?v=1"><meta name="od-tour-user-id" content="'.(int)(user() ?? 0).'">'.od_meta_pixel_head($active).'</head><body>'.($active==='checkout'?'<div class="od-deadline-strip" role="note" style="background:#0c705f;color:#fff;text-align:center;font:600 13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:8px 14px;letter-spacing:.01em">Prazo de adequação à RDC 1.002 termina em dezembro de 2026</div>':'');
+ echo '<!doctype html><html lang="pt-BR"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=9"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.esc($page).' | Odonto em Dia</title><link rel="stylesheet" href="style.css?v=doc1"><link rel="stylesheet" href="document-engine.css?v=10"><link rel="stylesheet" href="member-shell.css?v=2"><link rel="stylesheet" href="member-training.css?v=1"><link rel="stylesheet" href="clinic-branding.css?v=2"><link rel="stylesheet" href="guided-ux.css?v=3"><link rel="stylesheet" href="legal-review.css?v=1"><link rel="stylesheet" href="steril-inline.css?v=5"><link rel="stylesheet" href="pasta-documental.css?v=1"><link rel="stylesheet" href="reference-gallery.css?v=1"><link rel="stylesheet" href="assets/auto360-premium.css?v=1"><link rel="stylesheet" href="assets/app-tour.css?v=1"><link rel="stylesheet" href="assets/geracao-lote.css?v=2"><meta name="od-tour-user-id" content="'.(int)(user() ?? 0).'">'.od_meta_pixel_head($active).'</head><body>'.($active==='checkout'?'<div class="od-deadline-strip" role="note" style="background:#0c705f;color:#fff;text-align:center;font:600 13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:8px 14px;letter-spacing:.01em">Prazo de adequação à RDC 1.002 termina em dezembro de 2026</div>':'');
  echo '<header class="top member-header"><div class="member-header-inner"><a class="brand member-brand" href="?page='.($authenticated?'painel':'inicio').'" aria-label="Odonto em Dia, '.($authenticated?'painel':'início').'"><img class="member-brand-mark" src="assets/favicon.svg?v=9" width="38" height="38" alt=""><span class="member-brand-word">odonto<span>emdia</span><small>GESTÃO DOCUMENTAL</small></span></a>';
  if($authenticated){
   echo '<div class="member-header-actions"><nav class="member-primary" aria-label="Acesso rápido">';
@@ -79,6 +79,7 @@ require_once __DIR__.'/legal-review.php';
 require_once __DIR__.'/document-engine.php';
 require_once __DIR__.'/geracao-lote.php';
 require_once __DIR__.'/ia-refinar.php';
+require_once __DIR__.'/pendencias.php';
 require_once __DIR__.'/steril-visual.php';
 require_once __DIR__.'/steril-inline.php';
 require_once __DIR__.'/illustrated-guides.php';
@@ -153,6 +154,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   if($act==='steril_visual_save'){flash('O quadro antigo foi substituído por um guia visual dentro do POP 08.');redirect('?page=editar&id=11#odx-esteril-visual');}
    if($act==='premium_save')odx_post();
   if($act==='autogen_run')od_gl_post();
+  if($act==='pend_save')od_pend_post();
   if($act==='ai_refine')od_ai_refine();
   if($act==='ai_buy')od_ai_buy();
   if($act==='ai_test')od_ai_test();
@@ -207,6 +209,7 @@ if($page==='leads-diagnostico')od_diag_admin_page();
  if($page==='pasta-impressao')od_pasta_print();
  if($page==='editar')odx_page();
  if($page==='gerar-documentos')od_gl_page();
+ if($page==='pendencias')od_pend_page();
  if($page==='ia-refinar')od_ai_page();
  if($page==='ia-status')od_ai_status_page();
 if($page==='documentos')odx_library();

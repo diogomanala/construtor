@@ -26,6 +26,28 @@ function od_gl_questions(): array {
     ];
 }
 
+/** Etapa opcional: dados que só a clínica sabe. Texto curto, guardado só na plataforma. */
+function od_gl_extra_fields(): array {
+    return [
+        'emp_residuos'=>['label'=>'Empresa que recolhe os resíduos de saúde','ph'=>'Ex.: Ambiental Saúde, coleta quinzenal','hint'=>'Nome da empresa e, se souber, a frequência da coleta.'],
+        'emp_manutencao'=>['label'=>'Empresa ou técnico da manutenção dos equipamentos','ph'=>'Ex.: TecDental Manutenção, contrato anual'],
+        'autoclave'=>['label'=>'Autoclave da clínica','ph'=>'Ex.: marca, modelo e número de série','hint'=>'Está na etiqueta do equipamento.'],
+        'lab_agua'=>['label'=>'Laboratório que analisa a água dos equipos','ph'=>'Ex.: Laboratório Analisa, semestral'],
+        'emp_limpeza'=>['label'=>'Empresa de limpeza contratada','ph'=>'Ex.: Limpa Bem Serviços','hint'=>'Deixe em branco se a limpeza é feita pela equipe da clínica.'],
+        'emergencia'=>['label'=>'Serviço de referência para emergências e telefone','ph'=>'Ex.: Hospital Central, (11) 0000-0000','hint'=>'Para onde a equipe encaminha em caso de urgência ou acidente com material biológico.'],
+    ];
+}
+
+/** Limpa um texto livre curto: sem HTML, sem colchetes, sem travessão, até 120 caracteres. */
+function od_gl_clean_text(mixed $v): string {
+    if(!is_string($v))return '';
+    $v=strip_tags($v);
+    $v=str_replace(['[',']','{','}','<','>',"\u{2014}","\u{2013}"],['','','','','','',',','-'],$v);
+    $v=trim(preg_replace('~\s+~u',' ',$v)??'');
+    $v=rtrim($v,' .;,');
+    return mb_substr($v,0,120);
+}
+
 function od_gl_schema(): PDO {
     $db=db();
     $db->exec("CREATE TABLE IF NOT EXISTS od_autogen_runs (clinic_id INTEGER PRIMARY KEY, answers_json TEXT NOT NULL DEFAULT '{}', result_json TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)");
@@ -48,6 +70,9 @@ function od_gl_read_answers(array $src, array $fallback): array {
     $a['chairs']=($chairs===false||$chairs<1||$chairs>200)?1:$chairs;
     $a['has_xray']=!empty($src['has_xray'])?1:0;
     $a['has_sedation']=!empty($src['has_sedation'])?1:0;
+    $extra=[];$srcExtra=is_array($src['extra']??null)?$src['extra']:(is_array($fallback['extra']??null)&&!isset($src['chairs'])?$fallback['extra']:[]);
+    foreach(array_keys(od_gl_extra_fields()) as $k){$t=od_gl_clean_text($srcExtra[$k]??'');if($t!=='')$extra[$k]=$t;}
+    $a['extra']=$extra;
     return $a;
 }
 
@@ -138,6 +163,13 @@ function od_gl_interview(array $c, array $answers, string $action, bool $demo): 
         }
         echo '</div></fieldset>';
     }
+    $ex=(array)($answers['extra']??[]);$filledEx=count($ex);
+    echo '<fieldset class="od-gl-q od-gl-extra"><legend><em>13</em>Dados que só você sabe <span class="od-gl-optional">Opcional</span></legend>';
+    echo '<p class="od-gl-extra-intro">Cada resposta preenche vários documentos de uma vez e tira trechos [CONFIRMAR] da revisão. Pode deixar em branco e completar depois na tela de Pendências.</p><div class="od-gl-extra-grid">';
+    foreach(od_gl_extra_fields() as $k=>$f){
+        echo '<label class="od-gl-field"><span>'.esc($f['label']).'</span><input type="text" name="extra['.esc($k).']" maxlength="120" autocomplete="off" placeholder="'.esc($f['ph']).'" value="'.esc((string)($ex[$k]??'')).'">'.(!empty($f['hint'])?'<small>'.esc($f['hint']).'</small>':'').'</label>';
+    }
+    echo '</div><p class="od-gl-extra-privacy">Esses dados ficam só na sua conta. Não são enviados ao Refinar com IA. Não escreva dados de pacientes aqui.</p></fieldset>';
     echo '</div><div class="od-gl-submit"><button type="submit" class="od-gl-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>Gerar meus 30 documentos</button><small>Os textos são sugestões administrativas. Não representam aprovação sanitária.</small></div></form></div>';
     echo '<script src="assets/geracao-lote.js?v=1" defer></script>';
 }
@@ -158,9 +190,9 @@ function od_gl_result(array $c, array $run, bool $animate, bool $demo, string $a
         echo '<div class="od-gl-paper"><small>'.esc($r['sample_label']).'</small><p data-gl-text>'.od_gl_mark(esc($r['sample'])).'</p><i></i><i></i></div>';
         echo '<div class="od-gl-card-foot"><span>'.(int)$r['filled'].' campos</span>'.($r['confirm']?'<span class="od-gl-pill-warn">'.(int)$r['confirm'].' a confirmar</span>':'').($r['kept']?'<span class="od-gl-pill-kept">'.(int)$r['kept'].' mantidos</span>':'').'</div></'.$end.'>';
     }
-    echo '</div><section class="od-gl-next" data-gl-next><div><span class="od-gl-kicker">PRÓXIMO PASSO</span><h2>Agora é com você e com o RT</h2><ul><li>Os trechos em <mark class="od-gl-confirm">[CONFIRMAR: ...]</mark> pedem um dado que só a clínica tem, como nomes de empresas, produtos e datas.</li><li>Em cada documento, confira os campos e marque “Conferi e confirmei esta informação”.</li>'.($kept?'<li>'.(int)$kept.' campos que você já tinha escrito foram mantidos como estavam.</li>':'').'<li>Os textos são minutas. Nenhum deles representa aprovação sanitária.</li></ul></div><div class="od-gl-next-actions">';
+    echo '</div><section class="od-gl-next" data-gl-next><div><span class="od-gl-kicker">PRÓXIMO PASSO</span><h2>Agora é com você e com o RT</h2><ul><li>Os trechos em <mark class="od-gl-confirm">[CONFIRMAR: ...]</mark> pedem um dado que só a clínica tem, como nomes de empresas, produtos e datas.'.($demo?'':' Responda todos de uma vez na tela de Pendências.').'</li><li>Em cada documento, confira os campos e marque “Conferi e confirmei esta informação”.</li>'.($kept?'<li>'.(int)$kept.' campos que você já tinha escrito foram mantidos como estavam.</li>':'').'<li>Os textos são minutas. Nenhum deles representa aprovação sanitária.</li></ul></div><div class="od-gl-next-actions">';
     if($demo)echo '<a class="od-gl-go" href="?page=inicio#oferta">Quero isso na minha clínica</a><a class="od-gl-ghost" href="'.esc($againUrl).'">Refazer a demonstração</a>';
-    else echo '<a class="od-gl-go" href="?page=editar&id='.(int)($first??3).'">Revisar o primeiro documento</a><a class="od-gl-ghost" href="'.esc($againUrl).'">Alterar respostas e gerar de novo</a>';
+    else echo ($confirm?'<a class="od-gl-go" href="?page=pendencias">Completar pendências agora</a><a class="od-gl-ghost" href="?page=editar&id='.(int)($first??3).'">Revisar o primeiro documento</a>':'<a class="od-gl-go" href="?page=editar&id='.(int)($first??3).'">Revisar o primeiro documento</a>').'<a class="od-gl-ghost" href="'.esc($againUrl).'">Alterar respostas e gerar de novo</a>';
     echo '</div></section></div><script src="assets/geracao-lote.js?v=1" defer></script>';
 }
 
