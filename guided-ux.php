@@ -152,8 +152,34 @@ function od_guided_dashboard_page(): never {
     ['suporte','info','Falar com o suporte','Dúvida ou problema? Respondemos por e-mail.']
   ] as [$url,$icon,$title,$desc])echo '<a href="?page='.$url.'" class="od-ui-shortcut"><span class="od-ui-shortcut-icon">'.od_ui_icon($icon).'</span><strong>'.esc($title).'</strong><small>'.esc($desc).'</small><span class="od-ui-shortcut-go">'.od_ui_icon('arrow').'</span></a>';
   echo '</div></section>';
+  echo '<section class="od-ui-section"><div class="od-ui-section-head"><div><span class="od-ui-kicker">BÔNUS DO KIT</span><h2>Seus bônus</h2></div></div><div class="od-ui-bonus-grid">';
+  echo '<a class="od-ui-atlas-card" href="?page=atlas"><img src="assets/atlas-visual-thumb.webp" width="120" height="170" alt="Capa do Atlas Visual da RDC 1.002/2025" loading="lazy" decoding="async"><span><span class="od-ui-kicker">PDF PARA CONSULTA E TREINAMENTO</span><strong>Atlas Visual da RDC 1.002/2025</strong><small>40 guias visuais, cada um com os artigos da norma. Use na revisão com o RT e no treinamento da equipe.</small><b>Abrir o Atlas '.od_ui_icon('arrow').'</b></span></a>';
   echo '<a class="od-ui-bonus" href="/login?next=%2Fmeu-site" target="_blank" rel="noopener"><span class="od-ui-kicker">BÔNUS DO KIT</span><strong>Mini site da clínica</strong><small>Um site simples com especialidades e contatos, pronto para o celular.</small><b>Criar meu mini site '.od_ui_icon('arrow').'</b></a>';
+  echo '</div></section>';
   echo '<p class="od-ui-disclaimer">'.od_ui_icon('info').' A trilha mostra o uso da plataforma, não a conformidade sanitária. A aprovação dos documentos depende do responsável técnico e das autoridades competentes.</p></div>';
+  foot();exit;
+}
+/** Bônus do kit: Atlas Visual da RDC 1.002/2025 (PDF, 40 guias). Liga cada passo da trilha aos guias que ajudam nele. */
+function od_atlas_trail_map(): array {
+  return [
+    ['atlas-passo-3','3','Complete o que só você sabe','pendencias',[['10','Três modelos de processamento'],['25','Autoclave e organização da carga'],['32','Transporte e terceirização'],['38','Resíduos odontológicos']]],
+    ['atlas-passo-4','4','Revise com o responsável técnico','meus-documentos',[['02','Responsabilidade técnica'],['13','Classificação de risco dos DM'],['33','Série de documentos (SDBPF)']]],
+    ['atlas-passo-5','5','Imprima a pasta documental','pasta-documental',[['29','Arquivo e rastreabilidade'],['34','Pasta de evidências da clínica']]],
+    ['atlas-passo-6','6','Use no dia a dia','rotinas',[['09','Superfícies e acessibilidade'],['27','Rotina dos testes da autoclave'],['28','Registro de cada carga'],['35','Capacitação e proteção da equipe'],['39','Equipamentos e manutenção']]],
+  ];
+}
+function od_guided_atlas_page(): never {
+  h('Atlas Visual',false);
+  echo '<div class="od-ui-page od-ui-narrow"><header class="od-ui-simple-head"><a href="?page=painel" class="od-ui-back">Início / Bônus do kit / Atlas Visual</a><h1>Atlas Visual da RDC 1.002/2025</h1><p>40 guias visuais em PDF para consultar a norma e treinar a equipe. Cada guia traz os artigos de referência, um quadro “Na prática” e um “Ponto de atenção”.</p></header>';
+  echo '<section class="od-ui-atlas-hero"><img src="assets/atlas-visual-thumb.webp" width="160" height="226" alt="Capa do Atlas Visual da RDC 1.002/2025" decoding="async"><div><ul><li>'.od_ui_icon('check').' Estrutura do serviço, processamento de materiais, monitoramento, documentação e segurança</li><li>'.od_ui_icon('check').' Índice clicável: toque no título para ir direto ao guia</li><li>'.od_ui_icon('check').' Bom para imprimir ou deixar no celular da equipe</li></ul><a class="od-ui-action" href="?page=baixar-atlas">Baixar o Atlas em PDF '.od_ui_icon('arrow').'</a><small>PDF, 43 páginas, cerca de 2,5 MB.</small></div></section>';
+  echo '<section class="od-ui-section"><div class="od-ui-section-head"><div><span class="od-ui-kicker">USE JUNTO COM A TRILHA</span><h2>Qual guia abrir em cada passo</h2></div><a href="?page=trilha" class="od-ui-textlink">Ver minha trilha '.od_ui_icon('arrow').'</a></div><div class="od-ui-atlas-map">';
+  foreach(od_atlas_trail_map() as [$anchor,$num,$title,$route,$guides]){
+    echo '<article id="'.esc($anchor).'" class="od-ui-atlas-step"><header><span>PASSO '.esc($num).'</span><strong>'.esc($title).'</strong><a class="od-ui-textlink" href="?page='.esc($route).'">Ir para o passo '.od_ui_icon('arrow').'</a></header><ul>';
+    foreach($guides as [$g,$t])echo '<li><b>Guia '.esc($g).'</b> '.esc($t).'</li>';
+    echo '</ul></article>';
+  }
+  echo '</div></section>';
+  echo '<div class="od-ui-help-note">'.od_ui_icon('info').' O Atlas é um material educativo, não é certificação nem garantia de aprovação em inspeção. Consulte a norma e valide a aplicação com o responsável técnico.</div></div>';
   foot();exit;
 }
 function od_guided_trail_page(): never {
@@ -187,7 +213,8 @@ function od_guided_rotinas_page(): never {
     ['registros-manutencao','wrench','Manutenção','Acompanhe equipamentos, serviços e verificações realizadas.','Equipamentos'],
     ['registros-epi','users','Entrega e orientação de EPI','Registre entregas, orientações e ocorrências da equipe.','Equipe']
   ] as [$route,$icon,$title,$desc,$tag])echo '<a class="od-ui-operational-card" href="?page='.$route.'"><span class="od-ui-operational-symbol">'.od_ui_icon($icon).'</span><small>'.esc($tag).'</small><h2>'.esc($title).'</h2><p>'.esc($desc).'</p><span>Abrir controle '.od_ui_icon('arrow').'</span></a>';
-  echo '</div><div class="od-ui-help-note">'.od_ui_icon('info').' Estes quatro controles são os registros digitais disponíveis agora. Outros assuntos possuem minutas e orientações na biblioteca, mas não necessariamente um formulário de registro próprio.</div></div>';foot();exit;
+  echo '</div><a class="od-ui-atlas-strip" href="?page=atlas#atlas-passo-6">'.od_ui_icon('book').'<span><strong>Treine a equipe antes de registrar</strong><small>O Atlas Visual (bônus) tem guias de superfícies, testes da autoclave, registro de carga, manutenção e EPI.</small></span><b>Ver os guias '.od_ui_icon('arrow').'</b></a>';
+  echo '<div class="od-ui-help-note">'.od_ui_icon('info').' Estes quatro controles são os registros digitais disponíveis agora. Outros assuntos possuem minutas e orientações na biblioteca, mas não necessariamente um formulário de registro próprio.</div></div>';foot();exit;
 }
 function od_guided_groups_page(): never {
   $c=clinic();if(!$c){http_response_code(403);exit('Acesso necessário');}
