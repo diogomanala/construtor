@@ -200,6 +200,7 @@ if($page==='logo-clinica')od_brand_logo();
 if($page==='auditoria-comercial')od_commercial_audit_page();
 if($page==='leads-diagnostico')od_diag_admin_page();
 if($page==='pedidos')od_adm_orders_page();
+if($page==='chamados')od_support_admin_page();
  if($page==='trilha')od_guided_trail_page();
  if($page==='acervo-visual')od_reference_gallery_page();
   if($page==='kits-bancada'){flash('As bancadas ilustradas estão em revisão de qualidade visual.');redirect('?page=documentos');}

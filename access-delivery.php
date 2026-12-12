@@ -40,25 +40,34 @@ function od_access_config():array{
     ];
 }
 function od_access_send(string $recipient,string $subject,string $body):bool{
+    return od_access_send_via($recipient,$subject,$body)!=='';
+}
+/** Envia por Resend (dominio verificado) e cai para mail() se preciso. Retorna 'resend', 'mail' ou '' (falha). */
+function od_access_send_via(string $recipient,string $subject,string $body,string $replyTo='',string $fromName='Odonto em Dia',string $fromLocal='acesso'):string{
     $cfg=od_access_config();
-    if(!filter_var($recipient,FILTER_VALIDATE_EMAIL))return false;
+    if(!filter_var($recipient,FILTER_VALIDATE_EMAIL))return '';
+    $replyTo=filter_var($replyTo,FILTER_VALIDATE_EMAIL)?$replyTo:'';
+    $fromName=trim(preg_replace('/[\r\n<>"]+/','',$fromName)??'')?:'Odonto em Dia';
+    $fromLocal=preg_match('/^[a-z0-9._-]{1,40}$/D',$fromLocal)?$fromLocal:'acesso';
     if(strlen($cfg['resend_key'])>20 && function_exists('curl_init')){
-        $payload=['from'=>'Odonto em Dia <acesso@notificacoes.odontonegocios.com>','to'=>[$recipient],
+        $payload=['from'=>$fromName.' <'.$fromLocal.'@notificacoes.odontonegocios.com>','to'=>[$recipient],
                   'subject'=>$subject,'text'=>$body];
+        if($replyTo!=='')$payload['reply_to']=$replyTo;
         $ch=curl_init('https://api.resend.com/emails');
         curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>json_encode($payload,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR),
           CURLOPT_HTTPHEADER=>['Authorization: Bearer '.$cfg['resend_key'],'Content-Type: application/json'],
           CURLOPT_RETURNTRANSFER=>true,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>15,CURLOPT_SSL_VERIFYPEER=>true]);
         $response=curl_exec($ch);$status=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);
-        if($status>=200&&$status<300)return true;
+        if($status>=200&&$status<300)return 'resend';
         error_log('[Odonto] Resend delivery rejected (HTTP '.$status.')');
     }
-    if(!$cfg['mail_fallback'])return false;
+    if(!$cfg['mail_fallback'])return '';
     $safeFrom=filter_var($cfg['from'],FILTER_VALIDATE_EMAIL)?$cfg['from']:'contato@odontonegocios.com';
     $headers=['MIME-Version'=>'1.0','Content-Type'=>'text/plain; charset=UTF-8',
-        'From'=>'Odonto em Dia <'.$safeFrom.'>'];
-    try{return @mail($recipient,mb_encode_mimeheader($subject,'UTF-8','B',"\r\n"),$body,$headers,'-f'.$safeFrom);}
-    catch(Throwable $e){error_log('[Odonto] PHP mail unavailable');return false;}
+        'From'=>mb_encode_mimeheader($fromName,'UTF-8','B',"\r\n").' <'.$safeFrom.'>'];
+    if($replyTo!=='')$headers['Reply-To']=$replyTo;
+    try{return @mail($recipient,mb_encode_mimeheader($subject,'UTF-8','B',"\r\n"),$body,$headers,'-f'.$safeFrom)?'mail':'';}
+    catch(Throwable $e){error_log('[Odonto] PHP mail unavailable');return '';}
 }
 /**
  * Reserva um unico envio por pedido. Reenvios somente apos 15 minutos, no maximo

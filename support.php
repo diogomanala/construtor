@@ -13,6 +13,21 @@ function od_support_categories():array {
     ];
 }
 
+function od_support_recipient(string $default):string {
+    $to=defined('OD_SUPPORT_TO')?(string)OD_SUPPORT_TO:(string)(getenv('OD_SUPPORT_TO')?:'');
+    return filter_var($to,FILTER_VALIDATE_EMAIL)?$to:$default;
+}
+
+/** Avisa a equipe pelo mesmo canal do e-mail de acesso (Resend, com mail() de reserva). */
+function od_support_notify(int $id,string $title,string $body,string $replyTo,string $to):string {
+    try {
+        return od_access_send_via($to,'[Odonto em Dia] Suporte #'.$id.' - '.$title,$body,$replyTo,'Suporte Odonto em Dia','suporte');
+    } catch(Throwable $e) {
+        error_log('[Odonto suporte] Falha ao notificar o chamado '.$id.': '.get_class($e));
+        return '';
+    }
+}
+
 function od_support_db():PDO {
     $p=db();
     $p->exec("CREATE TABLE IF NOT EXISTS od_support_tickets (
@@ -82,24 +97,13 @@ function od_support_post():never {
         ."E-mail de resposta: ".$email."\r\n"
         ."Enviado em: ".date('d/m/Y H:i:s')."\r\n"
         ."\r\nMENSAGEM:\r\n".$message."\r\n\r\n"
-        ."Responda diretamente a este e-mail para atender a solicitação.\r\n";
-    $headers=[
-        'MIME-Version'=>'1.0',
-        'Content-Type'=>'text/plain; charset=UTF-8',
-        'From'=>'Odonto em Dia <notificacoes@odontonegocios.com>',
-        'Reply-To'=>$email,
-    ];
-    $emailSubject=mb_encode_mimeheader('[Odonto em Dia] Suporte #'.$id.' - '.$categories[$category], 'UTF-8', 'B', "\r\n");
-    $queued=false;
-    try {
-        $queued=mail('titecweb@gmail.com',$emailSubject,$body,$headers);
-    } catch(Throwable $e) {
-        error_log('[Odonto suporte] Falha na tentativa de envio do chamado '.$id);
-    }
-    $db->prepare('UPDATE od_support_tickets SET email_status=? WHERE id=?')->execute([$queued?'queued':'failed',$id]);
-    flash($queued
-        ?'Solicitação #'.$id.' registrada. O envio do e-mail de suporte foi iniciado.'
-        :'Solicitação #'.$id.' registrada, mas não foi possível notificar a equipe. Tente novamente mais tarde.');
+        ."Responda diretamente a este e-mail para atender a solicitação.\r\n"
+        ."Todos os chamados também ficam em https://odontonegocios.com/rdc/?page=chamados\r\n";
+    // Destino padrão dos avisos; OD_SUPPORT_TO no arquivo privado de configuração substitui.
+    $supportDefault=('titecweb@gmail.com');
+    $via=od_support_notify($id,$categories[$category].' - '.$subject,$body,$email,od_support_recipient($supportDefault));
+    $db->prepare('UPDATE od_support_tickets SET email_status=? WHERE id=?')->execute([$via!==''?$via:'failed',$id]);
+    flash('Solicitação #'.$id.' recebida. Nossa equipe vai responder no e-mail '.$email.'.');
     redirect('?page=suporte');
 }
 
@@ -123,11 +127,31 @@ function od_support_page():never {
     if($tickets){
         echo '<section class="od-support-history"><h2>Suas últimas solicitações</h2><div class="od-support-history-list">';
         foreach($tickets as $t){
-            $ok=$t['email_status']==='queued';
-            echo '<div class="od-support-ticket"><span class="od-support-ticket-number">#'.(int)$t['id'].'</span><div><strong>'.esc($t['subject']).'</strong><small>'.esc($t['created_at']).'</small></div><span class="od-support-status '.($ok?'is-queued':'is-failed').'">'.($ok?'Envio iniciado':'Envio não confirmado').'</span></div>';
+            echo '<div class="od-support-ticket"><span class="od-support-ticket-number">#'.(int)$t['id'].'</span><div><strong>'.esc($t['subject']).'</strong><small>'.esc($t['created_at']).'</small></div><span class="od-support-status is-queued">Recebida</span></div>';
         }
         echo '</div></section>';
     }
     echo '</div>';
     foot();exit;
+}
+
+/** Lista de chamados para o proprietário (somente leitura). Mostra também os que o aviso por e-mail não entregou. */
+function od_support_admin_page():never {
+    if(!user()){redirect('?page=entrar');}
+    if((int)user()!==1||!od_is_pilot((int)user())){http_response_code(403);exit('Acesso restrito.');}
+    $rows=od_support_db()->query('SELECT * FROM od_support_tickets ORDER BY id DESC LIMIT 100')->fetchAll(PDO::FETCH_ASSOC);
+    $cats=od_support_categories();
+    $label=['resend'=>'Aviso enviado (Resend)','mail'=>'Aviso enviado (servidor)','queued'=>'Aviso pelo método antigo (sem garantia de entrega)','failed'=>'Aviso não enviado','pending'=>'Aviso não enviado'];
+    h('Chamados',false);
+    echo '<div class="od-launch od-adm"><a href="?page=painel">← Voltar ao painel</a><span class="od-launch-kicker">ACESSO RESTRITO AO PROPRIETÁRIO · SOMENTE LEITURA</span><h1>Chamados de suporte</h1>';
+    echo '<p>Últimos 100 chamados, do mais novo para o mais antigo. Horário do servidor (UTC). Para responder, clique no e-mail do cliente.</p>';
+    if(!$rows){echo '<p><strong>Nenhum chamado registrado.</strong></p></div>';foot();exit;}
+    foreach($rows as $r){
+        $st=(string)$r['email_status'];
+        $mailto='mailto:'.rawurlencode((string)$r['email']).'?subject='.rawurlencode('Re: Suporte #'.(int)$r['id'].' - '.(string)$r['subject']);
+        echo '<section class="card" style="margin:0 0 14px"><h2 style="margin:0 0 6px">#'.(int)$r['id'].' · '.esc((string)$r['subject']).'</h2>'
+            .'<p style="margin:0 0 8px;font-size:13.5px;color:#5c7476">'.esc((string)$r['created_at']).' · '.esc($cats[$r['category']]??(string)$r['category']).' · '.esc((string)$r['clinic_name']).' · <a href="'.esc($mailto).'">'.esc((string)$r['email']).'</a> · '.esc($label[$st]??$st).'</p>'
+            .'<div style="white-space:pre-wrap;font-size:14.5px;line-height:1.5">'.esc((string)$r['message']).'</div></section>';
+    }
+    echo '</div>';foot();exit;
 }
