@@ -47,7 +47,7 @@ function od_journey_data(array $c): array {
   $profile=(trim((string)($c['name']??''))!=='' && !str_contains(mb_strtolower((string)$c['name']),'demonstração') && trim((string)($c['rt_name']??''))!=='' && trim((string)($c['rt_cro']??''))!=='');
   $q=od_brand_schema()->prepare('SELECT COUNT(*) FROM od_clinic_branding WHERE clinic_id=?');$q->execute([(int)$c['id']]);$brand=(int)$q->fetchColumn()>0;
   $q=odx_schema()->prepare("SELECT COUNT(*) FROM od_documents WHERE clinic_id=?");$q->execute([(int)$c['id']]);$docs=(int)$q->fetchColumn();
-  $q=$db->prepare("SELECT COUNT(*) FROM od_documents WHERE clinic_id=? AND stage='revisao_rt'");$q->execute([(int)$c['id']]);$review=(int)$q->fetchColumn()>0;
+  $q=$db->prepare("SELECT COUNT(*) FROM od_documents WHERE clinic_id=? AND stage IN ('revisao_rt','revisado_rt')");$q->execute([(int)$c['id']]);$review=(int)$q->fetchColumn()>0;
   $records=false;
   foreach(['od_steril_monitoring','od_cleaning_records','od_ops_records'] as $table){
     $q=$db->prepare("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?");$q->execute([$table]);
@@ -130,7 +130,7 @@ function od_guided_dashboard_page(): never {
   echo '</div></section>';
   $q=odx_schema()->prepare('SELECT template_id,version,stage FROM od_documents WHERE clinic_id=? ORDER BY updated_at DESC LIMIT 3');$q->execute([(int)$c['id']]);$last=$q->fetchAll();
   if($last){echo '<section class="od-ui-section"><div class="od-ui-section-head"><div><span class="od-ui-kicker">CONTINUE DE ONDE PAROU</span><h2>Documentos em andamento</h2></div><a href="?page=meus-documentos" class="od-ui-textlink">Ver todos '.od_ui_icon('arrow').'</a></div><div class="od-ui-resume">';
-    foreach($last as $row){$d=template_by_id((int)$row['template_id']);if(!$d)continue;echo '<a href="?page=editar&id='.(int)$row['template_id'].'"><span class="od-ui-resume-icon">'.od_ui_icon('file').'</span><span><strong>'.esc($d['title']).'</strong><small>Versão '.(int)$row['version'].' · '.($row['stage']==='revisao_rt'?'Aguardando revisão do RT':'Em elaboração').'</small></span>'.od_ui_icon('arrow').'</a>';}
+    foreach($last as $row){$d=template_by_id((int)$row['template_id']);if(!$d)continue;echo '<a href="?page=editar&id='.(int)$row['template_id'].'"><span class="od-ui-resume-icon">'.od_ui_icon('file').'</span><span><strong>'.esc($d['title']).'</strong><small>Versão '.(int)$row['version'].' · '.(od_doc_stage_label((string)($row['stage']??''),'Aguardando revisão do RT','Em elaboração')).'</small></span>'.od_ui_icon('arrow').'</a>';}
     echo '</div></section>';
   }
   echo '<section class="od-training-feature" aria-label="Bônus: mini site da clínica" style="background:#f3f8f5">'

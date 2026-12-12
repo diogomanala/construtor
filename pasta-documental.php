@@ -36,7 +36,7 @@ function od_pasta_selected(): array {
 }
 function od_pasta_status(?array $row): string {
     if(!$row)return 'Modelo ainda não personalizado';
-    return ($row['stage']??'rascunho')==='revisao_rt'?'Aguardando revisão do RT':'Minuta em elaboração';
+    return od_doc_stage_label((string)($row['stage']??''),'Aguardando revisão do RT','Minuta em elaboração');
 }
 function od_pasta_groups(array $selected): array {
     $selected=array_fill_keys($selected,true);

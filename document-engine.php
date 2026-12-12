@@ -169,7 +169,7 @@ function odx_post(): never {
     $html=od_safe_document($body);
     if(strlen($html)<50){flash('O documento precisa ter conteúdo.');redirect('?page=editar&id='.$id);}
     $stage=(string)($_POST['stage']??'rascunho');
-    if(!in_array($stage,['rascunho','revisao_rt'],true))$stage='rascunho';
+    if(!in_array($stage,['rascunho','revisao_rt','revisado_rt'],true))$stage='rascunho';
     $db=odx_schema();
     od_visual_schema();
     od_mat_schema();
@@ -194,7 +194,12 @@ function odx_post(): never {
     }
     redirect('?page=editar&id='.$id);
 }
-function odx_stage(array $saved): string {return ($saved['stage']??'rascunho')==='revisao_rt'?'Aguardando revisão do RT':'Minuta em elaboração';}
+/** Rótulo do status da minuta. 'revisado_rt' é declarado pela clínica após a revisão do RT. */
+function od_doc_stage_label(string $stage,string $review='Aguardando revisão do RT',string $draft='Minuta em elaboração'):string {
+    if($stage==='revisado_rt')return 'Revisada pelo RT';
+    return $stage==='revisao_rt'?$review:$draft;
+}
+function odx_stage(array $saved): string {return od_doc_stage_label((string)($saved['stage']??''),'Aguardando revisão do RT','Minuta em elaboração');}
 function odx_count(array $data,array $schema): array {
     $count=0;foreach($schema as $f){if(trim((string)($data[$f['key']]??''))!=='')$count++;}
     return [$count,count($schema)];
@@ -289,7 +294,7 @@ function odx_page():never {
     if((int)$id===7)echo '<div class="odx-inline-tool"><span>FERRAMENTA OPERACIONAL</span><h4>Controle de limpeza dos ambientes</h4><p>Registre cada execução e acompanhe pendências e ocorrências sem arquivos avulsos.</p><a href="?page=registros-limpeza">Abrir registro de limpeza ↗</a></div>';
     if(in_array((int)$id,[21,25,28],true))echo '<div class="odx-inline-tool"><span>FERRAMENTA OPERACIONAL</span><h4>Manutenção de equipamentos</h4><p>Registre serviços, verificações e próximas datas por equipamento, mantendo histórico da clínica.</p><a href="?page=registros-manutencao">Abrir controle de manutenção ↗</a></div>';
     if((int)$id===6)echo '<div class="odx-inline-tool"><span>FERRAMENTA OPERACIONAL</span><h4>Entrega e orientação sobre EPI</h4><p>Documente entregas e orientações internas, com histórico e acompanhamento de ocorrências.</p><a href="?page=registros-epi">Abrir controle de EPI ↗</a></div>';
-    echo '<div class="odx-review-control"><label for="odx-status">Situação da minuta</label><select name="stage" id="odx-status"><option value="rascunho">Em elaboração</option><option value="revisao_rt" '.(($saved['stage']??'')==='revisao_rt'?'selected':'').'>Aguardando revisão do RT</option></select><p>O status é interno e não representa aprovação sanitária.</p></div>'.od_legal_review_panel((int)$id,$c,$historical!==null).'<button class="odx-save" type="submit">Salvar versão da minuta <span>↗</span></button><p class="odx-safe">Os dados pertencem somente à sua clínica. Nenhuma informação de paciente é necessária para preencher este modelo.</p></aside>';
+    echo '<div class="odx-review-control"><label for="odx-status">Situação da minuta</label><select name="stage" id="odx-status"><option value="rascunho">Em elaboração</option><option value="revisao_rt" '.(($saved['stage']??'')==='revisao_rt'?'selected':'').'>Aguardando revisão do RT</option><option value="revisado_rt" '.(($saved['stage']??'')==='revisado_rt'?'selected':'').'>Revisada pelo RT (versão para assinatura)</option></select><p>Escolha “Revisada pelo RT” depois que o responsável técnico conferir o conteúdo. O status sai impresso no documento e não substitui a assinatura nem representa aprovação sanitária.</p></div>'.od_legal_review_panel((int)$id,$c,$historical!==null).'<button class="odx-save" type="submit">Salvar versão da minuta <span>↗</span></button><p class="odx-safe">Os dados pertencem somente à sua clínica. Nenhuma informação de paciente é necessária para preencher este modelo.</p></aside>';
     echo '<section class="odx-document-area" aria-label="Visualização e conteúdo da minuta"><div class="odx-toolbar"><div><span class="odx-live"></span> PRÉVIA DO DOCUMENTO <span class="odx-subline">atualizada enquanto você preenche</span></div><div class="odx-tools"><button type="button" id="odx-edit-toggle" aria-pressed="false" title="Edição avançada para alterar parágrafos e seções completos">Editar texto completo</button><button type="button" id="odx-sections-toggle">Ver seções</button></div></div>';
     $brandMark=$brand['logo_mime']?'<img class="odx-brand-logo" src="'.esc($brandLogoUrl).'" alt="Logo da clínica">':'<div class="odx-seal"><span>'.esc(mb_strtoupper(mb_substr((string)$paperClinic['name'],0,1))).'</span></div>';
     echo '<article class="odx-paper odx-accent-'.esc($meta['accent']).' odx-branded" style="--odx-brand-cover:'.esc($brand['accent']).'" aria-label="Documento da clínica"><div class="odx-paper-top">'.$brandMark.'<div><strong>'.esc($paperClinic['name']).'</strong><small>'.esc($paperClinic['city']).($paperClinic['state']?' · '.esc($paperClinic['state']):'').' &nbsp;·&nbsp; '.esc($paperClinic['cnpj']?:($paperClinic['cpf']??'')).'</small></div><div class="odx-paper-code">'.esc($meta['number']).'</div></div>';
@@ -325,7 +330,7 @@ function odx_library():never {
     foreach(['SDBPF','POPs','Planos','Formulários','Guia de uso'] as $cat){if(isset($counts[$cat]))echo '<button type="button" data-odx-filter="'.esc($cat).'">'.esc($cat).' <span>'.(int)$counts[$cat].'</span></button>';}
     echo '</div><div class="odx-library-grid">';
     foreach($all as $d){$id=(int)$d['id'];$meta=odx_spec($id,(string)$d['category']);$state=$saved[$id]??null;$isPilot=in_array($id,[3,24,11,6,7,21],true);$labels=['SDBPF'=>'Governança','POPs'=>'Procedimentos','Planos'=>'Planejamento','Formulários'=>'Registros','Guia de uso'=>'Orientações'];
-        echo '<a href="?page=editar&id='.$id.'" class="odx-library-card" data-odx-category="'.esc($d['category']).'"><div class="odx-card-preview odx-accent-'.esc($meta['accent']).'"><div class="odx-card-strip"><span>ODONTO EM DIA</span><small>'.esc($meta['number']).'</small></div><div class="odx-card-preview-content"><div class="odx-card-mini-label">'.esc($labels[$d['category']]??$d['category']).'</div><strong>'.esc($d['title']).'</strong><i></i><i></i><i></i></div><div class="odx-card-preview-bottom"><span>MINUTA TÉCNICA</span><em>◈</em></div></div><div class="odx-card-info"><span class="odx-card-status">'.($state?($state['stage']==='revisao_rt'?'Em revisão do RT':'Versão '.(int)$state['version'].' salva'):'Não iniciado').'</span>'.($isPilot?'<span class="odx-card-feature">Layout aprimorado</span>':'').'<h3>'.esc($d['title']).'</h3><p>'.esc($d['category']).' · Editar e acompanhar na plataforma</p><span class="odx-card-go">Abrir documento <b>↗</b></span></div></a>';
+        echo '<a href="?page=editar&id='.$id.'" class="odx-library-card" data-odx-category="'.esc($d['category']).'"><div class="odx-card-preview odx-accent-'.esc($meta['accent']).'"><div class="odx-card-strip"><span>ODONTO EM DIA</span><small>'.esc($meta['number']).'</small></div><div class="odx-card-preview-content"><div class="odx-card-mini-label">'.esc($labels[$d['category']]??$d['category']).'</div><strong>'.esc($d['title']).'</strong><i></i><i></i><i></i></div><div class="odx-card-preview-bottom"><span>MINUTA TÉCNICA</span><em>◈</em></div></div><div class="odx-card-info"><span class="odx-card-status">'.($state?(od_doc_stage_label((string)($state['stage']??''),'Em revisão do RT','Versão ').(int)$state['version'].' salva'):'Não iniciado').'</span>'.($isPilot?'<span class="odx-card-feature">Layout aprimorado</span>':'').'<h3>'.esc($d['title']).'</h3><p>'.esc($d['category']).' · Editar e acompanhar na plataforma</p><span class="odx-card-go">Abrir documento <b>↗</b></span></div></a>';
     }
     echo '</div>';foot();exit;
 }
@@ -339,7 +344,7 @@ function odx_saved():never {
     echo '<div class="odx-saved-grid">';
     foreach($saved as $row){$d=template_by_id((int)$row['template_id']);if(!$d)continue;
         $meta=odx_spec((int)$d['id'],(string)$d['category']);
-        echo '<a class="odx-saved-card" href="?page=editar&id='.(int)$d['id'].'"><div class="odx-saved-icon">▤</div><div><small>'.esc($meta['number']).' · Versão '.(int)$row['version'].'</small><h3>'.esc($d['title']).'</h3><p>'.esc($row['stage']==='revisao_rt'?'Aguardando revisão do responsável técnico':'Minuta em elaboração').' · Atualizado em '.esc($row['updated_at']).'</p></div><strong>Continuar ↗</strong></a>';
+        echo '<a class="odx-saved-card" href="?page=editar&id='.(int)$d['id'].'"><div class="odx-saved-icon">▤</div><div><small>'.esc($meta['number']).' · Versão '.(int)$row['version'].'</small><h3>'.esc($d['title']).'</h3><p>'.esc(od_doc_stage_label((string)($row['stage']??''),'Aguardando revisão do responsável técnico','Minuta em elaboração')).' · Atualizado em '.esc($row['updated_at']).'</p></div><strong>Continuar ↗</strong></a>';
     }
     echo '</div><div class="odx-bottom-hint">Todos os documentos continuam sendo minutas e dependem de avaliação profissional.</div>';foot();exit;
 }
