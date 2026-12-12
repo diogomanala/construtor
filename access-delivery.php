@@ -223,7 +223,7 @@ function od_access_login():never{
         $db->prepare('UPDATE od_access_tokens SET consumed_at=CURRENT_TIMESTAMP WHERE id=?')->execute([(int)$order['access_token_id']]);
         $db->exec('COMMIT');
         session_regenerate_id(true);$_SESSION['uid']=$uid;
-        flash('Bem-vindo! Seu acesso está ativo.'.(od_access_has_temp_password($uid)?' Você pode trocar a senha provisória em Minha senha.':''));
+        flash('Bem-vindo! Seu acesso está ativo.'.(od_access_has_temp_password($uid)?' Para os próximos acessos, crie sua senha no aviso logo abaixo.':''));
         redirect(clinic()?'?page=painel':'?page=diagnostico');
     }catch(Throwable $e){
         try{$db->exec('ROLLBACK');}catch(Throwable $ignored){}
@@ -257,31 +257,46 @@ function od_access_has_temp_password(int $userId):bool{
 function od_access_change_password():never{
     $uid=(int)(user()??0);
     if(!$uid){http_response_code(401);exit('Faça login.');}
+    $temp=od_access_has_temp_password($uid);
     $current=(string)($_POST['current_password']??'');
     $new=(string)($_POST['new_password']??'');
     $q=od_access_db()->prepare('SELECT password FROM users WHERE id=?');$q->execute([$uid]);
     $saved=$q->fetchColumn();
-    if(!$saved || !password_verify($current,(string)$saved)){
-        flash('A senha atual não confere.');redirect('?page=minha-senha');
+    // Quem ainda usa a senha provisória entrou pelo link do e-mail e nunca digitou essa senha: não pedimos a senha atual.
+    if(!$saved || (!$temp && !password_verify($current,(string)$saved))){
+        $_SESSION['od_pw_error']=['current_password','A senha atual não confere. Se não lembra, saia e use "Esqueci minha senha" na tela de entrada.'];redirect('?page=minha-senha');
     }
-    if(strlen($new)<12||strlen($new)>256||hash_equals($current,$new)){
-        flash('Escolha uma senha diferente da atual, com pelo menos 12 caracteres.');redirect('?page=minha-senha');
+    if(strlen($new)<12||strlen($new)>256){
+        $_SESSION['od_pw_error']=['new_password','A nova senha precisa ter pelo menos 12 caracteres. Dica: use uma frase, como "clinica sorriso 2027".'];redirect('?page=minha-senha');
+    }
+    if(!$temp && hash_equals($current,$new)){
+        $_SESSION['od_pw_error']=['new_password','A nova senha precisa ser diferente da atual.'];redirect('?page=minha-senha');
     }
     od_access_db()->prepare('UPDATE users SET password=? WHERE id=?')->execute([password_hash($new,PASSWORD_DEFAULT),$uid]);
     od_access_db()->prepare("INSERT INTO od_access_preferences(user_id,temp_password) VALUES(?,0)
         ON CONFLICT(user_id) DO UPDATE SET temp_password=0,updated_at=CURRENT_TIMESTAMP")->execute([$uid]);
-    flash('Senha alterada. Utilize a nova senha nos próximos acessos.');
+    flash($temp?'Senha criada. Nos próximos acessos, entre com seu e-mail e esta senha.':'Senha alterada. Utilize a nova senha nos próximos acessos.');
     redirect('?page=painel');
 }
 function od_access_password_page():never{
     if(!user()){redirect('?page=entrar');}
-    h('Alterar minha senha',false);
-    echo '<div class="card" style="max-width:540px;margin:32px auto;padding:27px"><h2>Alterar minha senha</h2>'
-       .'<p>Você pode trocar sua senha provisória por uma de sua preferência, sem perder os documentos.</p>'
-       .'<form method="post">'.token().'<input type="hidden" name="act" value="access_change_password">'
-       .'<label>Senha atual<input type="password" name="current_password" autocomplete="current-password" required></label>'
-       .'<label>Nova senha (mínimo 12 caracteres)<input type="password" name="new_password" autocomplete="new-password" minlength="12" maxlength="256" required></label>'
-       .'<button type="submit">Salvar nova senha</button></form>'
-       .'<p><a href="?page=painel">Voltar ao painel</a></p></div>';
+    $temp=od_access_has_temp_password((int)user());
+    $err=$_SESSION['od_pw_error']??null;unset($_SESSION['od_pw_error']);
+    $errFor=fn(string $f):string=>(is_array($err)&&$err[0]===$f)?'<span class="od-field-error" id="'.$f.'-erro" role="alert">'.esc($err[1]).'</span>':'';
+    $inv=fn(string $f):string=>(is_array($err)&&$err[0]===$f)?' aria-invalid="true" aria-describedby="'.$f.'-erro"':'';
+    h($temp?'Criar minha senha':'Alterar minha senha',false);
+    echo '<style>.od-field-error{display:block;color:#a12b1f;font-size:13px;font-weight:700;margin:6px 0 4px}.od-pw-card input[aria-invalid=true]{border-color:#c0392b;background:#fff7f6}.od-pw-show{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;margin:4px 0 14px}.od-pw-show input{width:18px;height:18px}</style>';
+    echo '<div class="card od-pw-card" style="max-width:540px;margin:32px auto;padding:27px">';
+    if($temp){
+        echo '<h2>Crie sua senha</h2><p>Você entrou pelo link do e-mail. Crie agora uma senha para entrar das próximas vezes com seu e-mail. Não precisa da senha provisória.</p>';
+    }else{
+        echo '<h2>Alterar minha senha</h2><p>Troque sua senha sem perder nenhum documento.</p>';
+    }
+    echo '<form method="post">'.token().'<input type="hidden" name="act" value="access_change_password">';
+    if(!$temp)echo '<label>Senha atual<input type="password" name="current_password" autocomplete="current-password" required'.$inv('current_password').'></label>'.$errFor('current_password');
+    echo '<label>'.($temp?'Sua senha':'Nova senha').' <small style="font-weight:500">(mínimo 12 caracteres)</small><input type="password" id="od-new-pw" name="new_password" autocomplete="new-password" minlength="12" maxlength="256" required'.$inv('new_password').'></label>'.$errFor('new_password')
+       .'<label class="od-pw-show"><input type="checkbox" onchange="document.getElementById(\'od-new-pw\').type=this.checked?\'text\':\'password\'"> Mostrar senha</label>'
+       .'<button type="submit">'.($temp?'Criar minha senha':'Salvar nova senha').'</button></form>'
+       .'<p><a href="?page=painel">Voltar ao início</a></p></div>';
     foot();exit;
 }

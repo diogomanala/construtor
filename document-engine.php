@@ -194,6 +194,16 @@ function odx_post(): never {
     }
     redirect('?page=editar&id='.$id);
 }
+/** Barra fixa do editor: situação da minuta em 3 botões e Salvar sempre à vista. */
+function od_doc_action_bar(string $stage,bool $historical): string {
+    if($historical)return '';
+    if(!in_array($stage,['rascunho','revisao_rt','revisado_rt'],true))$stage='rascunho';
+    $opts=['rascunho'=>['Em elaboração','Ainda estou ajustando'],'revisao_rt'=>['Aguardando RT','Pronta para o RT conferir'],'revisado_rt'=>['Revisada pelo RT','Sai impressa sem aviso']];
+    $s='<div class="odx-actionbar" id="odx-dirty-save"><fieldset class="odx-stage-pick"><legend>Situação da minuta</legend>';
+    foreach($opts as $v=>[$label,$hint])$s.='<label class="odx-stage-opt"><input type="radio" name="stage" value="'.$v.'"'.($stage===$v?' checked':'').'><span><b>'.esc($label).'</b><small>'.esc($hint).'</small></span></label>';
+    $s.='</fieldset><div class="odx-actionbar-save"><small data-odx-dirty-note>Tudo salvo</small><button type="submit">Salvar versão</button></div></div>';
+    return $s;
+}
 /** Rótulo do status da minuta. 'revisado_rt' é declarado pela clínica após a revisão do RT. */
 function od_doc_stage_label(string $stage,string $review='Aguardando revisão do RT',string $draft='Minuta em elaboração'):string {
     if($stage==='revisado_rt')return 'Revisada pelo RT';
@@ -294,7 +304,7 @@ function odx_page():never {
     if((int)$id===7)echo '<div class="odx-inline-tool"><span>FERRAMENTA OPERACIONAL</span><h4>Controle de limpeza dos ambientes</h4><p>Registre cada execução e acompanhe pendências e ocorrências sem arquivos avulsos.</p><a href="?page=registros-limpeza">Abrir registro de limpeza ↗</a></div>';
     if(in_array((int)$id,[21,25,28],true))echo '<div class="odx-inline-tool"><span>FERRAMENTA OPERACIONAL</span><h4>Manutenção de equipamentos</h4><p>Registre serviços, verificações e próximas datas por equipamento, mantendo histórico da clínica.</p><a href="?page=registros-manutencao">Abrir controle de manutenção ↗</a></div>';
     if((int)$id===6)echo '<div class="odx-inline-tool"><span>FERRAMENTA OPERACIONAL</span><h4>Entrega e orientação sobre EPI</h4><p>Documente entregas e orientações internas, com histórico e acompanhamento de ocorrências.</p><a href="?page=registros-epi">Abrir controle de EPI ↗</a></div>';
-    echo '<div class="odx-review-control"><label for="odx-status">Situação da minuta</label><select name="stage" id="odx-status"><option value="rascunho">Em elaboração</option><option value="revisao_rt" '.(($saved['stage']??'')==='revisao_rt'?'selected':'').'>Aguardando revisão do RT</option><option value="revisado_rt" '.(($saved['stage']??'')==='revisado_rt'?'selected':'').'>Revisada pelo RT (versão para assinatura)</option></select><p>Escolha “Revisada pelo RT” depois que o responsável técnico conferir o conteúdo. Assim o documento sai impresso sem aviso de status. Isso não substitui as assinaturas nem representa aprovação sanitária.</p></div>'.od_legal_review_panel((int)$id,$c,$historical!==null).'<button class="odx-save" type="submit">Salvar versão da minuta <span>↗</span></button><p class="odx-safe">Os dados pertencem somente à sua clínica. Nenhuma informação de paciente é necessária para preencher este modelo.</p></aside>';
+    echo od_legal_review_panel((int)$id,$c,$historical!==null).'<p class="odx-safe">Os dados pertencem somente à sua clínica. Nenhuma informação de paciente é necessária para preencher este modelo.</p></aside>';
     echo '<section class="odx-document-area" aria-label="Visualização e conteúdo da minuta"><div class="odx-toolbar"><div><span class="odx-live"></span> PRÉVIA DO DOCUMENTO <span class="odx-subline">atualizada enquanto você preenche</span></div><div class="odx-tools"><button type="button" id="odx-edit-toggle" aria-pressed="false" title="Edição avançada para alterar parágrafos e seções completos">Editar texto completo</button><button type="button" id="odx-sections-toggle">Ver seções</button></div></div>';
     $brandMark=$brand['logo_mime']?'<img class="odx-brand-logo" src="'.esc($brandLogoUrl).'" alt="Logo da clínica">':'<div class="odx-seal"><span>'.esc(mb_strtoupper(mb_substr((string)$paperClinic['name'],0,1))).'</span></div>';
     echo '<article class="odx-paper odx-accent-'.esc($meta['accent']).' odx-branded" style="--odx-brand-cover:'.esc($brand['accent']).'" aria-label="Documento da clínica"><div class="odx-paper-top">'.$brandMark.'<div><strong>'.esc($paperClinic['name']).'</strong><small>'.esc($paperClinic['city']).($paperClinic['state']?' · '.esc($paperClinic['state']):'').' &nbsp;·&nbsp; '.esc($paperClinic['cnpj']?:($paperClinic['cpf']??'')).'</small></div><div class="odx-paper-code">'.esc($meta['number']).'</div></div>';
@@ -314,7 +324,7 @@ function odx_page():never {
     echo '<div class="odx-approval"><div><span>CONTROLE E REVISÃO</span><h3>Revisão e formalização</h3><p>Esta minuta não recebe aprovação automática. O RT deve revisar o conteúdo; a SDBPF exige também aprovação e assinatura do responsável legal, conforme a RDC 1.002/2025, art. 111. A assinatura exibida aqui é apenas um espaço de referência, não uma assinatura eletrônica.</p></div><div class="odx-approval-line"><small>Responsável técnico / CRO</small><span>Assinatura e data após validação</span></div></div>';
     echo '<div class="odx-paper-foot"><span>ODONTO EM DIA · DOCUMENTAÇÃO INTERNA</span><span>Modelo de referência · sem certificação automática</span></div></div></article>';
     echo '<div class="odx-outline" hidden id="odx-outline"><h3>Seções do documento</h3><ol data-odx-outline></ol></div>';
-    echo '<div class="odx-bottom-hint"><strong>Este material é uma minuta de referência.</strong> Não substitui a avaliação da aplicabilidade, a revisão e a aprovação profissional.</div></section><div class="odx-dirty-save" id="odx-dirty-save" role="status" hidden><div><strong>Alterações ainda não salvas</strong><small>Guarde a nova versão antes de sair.</small></div><button type="submit">Salvar versão</button></div></form>';
+    echo '<div class="odx-bottom-hint"><strong>Este material é uma minuta de referência.</strong> Não substitui a avaliação da aplicabilidade, a revisão e a aprovação profissional.</div></section>'.od_doc_action_bar((string)($saved['stage']??'rascunho'),$historical!==null).'</form>';
     foot();exit;
 }
 function odx_library():never {

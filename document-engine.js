@@ -39,8 +39,9 @@
   const saveBar=document.getElementById('odx-dirty-save');
   function markDirty(){
     dirty=true;
-    if(saveBar&&!readOnlyHistory)saveBar.hidden=false;
+    if(saveBar&&!readOnlyHistory){saveBar.classList.add('is-dirty');const n=saveBar.querySelector('[data-odx-dirty-note]');if(n)n.textContent='Alterações não salvas';}
   }
+  document.querySelectorAll('.odx-stage-opt input').forEach(r=>r.addEventListener('change',markDirty));
   let activeTarget=null;
   let activeField=null;
 
@@ -344,7 +345,7 @@
     }
     hiddenHtml.value=body.innerHTML;
     dirty=false;
-    if(saveBar)saveBar.hidden=true;
+    if(saveBar)saveBar.classList.remove('is-dirty');
   });
   window.addEventListener('beforeunload',event=>{
     if(!dirty)return;

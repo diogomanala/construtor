@@ -17,6 +17,7 @@ function od_ui_icon(string $name): string {
     'clipboard'=>'<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/>',
     'arrow'=>'<path d="M5 12h14m-6-6 6 6-6 6"/>',
     'search'=>'<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>',
+    'play'=>'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
     'info'=>'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
     'book'=>'<path d="M3 4h8a4 4 0 0 1 4 4v13H7a4 4 0 0 0-4 1zM21 4h-2a4 4 0 0 0-4 4v13h2a4 4 0 0 1 4 1z"/>',
     'list'=>'<path d="m4 7 2 2 3-4M12 7h8m-16 9 2 2 3-4m3 2h8"/>'
@@ -42,38 +43,66 @@ function od_guided_recommendations(array $c): array {
     : ['id'=>11,'why'=>'Organizar a rotina de processamento e monitorização conforme equipamentos e protocolos efetivos.'];
   return $set;
 }
+/** Marcas simples de uso (ex.: pasta impressa) para a trilha saber o que já foi feito. */
+function od_ui_mark_db(): PDO {
+  $db=db();$db->exec('CREATE TABLE IF NOT EXISTS od_ui_marks(clinic_id INTEGER NOT NULL,mark TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(clinic_id,mark))');return $db;
+}
+function od_ui_mark(int $clinicId,string $mark): void {
+  try{od_ui_mark_db()->prepare('INSERT OR IGNORE INTO od_ui_marks(clinic_id,mark) VALUES(?,?)')->execute([$clinicId,$mark]);}catch(Throwable $e){}
+}
+function od_ui_has_mark(int $clinicId,string $mark): bool {
+  $q=od_ui_mark_db()->prepare('SELECT 1 FROM od_ui_marks WHERE clinic_id=? AND mark=?');$q->execute([$clinicId,$mark]);return (bool)$q->fetchColumn();
+}
+/**
+ * Trilha (12/12/2026): o caminho principal da plataforma, na ordem em que o cliente realmente trabalha.
+ * Cadastro -> Gerar os 30 -> Completar pendências -> Revisão do RT -> Pasta impressa -> Rotinas do dia a dia.
+ */
 function od_journey_data(array $c): array {
-  $db=db();
+  $db=db();$cid=(int)$c['id'];
   $profile=(trim((string)($c['name']??''))!=='' && !str_contains(mb_strtolower((string)$c['name']),'demonstração') && trim((string)($c['rt_name']??''))!=='' && trim((string)($c['rt_cro']??''))!=='');
-  $q=od_brand_schema()->prepare('SELECT COUNT(*) FROM od_clinic_branding WHERE clinic_id=?');$q->execute([(int)$c['id']]);$brand=(int)$q->fetchColumn()>0;
-  $q=odx_schema()->prepare("SELECT COUNT(*) FROM od_documents WHERE clinic_id=?");$q->execute([(int)$c['id']]);$docs=(int)$q->fetchColumn();
-  $q=$db->prepare("SELECT COUNT(*) FROM od_documents WHERE clinic_id=? AND stage IN ('revisao_rt','revisado_rt')");$q->execute([(int)$c['id']]);$review=(int)$q->fetchColumn()>0;
+  $q=odx_schema()->prepare("SELECT COUNT(*) FROM od_documents WHERE clinic_id=?");$q->execute([$cid]);$docs=(int)$q->fetchColumn();
+  $q=odx_schema()->prepare("SELECT COUNT(*) FROM od_documents WHERE clinic_id=? AND stage='revisado_rt'");$q->execute([$cid]);$revised=(int)$q->fetchColumn();
+  $generated=false;
+  if(function_exists('od_gl_schema')){$q=od_gl_schema()->prepare('SELECT 1 FROM od_autogen_runs WHERE clinic_id=?');$q->execute([$cid]);$generated=(bool)$q->fetchColumn();}
+  $pend=function_exists('od_pend_count')?od_pend_count($cid):0;
   $records=false;
   foreach(['od_steril_monitoring','od_cleaning_records','od_ops_records'] as $table){
     $q=$db->prepare("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?");$q->execute([$table]);
     if((int)$q->fetchColumn()===0)continue;
-    $q=$db->prepare('SELECT COUNT(*) FROM '.$table.' WHERE clinic_id=?');$q->execute([(int)$c['id']]);
+    $q=$db->prepare('SELECT COUNT(*) FROM '.$table.' WHERE clinic_id=?');$q->execute([$cid]);
     if((int)$q->fetchColumn()>0){$records=true;break;}
   }
+  $printed=od_ui_has_mark($cid,'pasta_impressa');
   return [
-    ['title'=>'Confira os dados da clínica','description'=>'Informe nome, dados da unidade e responsável técnico. Essas informações entram automaticamente no cabeçalho dos documentos.','route'=>'dados-compartilhados','cta'=>'Completar perfil','done'=>$profile,'icon'=>'building'],
-    ['title'=>'Personalize seus documentos','description'=>'Escolha logo e cores uma única vez. A identidade aparecerá nas novas minutas sem precisar refazer o trabalho.','route'=>'identidade','cta'=>'Definir identidade','done'=>$brand,'icon'=>'palette'],
-    ['title'=>'Prepare seu primeiro documento','description'=>'Comece pelo Manual de Boas Práticas. O conteúdo de referência já está no editor para adaptar à sua realidade.','route'=>'editar&id=3','cta'=>'Abrir o manual','done'=>$docs>0,'icon'=>'file'],
-    ['title'=>'Registre uma atividade real','description'=>'Use um controle digital quando a atividade tiver sido executada. Exemplo: limpeza de um ambiente.','route'=>'registros-limpeza','cta'=>'Ver registro de limpeza','done'=>$records,'icon'=>'clipboard'],
-    ['title'=>'Encaminhe uma minuta para revisão','description'=>'Quando adaptar um documento, marque “Aguardando revisão do RT”. Isso não significa aprovação.','route'=>'meus-documentos','cta'=>'Consultar minutas','done'=>$review,'icon'=>'shield'],
+    ['title'=>'Confira os dados da clínica','description'=>'Nome, CNPJ ou CPF, endereço e responsável técnico. Eles entram sozinhos no cabeçalho de todos os documentos.','route'=>'dados-compartilhados','cta'=>'Conferir dados','done'=>$profile,'icon'=>'building','extra'=>['identidade','Opcional: colocar logo e cores']],
+    ['title'=>'Gere os 30 documentos','description'=>'Responda 12 perguntas de clique e a plataforma preenche os POPs e planos com os dados da sua clínica.','route'=>'gerar-documentos','cta'=>'Gerar documentos','done'=>$generated||$docs>=10,'icon'=>'file','badge'=>'Nova função'],
+    ['title'=>'Complete o que só você sabe','description'=>$pend>0?('Faltam '.$pend.' '.($pend===1?'informação':'informações').', como a empresa de resíduos ou a autoclave. Responda num lugar só e o texto entra em todos os documentos.'):'Algumas informações só a clínica sabe, como a empresa de resíduos ou a autoclave. Responda num lugar só e o texto entra em todos os documentos.','route'=>'pendencias','cta'=>$pend>0?'Completar '.$pend.' '.($pend===1?'informação':'informações'):'Ver pendências','done'=>($generated||$docs>0)&&$pend===0,'icon'=>'list'],
+    ['title'=>'Revise com o responsável técnico','description'=>'Abra cada documento, confira com o RT e, no pé da tela, marque “Revisada pelo RT” e salve. '.($docs>0?$revised.' de '.$docs.' revisados até agora.':''),'route'=>'meus-documentos','cta'=>'Abrir meus documentos','done'=>$revised>0 && $revised>=$docs,'icon'=>'shield'],
+    ['title'=>'Imprima a pasta documental','description'=>'Capa, índice, divisórias e os documentos revisados em uma sequência A4, prontos para assinar e guardar.','route'=>'pasta-documental','cta'=>'Montar a pasta','done'=>$printed,'icon'=>'book'],
+    ['title'=>'Use no dia a dia','description'=>'Registre limpeza, esterilização, manutenção e entrega de EPI quando a atividade acontecer. Isso vira a evidência para a fiscalização.','route'=>'rotinas','cta'=>'Registrar uma rotina','done'=>$records,'icon'=>'clipboard'],
   ];
 }
 function od_guided_steps(array $c,bool $full=false): string {
   $steps=od_journey_data($c);$done=count(array_filter($steps,fn($r)=>$r['done']));$total=count($steps);
   $next=null;foreach($steps as $i=>$step)if(!$step['done']){$next=$i;break;}
   if($next===null)$next=$total-1;
-  $s='<section class="od-ui-journey" aria-label="Trilha de primeiros passos"><div class="od-ui-journey-top"><div><span class="od-ui-kicker">SUA TRILHA DE USO</span><h2>'.($done===$total?'Primeiros passos organizados.':'Seu próximo passo, sem complicação.').'</h2><p>Uma etapa de cada vez. O progresso indica uso da plataforma, não conformidade sanitária.</p></div><div class="od-ui-progress"><strong>'.$done.' <small>/ '.$total.'</small></strong><span>passos iniciados ou preparados</span></div></div><div class="od-ui-progress-track" role="progressbar" aria-label="Progresso de configuração" aria-valuemin="0" aria-valuemax="'.$total.'" aria-valuenow="'.$done.'"><span style="width:'.(100*$done/$total).'%"></span></div>';
+  $s='<section class="od-ui-journey" aria-label="Sua trilha"><div class="od-ui-journey-top"><div><span class="od-ui-kicker">SUA TRILHA</span><h2>'.($done===$total?'Tudo encaminhado. Agora é manter em dia.':'Seu próximo passo').'</h2><p>Siga na ordem. Cada passo leva direto para a tela certa.</p></div><div class="od-ui-progress"><strong>'.$done.' <small>/ '.$total.'</small></strong><span>passos feitos</span></div></div><div class="od-ui-progress-track" role="progressbar" aria-label="Progresso da trilha" aria-valuemin="0" aria-valuemax="'.$total.'" aria-valuenow="'.$done.'"><span style="width:'.(100*$done/$total).'%"></span></div>';
   if($full){
-    $s.='<div class="od-ui-steps">';
-    foreach($steps as $i=>$step)$s.='<a class="od-ui-step '.($step['done']?'is-done':($i===$next?'is-next':'')).'" href="?page='.esc($step['route']).'"><span class="od-ui-step-symbol">'.($step['done']?od_ui_icon('check'):od_ui_icon($step['icon'])).'</span><span><small>PASSO '.($i+1).' · '.($step['done']?'Preparado':'A fazer').'</small><strong>'.esc($step['title']).'</strong><em>'.esc($step['description']).'</em></span><span class="od-ui-step-link">'.od_ui_icon('arrow').'</span></a>';
-    $s.='</div>';
+    $s.='<ol class="od-ui-steps">';
+    foreach($steps as $i=>$step){
+      $isNext=!$step['done']&&$i===$next;
+      $s.='<li class="od-ui-step '.($step['done']?'is-done':($isNext?'is-next':'')).'"><span class="od-ui-step-symbol">'.($step['done']?od_ui_icon('check'):od_ui_icon($step['icon'])).'</span><span class="od-ui-step-body"><small>PASSO '.($i+1).' · '.($step['done']?'Feito':($isNext?'Agora':'Depois')).(isset($step['badge'])?' · <b class="od-ui-step-badge">'.esc($step['badge']).'</b>':'').'</small><strong>'.esc($step['title']).'</strong><em>'.esc($step['description']).'</em>';
+      if($isNext||$step['done'])$s.='<span class="od-ui-step-actions"><a class="'.($isNext?'od-ui-action':'od-ui-textlink').'" href="?page='.esc($step['route']).'">'.esc($step['done']?'Abrir de novo':$step['cta']).' '.od_ui_icon('arrow').'</a>'.(isset($step['extra'])?'<a class="od-ui-textlink" href="?page='.esc($step['extra'][0]).'">'.esc($step['extra'][1]).'</a>':'').'</span>';
+      else $s.='<a class="od-ui-step-peek" href="?page='.esc($step['route']).'">Ver esta etapa</a>';
+      $s.='</span></li>';
+    }
+    $s.='</ol>';
   }else{
-    $item=$steps[$next];$s.='<div class="od-ui-next"><div class="od-ui-next-icon">'.od_ui_icon($item['icon']).'</div><div class="od-ui-next-description"><span>PASSO '.($next+1).' DE '.$total.'</span><h3>'.esc($item['title']).'</h3><p>'.esc($item['description']).'</p></div><a class="od-ui-action" href="?page='.esc($item['route']).'">'.esc($item['cta']).' '.od_ui_icon('arrow').'</a></div><a class="od-ui-journey-more" href="?page=trilha">Ver todos os passos '.od_ui_icon('arrow').'</a>';
+    $item=$steps[$next];
+    $s.='<div class="od-ui-next"><div class="od-ui-next-icon">'.od_ui_icon($item['icon']).'</div><div class="od-ui-next-description"><span>PASSO '.($next+1).' DE '.$total.(isset($item['badge'])?' · <b class="od-ui-step-badge">'.esc($item['badge']).'</b>':'').'</span><h3>'.esc($item['title']).'</h3><p>'.esc($item['description']).'</p></div><a class="od-ui-action" href="?page='.esc($item['route']).'">'.esc($item['cta']).' '.od_ui_icon('arrow').'</a></div>';
+    $s.='<ol class="od-ui-mini-steps" aria-label="Todos os passos">';
+    foreach($steps as $i=>$step)$s.='<li class="'.($step['done']?'is-done':($i===$next?'is-next':'')).'"><a href="?page='.esc($step['route']).'"><span>'.($step['done']?'✓':($i+1)).'</span>'.esc($step['title']).'</a></li>';
+    $s.='</ol>';
   }
   return $s.'</section>';
 }
@@ -107,53 +136,32 @@ function od_guided_doc_links(array $ids):string {
 function od_guided_dashboard_page(): never {
   $c=clinic();if(!$c){http_response_code(403);exit('Acesso necessário');}
   h('Início',false);
-  echo '<div class="od-ui-page"><header class="od-ui-welcome"><div><span class="od-ui-kicker">ÁREA DA CLÍNICA</span><h1>Bom ter você por aqui.</h1><p>'.esc($c['name']).' · Continue a organização da clínica a partir do próximo passo.</p></div><a href="?page=clinica" class="od-ui-textlink">'.od_ui_icon('building').' Dados da clínica</a></header>';
-  echo '<section class="od-training-feature" aria-label="Treinamento para usar a plataforma">'
-    .'<div class="od-training-feature-copy">'
-    .'<span class="od-training-feature-label">COMECE AQUI · TREINAMENTO</span>'
-    .'<h2>Seu primeiro documento começa aqui.</h2>'
-    .'<p>Veja em uma única aula como cadastrar a clínica, editar os modelos, salvar versões e preparar a pasta para impressão.</p>'
-    .'<a class="od-training-feature-action" href="?page=treinamento">Assistir ao treinamento '.od_ui_icon('arrow').'</a>'
-    .'</div>'
-    .'<a class="od-training-feature-thumb" href="?page=treinamento" aria-label="Abrir a aula principal do Odonto em Dia">'
-    .'<img src="/uploads/odonto-pasta-hero.webp" alt="Pasta digital Odonto em Dia preparada para impressão" loading="lazy" decoding="async">'
-    .'<span aria-hidden="true"></span></a>'
-    .'</section>';
-  echo od_gl_callout();$__c=clinic();if($__c)echo od_pend_callout((int)$__c['id']);
+  echo '<div class="od-ui-page"><header class="od-ui-welcome"><div><span class="od-ui-kicker">ÁREA DA CLÍNICA</span><h1>Bom ter você por aqui.</h1><p>'.esc($c['name']).'</p></div></header>';
+  if(function_exists('od_access_has_temp_password') && od_access_has_temp_password((int)user()))
+    echo '<a class="od-ui-alert" href="?page=minha-senha">'.od_ui_icon('shield').'<span><strong>Crie sua senha</strong><small>Você entrou pelo link do e-mail. Crie uma senha para entrar das próximas vezes.</small></span><b>Criar senha '.od_ui_icon('arrow').'</b></a>';
   echo od_guided_steps($c);
-  echo '<section class="od-ui-section"><div class="od-ui-section-head"><div><span class="od-ui-kicker">ACESSO RÁPIDO</span><h2>O que você precisa fazer?</h2></div></div><div class="od-ui-shortcuts">';
-  foreach([
-    ['documentos','file','Preparar documentos','Comece por sugestões prioritárias e depois consulte os 30 materiais.'],
-    ['rotinas','clipboard','Registrar uma rotina','Limpeza, esterilização, manutenção e EPI, somente após atividade real.'],
-    ['acompanhamento','list','Organizar pendências','Confira o que falta por tema e use sugestões de próximos passos.']
-  ] as [$url,$icon,$title,$desc])echo '<a href="?page='.$url.'" class="od-ui-shortcut"><span class="od-ui-shortcut-icon">'.od_ui_icon($icon).'</span><strong>'.esc($title).'</strong><small>'.esc($desc).'</small><span class="od-ui-shortcut-go">'.od_ui_icon('arrow').'</span></a>';
-  echo '</div></section>';
   $q=odx_schema()->prepare('SELECT template_id,version,stage FROM od_documents WHERE clinic_id=? ORDER BY updated_at DESC LIMIT 3');$q->execute([(int)$c['id']]);$last=$q->fetchAll();
   if($last){echo '<section class="od-ui-section"><div class="od-ui-section-head"><div><span class="od-ui-kicker">CONTINUE DE ONDE PAROU</span><h2>Documentos em andamento</h2></div><a href="?page=meus-documentos" class="od-ui-textlink">Ver todos '.od_ui_icon('arrow').'</a></div><div class="od-ui-resume">';
     foreach($last as $row){$d=template_by_id((int)$row['template_id']);if(!$d)continue;echo '<a href="?page=editar&id='.(int)$row['template_id'].'"><span class="od-ui-resume-icon">'.od_ui_icon('file').'</span><span><strong>'.esc($d['title']).'</strong><small>Versão '.(int)$row['version'].' · '.(od_doc_stage_label((string)($row['stage']??''),'Aguardando revisão do RT','Em elaboração')).'</small></span>'.od_ui_icon('arrow').'</a>';}
     echo '</div></section>';
   }
-  echo '<section class="od-training-feature" aria-label="Bônus: mini site da clínica" style="background:#f3f8f5">'
-    .'<div class="od-training-feature-copy">'
-    .'<span class="od-training-feature-label">BÔNUS DO KIT RDC</span>'
-    .'<h2>Crie o mini site profissional da sua clínica.</h2>'
-    .'<p>Apresente sua clínica, suas especialidades e seus contatos em um site adaptado ao celular. Acesse o editor do Odonto Negócios ou crie sua conta.</p>'
-    .'<a class="btn" href="/login?next=%2Fmeu-site" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px">Criar meu mini site '.od_ui_icon('arrow').'</a>'
-    .'<a class="od-training-feature-action" href="/minisite-demo/" target="_blank" rel="noopener">Ver modelo funcionando '.od_ui_icon('arrow').'</a>'
-    .'</div>'
-    .'<a class="od-training-feature-thumb" style="aspect-ratio:auto;background:transparent" href="/minisite-demo/" target="_blank" rel="noopener" aria-label="Ver exemplo do mini site odontológico">'
-    .'<img src="/assets/minisite-preview.webp" alt="Modelo de mini site profissional odontológico" loading="lazy" decoding="async" style="height:auto;object-fit:contain;filter:none"></a>'
-    .'</section>';
-  echo '<p class="od-ui-disclaimer">'.od_ui_icon('info').' As etapas ajudam a usar a plataforma. A avaliação dos requisitos e a aprovação de documentos dependem do responsável técnico e das autoridades competentes.</p></div>';
+  echo '<section class="od-ui-section"><div class="od-ui-section-head"><div><span class="od-ui-kicker">QUANDO PRECISAR</span><h2>Outros atalhos</h2></div></div><div class="od-ui-shortcuts od-ui-shortcuts-quiet">';
+  foreach([
+    ['treinamento','play','Ver a aula de uso','Uma aula mostrando a plataforma do começo ao fim.'],
+    ['documentos','file','Biblioteca dos 30 modelos','Abrir um documento específico pelo nome.'],
+    ['suporte','info','Falar com o suporte','Dúvida ou problema? Respondemos por e-mail.']
+  ] as [$url,$icon,$title,$desc])echo '<a href="?page='.$url.'" class="od-ui-shortcut"><span class="od-ui-shortcut-icon">'.od_ui_icon($icon).'</span><strong>'.esc($title).'</strong><small>'.esc($desc).'</small><span class="od-ui-shortcut-go">'.od_ui_icon('arrow').'</span></a>';
+  echo '</div></section>';
+  echo '<a class="od-ui-bonus" href="/login?next=%2Fmeu-site" target="_blank" rel="noopener"><span class="od-ui-kicker">BÔNUS DO KIT</span><strong>Mini site da clínica</strong><small>Um site simples com especialidades e contatos, pronto para o celular.</small><b>Criar meu mini site '.od_ui_icon('arrow').'</b></a>';
+  echo '<p class="od-ui-disclaimer">'.od_ui_icon('info').' A trilha mostra o uso da plataforma, não a conformidade sanitária. A aprovação dos documentos depende do responsável técnico e das autoridades competentes.</p></div>';
   foot();exit;
 }
 function od_guided_trail_page(): never {
   $c=clinic();if(!$c){http_response_code(403);exit('Acesso necessário');}
   h('Minha trilha',false);
-  echo '<div class="od-ui-page od-ui-narrow"><header class="od-ui-simple-head"><a href="?page=painel" class="od-ui-back">Início / Minha trilha</a><h1>Vamos organizar sua clínica.</h1><p>Estas etapas orientam o uso da plataforma. Você pode voltar a qualquer uma delas quando precisar.</p></header>';
+  echo '<div class="od-ui-page od-ui-narrow"><header class="od-ui-simple-head"><a href="?page=painel" class="od-ui-back">Início / Minha trilha</a><h1>Vamos organizar sua clínica.</h1><p>Seis passos, nesta ordem. Você pode voltar a qualquer um quando precisar. <a href="?page=treinamento">Prefere ver em vídeo?</a></p></header>';
   echo od_guided_steps($c,true);
-  echo '<a class="pasta-trail-cta" href="?page=pasta-documental"><div><strong>Preparar a pasta documental para impressão</strong><span>Depois de revisar as minutas, reúna capa, índice, divisórias e documentos em uma única sequência A4.</span></div>'.od_ui_icon('arrow').'</a>'; 
-  echo '<div class="od-ui-help-note">'.od_ui_icon('info').' Não há necessidade de preencher dados fictícios para avançar. Cada conclusão é baseada em informação salva ou atividade registrada de verdade.</div></div>';foot();exit;
+  echo '<div class="od-ui-help-note">'.od_ui_icon('info').' Cada passo é marcado como feito com base no que foi salvo de verdade. Não é preciso preencher dados fictícios para avançar.</div></div>';foot();exit;
 }
 function od_guided_clinic_page(): never {
   $c=clinic();if(!$c){http_response_code(403);exit('Acesso necessário');}

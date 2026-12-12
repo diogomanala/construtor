@@ -110,6 +110,7 @@ function od_pasta_print(): never {
     if(!$selected){flash('Selecione ao menos um documento antes de preparar a pasta.');redirect('?page=pasta-documental');}
     $saved=od_pasta_saved();$groups=od_pasta_groups($selected);
     if(!$groups){http_response_code(400);exit('Não há documentos para imprimir');}
+    if(function_exists('od_ui_mark'))od_ui_mark((int)$c['id'],'pasta_impressa');
     $brand=od_brand_current($c);
     $accent=(string)$brand['accent'];
     $date=(new DateTimeImmutable('now',new DateTimeZone('America/Sao_Paulo')))->format('d/m/Y');
