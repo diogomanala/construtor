@@ -34,6 +34,8 @@ function od_pasta_selected(): array {
     }
     return array_keys($ids);
 }
+/** Versão marcada como revisada pelo RT: sai impressa sem selo de status. */
+function od_pasta_final(?array $row): bool {return ($row['stage']??'')==='revisado_rt';}
 function od_pasta_status(?array $row): string {
     if(!$row)return 'Modelo ainda não personalizado';
     return od_doc_stage_label((string)($row['stage']??''),'Aguardando revisão do RT','Minuta em elaboração');
@@ -127,7 +129,7 @@ function od_pasta_print(): never {
     $sequence=0;
     foreach($groups as $group){
         $meta=$group['meta'];echo '<div class="pasta-index-group"><div><span>'.esc($meta['number']).'</span><strong>'.esc($meta['title']).'</strong></div><ol>';
-        foreach($group['docs'] as $doc){$id=(int)$doc['id'];$sequence++;echo '<li><span>'.str_pad((string)$sequence,2,'0',STR_PAD_LEFT).'</span>'.esc($doc['title']).'<small>'.esc(od_pasta_status($saved[$id]??null)).'</small></li>';}
+        foreach($group['docs'] as $doc){$id=(int)$doc['id'];$sequence++;echo '<li><span>'.str_pad((string)$sequence,2,'0',STR_PAD_LEFT).'</span>'.esc($doc['title']).(od_pasta_final($saved[$id]??null)?'':'<small>'.esc(od_pasta_status($saved[$id]??null)).'</small>').'</li>';}
         echo '</ol></div>';
     }
     echo '<div class="pasta-index-note"><strong>Antes de formalizar</strong><p>Confira os dados e protocolos reais, a revisão técnica, a aprovação do responsável legal, a assinatura e a ciência da equipe. Nenhuma dessas etapas é presumida pela impressão.</p></div></section>';
@@ -143,7 +145,7 @@ function od_pasta_print(): never {
             $fields=odx_get_fields((int)$c['id'],$id);
             $metaDoc=odx_spec($id,(string)$doc['category']);
             echo '<article class="pasta-document pasta-break"><div class="pasta-document-head">'.$logo.'<div class="pasta-document-head-clinic"><strong>'.esc($clinicName).'</strong><small>'.esc($location).'</small></div><span>'.esc($metaDoc['number']).'</span></div>';
-            echo '<div class="pasta-document-title"><small>'.esc($doc['category']).' · '.esc($meta['title']).'</small><h2>'.esc($doc['title']).'</h2><div class="pasta-document-meta"><span>'.($state?'Versão '.(int)$state['version']:'Sem versão personalizada').'</span><span>'.esc(od_pasta_status($state)).'</span><span>Montagem '.$date.'</span></div></div>';
+            echo '<div class="pasta-document-title"><small>'.esc($doc['category']).' · '.esc($meta['title']).'</small><h2>'.esc($doc['title']).'</h2><div class="pasta-document-meta"><span>'.($state?'Versão '.(int)$state['version']:'Sem versão personalizada').'</span>'.(od_pasta_final($state)?'':'<span>'.esc(od_pasta_status($state)).'</span>').'<span>Montagem '.$date.'</span></div></div>';
             echo '<div class="pasta-draft-banner">MINUTA PARA REVISÃO. Esta impressão não constitui aprovação técnica nem documentação comprobatória de execução.</div>';
             echo '<div class="pasta-clinic-facts"><div><small>Estabelecimento</small><strong>'.esc($clinicName).'</strong></div><div><small>CPF ou CNPJ</small><strong>'.esc((string)(($c['cnpj']??'')?:($c['cpf']??''))?:'A informar').'</strong></div><div><small>Responsável técnico</small><strong>'.esc($rt?:'A informar').'</strong></div></div>';
             $fieldSchema=odx_fields($id);
@@ -156,7 +158,7 @@ function od_pasta_print(): never {
             echo '<section class="pasta-document-content">'.$html.'</section>';
             echo od_pasta_visual($id);
             echo '<section class="pasta-approval"><h3>Revisão, aprovação e assinaturas</h3><p>Validar o conteúdo com o responsável técnico e formalizar a SDBPF conforme a RDC Anvisa 1.002/2025. As linhas abaixo são espaços para assinatura manual, não assinaturas digitais.</p><div class="pasta-signatures"><div><span></span><strong>Responsável técnico / CRO</strong><small>Assinatura e data</small></div><div><span></span><strong>Responsável legal</strong><small>Aprovação, assinatura e data</small></div></div></section>';
-            echo '<footer class="pasta-doc-footer"><span>ODONTO EM DIA · DOCUMENTAÇÃO INTERNA</span><span>'.esc(od_pasta_status($state)).'</span></footer></article>';
+            echo '<footer class="pasta-doc-footer"><span>ODONTO EM DIA · DOCUMENTAÇÃO INTERNA</span>'.(od_pasta_final($state)?'':'<span>'.esc(od_pasta_status($state)).'</span>').'</footer></article>';
         }
     }
     if(isset($_GET['anexos'])&&$_GET['anexos']==='1'){
