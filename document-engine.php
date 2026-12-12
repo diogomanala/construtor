@@ -186,7 +186,7 @@ function odx_post(): never {
         od_visual_snapshot($db,(int)$c['id'],(int)$id,$next);
         od_mat_snapshot($db,$c,(int)$id,$next);
         $db->commit();
-        flash('Versão '.$next.' salva. A revisão técnica ainda precisa ser realizada pelo RT.');
+        flash('Versão '.$next.' salva. '.($stage==='revisado_rt'?'Status: revisada pelo RT. Imprima e colha as assinaturas do RT e do responsável legal.':'A revisão técnica ainda precisa ser realizada pelo RT.'));
     } catch(Throwable $e) {
         if($db->inTransaction())$db->rollBack();
         error_log('[Odonto] Falha ao salvar modelo premium');
