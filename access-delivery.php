@@ -123,7 +123,7 @@ function od_access_deliver(array $order,bool $manual=false):bool{
             $body.="Se preferir entrar com e-mail e senha:\r\n"
                   ."E-mail: ".$email."\r\n"
                   ."Senha provisória: ".$temporaryPassword."\r\n\r\n"
-                  ."Depois de entrar, você pode trocar a senha em Minha conta.\r\n";
+                  ."Para criar sua própria senha: depois de entrar, clique no aviso amarelo \"Crie sua senha\" no Início, ou abra Menu > Criar ou trocar senha. Não é preciso digitar a senha provisória.\r\n";
         }else{
             $body.="Sua senha já cadastrada continua válida. Caso não lembre, use o link de acesso acima.\r\n";
         }

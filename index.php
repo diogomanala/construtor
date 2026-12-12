@@ -141,7 +141,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     redirect('?page=entrar');
   }
  }
- if($act==='login'){$q=db()->prepare('SELECT * FROM users WHERE email=?');$q->execute([strtolower(trim((string)($_POST['email']??'')))]);$u=$q->fetch();if($u && password_verify((string)($_POST['password']??''),$u['password'])){session_regenerate_id(true);$_SESSION['uid']=(int)$u['id'];if(od_access_has_temp_password((int)$u['id']))flash('Você está usando a senha provisória. Pode alterá-la em Minha senha.');redirect('?page=painel');}flash('E-mail ou senha incorretos.');redirect('?page=entrar');}
+ if($act==='login'){$q=db()->prepare('SELECT * FROM users WHERE email=?');$q->execute([strtolower(trim((string)($_POST['email']??'')))]);$u=$q->fetch();if($u && password_verify((string)($_POST['password']??''),$u['password'])){session_regenerate_id(true);$_SESSION['uid']=(int)$u['id'];if(od_access_has_temp_password((int)$u['id']))flash('Você está usando a senha provisória. Crie sua própria senha no aviso amarelo logo abaixo.');redirect('?page=painel');}flash('E-mail ou senha incorretos.');redirect('?page=entrar');}
  if(!user()){http_response_code(401);exit('Faça login.');}
  if(!od_is_pilot((int)user()) && !od_mp_entitlement((int)user())){http_response_code(403);exit('Seu acesso está inativo ou expirado. Verifique a situação da compra.');}
   if($act==='unit_switch')od_units_switch();
