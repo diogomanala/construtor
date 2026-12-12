@@ -137,31 +137,45 @@ function od_profile_apply_document(string $html,array $ctx,array $fields=[]):str
     return $html;
 }
 
+/** Guarda o que a pessoa digitou e volta para o formulário apontando o campo com problema. */
+function od_profile_fail(array $posted,string $field,string $msg):never {
+    $_SESSION['od_profile_form']=$posted;
+    $_SESSION['od_profile_err']=['field'=>$field,'msg'=>$msg];
+    $return=filter_var($_POST['return_id']??null,FILTER_VALIDATE_INT);
+    redirect('?page=dados-compartilhados'.($return?'&return_id='.(int)$return:''));
+}
+
 function od_profile_post():never {
     $clinic=clinic();
     if(!user()||!$clinic){http_response_code(403);exit('Acesso necessário');}
     $names=['name'=>180,'cnpj'=>18,'city'=>120,'state'=>2,'rt_name'=>150,'rt_cro'=>45];
+    $labels=['name'=>'Nome da clínica','cnpj'=>'CNPJ','city'=>'Cidade','state'=>'UF','rt_name'=>'Responsável técnico','rt_cro'=>'CRO / UF'];
+    foreach(od_profile_extra_fields() as $key=>$spec)$labels[$key]=$spec[0];
+    $posted=[];
+    foreach(array_keys($labels) as $key){$v=$_POST[$key]??'';$posted[$key]=is_string($v)?trim(strip_tags($v)):'';}
     $base=[];
     foreach($names as $key=>$limit){
         $v=$_POST[$key]??null;
         if(!is_string($v)){http_response_code(400);exit('Dados inválidos');}
         $v=trim(strip_tags($v));
-        if(mb_strlen($v)>$limit){flash('Um campo ultrapassou o tamanho permitido.');redirect('?page=dados-compartilhados');}
+        if($key==='cnpj')$v=od_units_norm_cnpj($v);
+        if($key==='state')$v=mb_strtoupper($v);
+        if(mb_strlen($v)>$limit)od_profile_fail($posted,$key,'O campo "'.$labels[$key].'" passou do limite de '.$limit.' caracteres.');
         $base[$key]=$v;
     }
-    if($base['name']===''){flash('Informe o nome do estabelecimento.');redirect('?page=dados-compartilhados');}
-    if($base['cnpj']!=='' && strlen(preg_replace('/\D/','',$base['cnpj']))!==14) {
-        flash('Confira o CNPJ: ele precisa ter 14 dígitos.');redirect('?page=dados-compartilhados');
-    }
+    if($base['name']==='')od_profile_fail($posted,'name','Informe o nome da clínica.');
+    if($base['cnpj']!=='' && strlen(preg_replace('/\D/','',$base['cnpj'])??'')!==14)od_profile_fail($posted,'cnpj','Confira o CNPJ: ele precisa ter 14 números.');
+    if($base['state']!=='' && !in_array($base['state'],OD_UNITS_UF,true))od_profile_fail($posted,'state','Confira a UF: use a sigla do estado com 2 letras (ex.: SP, GO).');
     $extra=[];
     foreach(od_profile_extra_fields() as $key=>$spec){
         $v=$_POST[$key]??($key==='cpf'?($clinic['cpf']??''):null);
         if(!is_string($v)){http_response_code(400);exit('Dados inválidos');}
         $v=trim(strip_tags($v));
-        if(mb_strlen($v)>$spec[2]){flash('Um campo ultrapassou o tamanho permitido.');redirect('?page=dados-compartilhados');}
+        if($key==='cpf')$v=od_units_norm_cpf($v);
+        if(mb_strlen($v)>$spec[2])od_profile_fail($posted,$key,'O campo "'.$spec[0].'" passou do limite de '.$spec[2].' caracteres.');
         $extra[$key]=$v;
     }
-    if(!od_units_valid_cpf($extra['cpf'])||($extra['cpf']!==''&&$base['cnpj']!=='')){flash('Informe CPF válido ou CNPJ, sem preencher ambos.');redirect('?page=dados-compartilhados');}
+    if(!od_units_valid_cpf($extra['cpf']))od_profile_fail($posted,'cpf','O CPF informado não é válido. Confira os 11 números (ou deixe em branco se a clínica usa CNPJ).');
     $db=od_profile_schema();
     try{
         $db->beginTransaction();
@@ -174,9 +188,10 @@ function od_profile_post():never {
         flash('Dados da clínica salvos. Os campos ainda vazios continuarão pendentes nas minutas.');
     }catch(Throwable $e){
         if($db->inTransaction())$db->rollBack();
-        error_log('[Odonto] Falha ao salvar cadastro compartilhado');
-        flash('Não foi possível salvar. Tente novamente.');
+        error_log('[Odonto] Falha ao salvar cadastro compartilhado: '.get_class($e).' '.$e->getMessage());
+        od_profile_fail($posted,'','Não foi possível salvar por um erro do sistema. Seus dados continuam abaixo; tente de novo e, se persistir, fale com o suporte.');
     }
+    unset($_SESSION['od_profile_form'],$_SESSION['od_profile_err']);
     $return=filter_var($_POST['return_id']??null,FILTER_VALIDATE_INT);
     redirect($return && template_by_id((int)$return)?'?page=editar&id='.(int)$return:'?page=dados-compartilhados');
 }
@@ -186,12 +201,19 @@ function od_profile_page():never {
     if(!$c){http_response_code(403);exit('Acesso necessário');}
     $extra=od_profile_current($c);
     [$done,$total]=od_profile_count(od_profile_context($c,$extra));
+    $form=is_array($_SESSION['od_profile_form']??null)?$_SESSION['od_profile_form']:null;
+    $err=is_array($_SESSION['od_profile_err']??null)?$_SESSION['od_profile_err']:null;
+    unset($_SESSION['od_profile_form'],$_SESSION['od_profile_err']);
+    if($form!==null){foreach($form as $k=>$v){if(array_key_exists($k,$extra))$extra[$k]=(string)$v;else $c[$k]=(string)$v;}}
+    $errField=(string)($err['field']??'');
+    $attr=static fn(string $k):string=>$k===$errField?' aria-invalid="true" autofocus style="border:2px solid #c0392b;background:#fff6f5"':'';
     $back=filter_var($_GET['return_id']??null,FILTER_VALIDATE_INT);
     if(!$back||!template_by_id((int)$back))$back=0;
     h('Cadastro da clínica',false);
     echo '<div class="od-profile-page"><div class="od-profile-intro"><a href="?page='.($back?'editar&amp;id='.$back:'clinica').'" class="od-profile-back">← Voltar</a><span class="odx-eyebrow">PREENCHA UMA VEZ, REUTILIZE NOS DOCUMENTOS</span><h1>Dados da clínica</h1><p>As informações desta página são usadas na identificação dos documentos. Preencha apenas o que já foi conferido; os campos vazios ficam pendentes.</p><div class="od-profile-count"><strong>'.$done.' de '.$total.'</strong> dados cadastrais informados</div></div>';
+    if($err)echo '<div class="warn" role="alert" style="background:#fdecea;border-color:#f5b7b1;color:#922b21;font-size:14px"><strong>Os dados não foram salvos.</strong> '.esc((string)$err['msg']).($errField!==''?' O campo com problema está marcado em vermelho abaixo.':'').'</div>';
     echo '<form method="post" class="od-profile-form">'.token().'<input type="hidden" name="act" value="profile_shared_save"><input type="hidden" name="return_id" value="'.$back.'">';
-    echo '<section class="od-profile-panel"><div class="od-profile-section-head"><h2>Identificação</h2><p>Os dados da unidade atual aparecem aqui automaticamente. Informe CPF ou CNPJ, sem preencher ambos.</p></div><div class="od-profile-grid">';
+    echo '<section class="od-profile-panel"><div class="od-profile-section-head"><h2>Identificação</h2><p>Os dados da unidade atual aparecem aqui automaticamente. Informe o CPF (pessoa física), o CNPJ (pessoa jurídica) ou os dois.</p></div><div class="od-profile-grid">';
     foreach([
         ['name','Nome da clínica','Como a unidade é conhecida',180],
         ['razao_social','Nome legal ou razão social','Nome do profissional ou razão social',180],
@@ -204,7 +226,7 @@ function od_profile_page():never {
     ] as $f){
         [$key,$label,$hint,$max]=$f;
         $value=(string)($extra[$key]??$c[$key]??'');
-        echo '<label class="od-profile-field"><span>'.esc($label).'</span><input name="'.esc($key).'" maxlength="'.$max.'" value="'.esc($value).'" placeholder="'.esc($hint).'"'.($key==='name'?' required':'').'></label>';
+        echo '<label class="od-profile-field"><span>'.esc($label).'</span><input name="'.esc($key).'" maxlength="'.$max.'" value="'.esc($value).'" placeholder="'.esc($hint).'"'.($key==='name'?' required':'').$attr($key).'></label>';
     }
     echo '</div></section>';
     echo '<section class="od-profile-panel"><div class="od-profile-section-head"><h2>Licença e responsáveis</h2><p>Somente informações verificadas. Não inventamos número de licença, validade ou assinaturas.</p></div><div class="od-profile-grid">';
@@ -218,7 +240,7 @@ function od_profile_page():never {
         ['rt_substituto','RT substituto','Se aplicável',150],
     ] as $f){
         [$key,$label,$hint,$max]=$f;$value=(string)($extra[$key]??$c[$key]??'');
-        echo '<label class="od-profile-field"><span>'.esc($label).'</span><input name="'.esc($key).'" maxlength="'.$max.'" value="'.esc($value).'" placeholder="'.esc($hint).'"></label>';
+        echo '<label class="od-profile-field"><span>'.esc($label).'</span><input name="'.esc($key).'" maxlength="'.$max.'" value="'.esc($value).'" placeholder="'.esc($hint).'"'.$attr($key).'></label>';
     }
     echo '</div></section>';
     echo '<section class="od-profile-panel"><div class="od-profile-section-head"><h2>Atividades da unidade</h2><p>Essas respostas descrevem o serviço, mas precisam ser conferidas pelo responsável técnico.</p></div><div class="od-profile-grid">';
@@ -229,7 +251,7 @@ function od_profile_page():never {
         ['atendimento_externo','Atendimento extraestabelecimento','Se aplicável',200],
     ] as $f){
         [$key,$label,$hint,$max]=$f;$value=(string)($extra[$key]??'');
-        echo '<label class="od-profile-field"><span>'.esc($label).'</span><input name="'.esc($key).'" maxlength="'.$max.'" value="'.esc($value).'" placeholder="'.esc($hint).'"></label>';
+        echo '<label class="od-profile-field"><span>'.esc($label).'</span><input name="'.esc($key).'" maxlength="'.$max.'" value="'.esc($value).'" placeholder="'.esc($hint).'"'.$attr($key).'></label>';
     }
     echo '</div><p class="od-profile-note">Quantidade de consultórios, radiologia, sedação e processamento continuam em <a href="?page=perfil-operacional">Perfil operacional da clínica</a> e também são reaproveitados.</p></section>';
     echo '<div class="od-profile-actions"><button type="submit">Salvar dados compartilhados</button><span>As versões antigas dos documentos continuam preservadas.</span></div></form></div>';
